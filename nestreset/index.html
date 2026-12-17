@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NestReset — ADHD Cleaning Planner</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NestReset — ADHD Cleaning Planner</title><meta name="description" content="One small home reset at a time, matched to your energy and time."><meta name="theme-color" content="#425c45"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
 <style>
 :root{--cream:#f8f2e7;--paper:#fffdf8;--green:#425c45;--green2:#5d7a5e;--sage:#dfe8d8;--terra:#d98a5f;--peach:#f6dfc9;--gold:#e9c46a;--ink:#2f3a30;--mut:#7a7264;--line:#e7dcc9;--r:20px}
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink)}
@@ -40,14 +40,14 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .bottom{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:#fffdf8ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .bottom button{border:0;background:transparent;color:var(--mut);font-size:12px}.bottom button.on{color:var(--green);font-weight:700}.bottom .plus{background:var(--green);color:#fff;width:54px;height:54px;border-radius:50%;font-size:28px;margin:auto}
 .grid2{grid-template-columns:1fr}.greet{font-size:38px}}
-@media print{body{background:#fff}.side,.bottom,.noPrint{display:none!important}.main{padding:0}.panel{border:0} @page{size:Letter;margin:.6in}}
-</style><meta name="theme-color" content="#425c45">
-<meta name="mobile-web-app-capable" content="yes">
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.side,.bottom,.noPrint,.toast,.modal{display:none!important}.main{padding:0;max-width:none}body.printing .main>*{display:none!important}body.printing #printArea{display:block!important}.panel{border:0;break-inside:avoid} @page{size:Letter;margin:.6in}}
+</style><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="NestReset">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 </head><body>
 <div id="nrUnlockGate" style="position:fixed;inset:0;z-index:9999;background:#425c45;color:#fffdf8;display:none;place-items:center;padding:24px;font-family:system-ui,sans-serif">
@@ -79,25 +79,30 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 <nav class="nav" id="sideNav"></nav><p class="small">One small reset is enough.<br>No catching up.</p></aside>
 <main class="main" id="app"></main></div>
 <nav class="bottom" id="bottomNav"></nav>
-<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const demo=new URLSearchParams(location.search).get('demo')==='1', KEY=demo?'nestreset.demo.v1':'nestreset.v1';
-let view='home', energy='Steady', minutes=5, timer=null, remain=0, currentTask=null, timerEnd=0, timerPaused=false;
+let view='home', energy='Steady', minutes=5, timer=null, remain=0, currentTask=null, timerEnd=0, timerPaused=false, skipIds=new Set(), lastFocus=null;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const starterTasks={Kitchen:['Kitchen counter reset','Empty the sink','Wipe the stove','Take out recycling','Put 5 things away'],Bathroom:['Clear the sink','Hang towels','Wipe mirror','Empty small bin','Restock toilet roll'],Entryway:['Shoes in one place','Keys in bowl','Hang coats','Clear mail pile','Shake the mat'],Bedroom:['Make the bed','Clothes to chair','Clear nightstand','Open curtains','Laundry to basket'],Living:['Clear sofa','Fold blanket','Clear coffee table','Put remotes together','Water one plant'],Desk:['Clear desk surface','Sort 5 papers','Charge devices','Empty mug','Write tomorrow top 1']};
+function defaultRoutines(){return[{id:uid(),name:'Morning reset',text:'bed · curtains · one surface',done:''},{id:uid(),name:'Evening wind-down',text:'dishes to sink · clothes to chair · tomorrow top 1',done:''},{id:uid(),name:'Weekly reset',text:'entryway · bathroom · fridge check',done:''}]}
 function sample(){const mk=(name,icon,color,done)=>({id:uid(),name,icon,color,last:'',tasks:starterTasks[name].map((t,i)=>({id:uid(),title:t,energy:(name==='Kitchen'&&i===0)?'Steady':i<2?'Low':i<4?'Steady':'Full',minutes:i<2?5:i<4?15:30,done:name==='Kitchen'?i>0&&i<4:i<done}))});
 return{name:'Sam',rooms:[mk('Kitchen','🍳','#dfe8d8',0),mk('Bathroom','💧','#dcebf0',2),mk('Entryway','🚪','#f6dfc9',4),mk('Bedroom','🛏️','#eadff0',0),mk('Living','🛋️','#f7df9d',0),mk('Desk','✏️','#dfe8d8',0)],
 dump:['Call dentist','Find passport','Buy light bulbs','Return library book'].map(t=>({id:uid(),text:t,kind:'Later'})),
-life:[{id:uid(),title:'Electricity bill',kind:'Bill',due:''},{id:uid(),title:'Dentist appointment',kind:'Appointment',due:''}],wins:3}}
+life:[{id:uid(),title:'Electricity bill',kind:'Bill',due:''},{id:uid(),title:'Dentist appointment',kind:'Appointment',due:''}],wins:3,routines:defaultRoutines()}}
 let state;
 try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!state||!Array.isArray(state.rooms)){state=demo?sample():{name:'',rooms:[],dump:[],life:[],wins:0};save()}
-function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+if(!state||!Array.isArray(state.rooms)){state=demo?sample():{name:'',rooms:[],dump:[],life:[],wins:0,routines:defaultRoutines()};save()}
+if(!Array.isArray(state.routines)||!state.routines.length)state.routines=defaultRoutines();
+if(!Array.isArray(state.dump))state.dump=[];if(!Array.isArray(state.life))state.life=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Storage is full — export a backup in Settings')}}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
 function pct(r){return r.tasks.length?Math.round(r.tasks.filter(t=>t.done).length/r.tasks.length*100):0}
-function nextTask(){let all=[];state.rooms.forEach(r=>r.tasks.filter(t=>!t.done).forEach(t=>all.push({r,t})));
-return all.find(x=>x.t.energy===energy&&x.t.minutes<=minutes)||null}
+function candidates(){let all=[];state.rooms.forEach(r=>r.tasks.filter(t=>!t.done&&t.energy===energy&&t.minutes<=minutes).forEach(t=>all.push({r,t})));
+return all.sort((a,b)=>b.t.minutes-a.t.minutes)}
+function nextTask(){const all=candidates();return all.find(x=>!skipIds.has(x.t.id))||all[0]||null}
+function anotherStep(){const n=nextTask();if(n)skipIds.add(n.t.id);if(skipIds.size>=candidates().length)skipIds.clear();render()}
 function nav(){const items=[['home','⌂','Home'],['rooms','▦','Rooms'],['dump','💬','Dump'],['life','🔔','Life'],['print','🖨️','Printables'],['settings','⚙️','Settings']];
 $('#sideNav').innerHTML=items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')">${i[1]} ${i[2]}</button>`).join('');
 $('#bottomNav').innerHTML=[['home','⌂','Home'],['rooms','▦','Rooms']].map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')">${i[1]}<br>${i[2]}</button>`).join('')
@@ -110,10 +115,10 @@ return`<div class="top"><div class="logo"><div class="logoMark">🌿</div><div><
 function home(){if(!state.rooms.length)return header()+`<div class="panel empty"><h2>Start with one room 🌿</h2><p class="small">Your app starts empty. Add your first room, or explore the optional sample first.</p>
 <button class="btn" onclick="addRoom()">Add my first room</button> <button class="btn alt" onclick="loadSample()">Explore sample data</button></div>`+fresh();
 const n=nextTask(),inProg=state.rooms.filter(r=>pct(r)>0&&pct(r)<100).length;
-return header()+`<div class="label">How's your energy?</div><div class="energy">${['Low','Steady','Full'].map(e=>`<button class="${energy===e?'on':''}" onclick="energy='${e}';render()">${e==='Low'?'Low ☾':e==='Steady'?'🌿 Steady':'☀ Full'}</button>`).join('')}</div>
+return header()+`<div class="label">How's your energy?</div><div class="energy">${['Low','Steady','Full'].map(e=>`<button class="${energy===e?'on':''}" onclick="energy='${e}';skipIds.clear();render()">${e==='Low'?'Low ☾':e==='Steady'?'🌿 Steady':'☀ Full'}</button>`).join('')}</div>
 <section class="hero"><div class="label" style="color:#f6dfc9">Your one next step 🌿</div><h2>${n?esc(n.t.title):'No '+minutes+'-min '+energy+' task left 🌿'}</h2>${n?'':'<p>Try a longer time or another energy level — every task shown fits your choice.</p>'}
-<p>◷ 🌿 ${energy} energy${n?' · '+esc(n.r.name):''}</p><div class="pills">${[5,15,30].map(m=>`<button class="pill ${minutes===m?'on':''}" onclick="minutes=${m};render()">${m} min</button>`).join('')}</div>
-<button class="start" ${n?'':'disabled style="opacity:.55"'} onclick="startTimer()"><span>${n?'Start timer':'Choose another time'}</span><span>→</span></button></section>
+<p>◷ 🌿 ${energy} energy${n?' · '+esc(n.r.name)+' · '+n.t.minutes+'-min step'+(n.t.minutes<minutes?' (fits inside your '+minutes+')':''):''}</p><div class="pills">${[5,15,30].map(m=>`<button class="pill ${minutes===m?'on':''}" onclick="minutes=${m};skipIds.clear();render()">${m} min</button>`).join('')}</div>
+<button class="start" ${n?'':'disabled style="opacity:.55"'} onclick="startTimer()"><span>${n?'Start '+n.t.minutes+'-min timer':'Choose another time'}</span><span>→</span></button>${candidates().length>1?'<p style="margin:12px 0 0"><button class="pill" onclick="anotherStep()">↻ Show me another step</button></p>':''}</section>
 <div class="cards"><button class="card" onclick="go('rooms')"><div class="ico g">⌂</div><h3>Rooms</h3><p>${inProg} rooms in progress</p></button>
 <button class="card" onclick="go('dump')"><div class="ico p">✏️</div><h3>Brain Dump</h3><p>${state.dump.length} thoughts saved</p></button>
 <button class="card" onclick="go('life')"><div class="ico y">🔔</div><h3>Life Admin</h3><p>${state.life.length} gentle reminders</p></button></div>
@@ -126,16 +131,19 @@ function rooms(){return header()+`<div class="row"><h2 class="serif">Rooms</h2><
 ${state.rooms.map(r=>`<section class="panel"><div class="row"><h3>${r.icon} ${esc(r.name)} <span class="tag">${pct(r)}%</span></h3><button class="ghost" onclick="delRoom('${r.id}')">Delete</button></div>
 <div class="bar"><i style="width:${pct(r)}%;background:var(--terra)"></i></div>
 ${r.tasks.map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${r.id}','${t.id}')"><span class="${t.done?'done':''}" style="flex:1">${esc(t.title)}</span><span class="tag">${t.energy} · ${t.minutes} min</span><button class="ghost" aria-label="Edit task" onclick="editTask('${r.id}','${t.id}')">✏️</button><button class="ghost" aria-label="Delete task" onclick="delTask('${r.id}','${t.id}')">✕</button></div>`).join('')}
-<div class="row"><input id="task-${r.id}" placeholder="Add a micro-step…"><button class="btn alt" onclick="addTask('${r.id}')">Add</button></div></section>`).join('')||'<div class="panel empty">No rooms yet.</div>'}
-<section class="panel"><h3>Routines</h3><p><b>Morning reset:</b> bed · curtains · one surface</p><p><b>Evening wind-down:</b> dishes to sink · clothes to chair · tomorrow top 1</p><p><b>Weekly reset:</b> entryway · bathroom · fridge check</p></section>`}
+<div class="row"><input id="task-${r.id}" placeholder="Add a micro-step…" aria-label="New micro-step for ${esc(r.name)}" onkeydown="if(event.key==='Enter')addTask('${r.id}')"><button class="btn alt" onclick="addTask('${r.id}')">Add</button></div></section>`).join('')||'<div class="panel empty">No rooms yet.</div>'}
+<section class="panel"><h3>Routines</h3><p class="small">Make them yours. Tick one when done — it resets tomorrow, no streaks, no guilt.</p>
+${state.routines.map(r=>{const today=new Date().toDateString();return`<div class="task"><input type="checkbox" aria-label="Done today: ${esc(r.name)}" ${r.done===today?'checked':''} onchange="toggleRoutine('${r.id}')"><span style="flex:1"><b>${esc(r.name)}</b><br><input value="${esc(r.text)}" aria-label="${esc(r.name)} steps" onchange="editRoutine('${r.id}',this.value)" style="margin:4px 0 0"></span></div>`}).join('')}</section>`}
+function toggleRoutine(id){const r=state.routines.find(x=>x.id===id),today=new Date().toDateString();r.done=r.done===today?'':today;if(r.done)state.wins++;save();render()}
+function editRoutine(id,v){state.routines.find(x=>x.id===id).text=v.trim().slice(0,160);save();toast('Routine saved 🌿')}
 function dump(){return header()+`<h2 class="serif">Brain Dump</h2><p class="small">Get it out of your head. Sort it later, gently.</p>
-<div class="panel"><input id="dumpText" placeholder="Type a thought…"><button class="btn" onclick="addDump()">Save thought</button></div>
-${state.dump.map(d=>`<div class="panel row"><span>${esc(d.text)}</span><span><select onchange="sortDump('${d.id}',this.value)" style="width:auto"><option ${d.kind==='Later'?'selected':''}>Later</option><option ${d.kind==='Room'?'selected':''}>Room</option><option ${d.kind==='Life Admin'?'selected':''}>Life Admin</option></select>
+<div class="panel"><input id="dumpText" placeholder="Type a thought…" aria-label="Brain dump thought" onkeydown="if(event.key==='Enter')addDump()"><button class="btn" onclick="addDump()">Save thought</button></div>
+${state.dump.length?'':'<div class="panel empty">Nothing saved yet. Your head can rest. 🌿</div>'}${state.dump.map(d=>`<div class="panel row"><span>${esc(d.text)}</span><span><select onchange="sortDump('${d.id}',this.value)" style="width:auto"><option ${d.kind==='Later'?'selected':''}>Later</option><option ${d.kind==='Room'?'selected':''}>Room</option><option ${d.kind==='Life Admin'?'selected':''}>Life Admin</option></select>
 ${d.kind==='Room'?`<select onchange="setDumpRoom('${d.id}',this.value)" style="width:auto">${state.rooms.map(r=>`<option value="${r.id}" ${d.roomId===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`:''}<button class="btn alt" onclick="convertDump('${d.id}')">Make task</button> <button class="ghost" onclick="delDump('${d.id}')">✕</button></span></div>`).join('')}`}
 function life(){return header()+`<h2 class="serif">Life Admin</h2><p class="small">Bills, calls, appointments and returns — gentle reminders, in-app only.</p>
-<div class="panel"><input id="lifeTitle" placeholder="e.g. Electricity bill"><select id="lifeKind"><option>Bill</option><option>Call</option><option>Appointment</option><option>Return</option></select>
+<div class="panel"><input id="lifeTitle" placeholder="e.g. Electricity bill" aria-label="Reminder title" onkeydown="if(event.key==='Enter')addLife()"><select id="lifeKind"><option>Bill</option><option>Call</option><option>Appointment</option><option>Return</option></select>
 <input type="date" id="lifeDue"><button class="btn" onclick="addLife()">Add reminder</button></div>
-${state.life.map(l=>`<div class="panel row"><span><b>${esc(l.title)}</b><br><span class="small">${esc(l.kind)}${l.due?' · '+esc(l.due):''}</span></span><button class="btn alt" onclick="delLife('${l.id}')">Done ✓</button></div>`).join('')}`}
+${state.life.length?'':'<div class="panel empty">No reminders. Enjoy the quiet. 🌿</div>'}${[...state.life].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(l=>`<div class="panel row"><span><b>${esc(l.title)}</b><br><span class="small">${esc(l.kind)}${l.due?' · '+(l.due===new Date().toISOString().slice(0,10)?'Today':esc(l.due)):''}</span></span><button class="btn alt" onclick="delLife('${l.id}')">Done ✓</button></div>`).join('')}`}
 function printables(){const tpl=[['Room Reset Cards','One card per room, micro-steps by energy.'],['Weekly Rhythm','A gentle week, no catching up.'],['Brain Dump Sheet','Empty your head onto paper.'],['Life Admin Tracker','Bills, calls, appointments, returns.']];
 return header()+`<h2 class="serif">Printables</h2><p class="small">US Letter, print-and-write. Also included as an 8-page PDF.</p>
 ${tpl.map(t=>`<div class="panel row"><span><b>${t[0]}</b><br><span class="small">${t[1]}</span></span><button class="btn" onclick="printTpl('${t[0]}')">Print</button></div>`).join('')}
@@ -147,51 +155,51 @@ function settings(){return header()+`<h2 class="serif">Settings & backup</h2><di
 <div class="panel"><button class="btn alt" onclick="loadSample()">Load optional sample data</button> <button class="btn terra" onclick="clearAll()">Clear all data</button>
 <p class="small">Organization tool only — not medical advice, diagnosis, or treatment.</p></div>`}
 function render(){nav();$('#app').innerHTML={home,rooms,dump,life,print:printables,settings}[view]()}
-function openSheet(h){$('#sheet').innerHTML=h;$('#modal').classList.add('open')}function closeSheet(){$('#modal').classList.remove('open');clearInterval(timer);timer=null;timerPaused=false}
+function openSheet(h){lastFocus=document.activeElement;$('#sheet').innerHTML=h;$('#modal').classList.add('open');const f=$('#sheet').querySelector('input,select,button');if(f)f.focus()}function closeSheet(){$('#modal').classList.remove('open');clearInterval(timer);timer=null;timerPaused=false;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 $('#modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
 function addMenu(){openSheet(`<h2 class="serif">Add one small thing</h2><p><button class="btn" onclick="closeSheet();addRoom()">⌂ Room</button></p><p><button class="btn" onclick="closeSheet();go('dump')">✏️ Brain dump thought</button></p><p><button class="btn" onclick="closeSheet();go('life')">🔔 Life admin reminder</button></p><button class="btn alt" onclick="closeSheet()">Close</button>`)}
-function addRoom(){openSheet(`<h2 class="serif">Add a room</h2><input id="roomName" placeholder="Room name"><button class="btn" onclick="saveRoom()">Add room</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`)}
-function saveRoom(){const n=$('#roomName').value.trim();if(!n)return;const base=starterTasks[n]||['Clear one surface','Put 5 things away','Wipe one spot','Empty small bin','Open a window'];
+function addRoom(){openSheet(`<h2 class="serif">Add a room</h2><input id="roomName" placeholder="Room name" aria-label="Room name" onkeydown="if(event.key==='Enter')saveRoom()"><button class="btn" onclick="saveRoom()">Add room</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`)}
+function saveRoom(){const n=$('#roomName').value.trim();if(!n){toast('Give the room a name first 🌿');return}const base=starterTasks[n]||['Clear one surface','Put 5 things away','Wipe one spot','Empty small bin','Open a window'];
 state.rooms.push({id:uid(),name:n,icon:'🌿',color:'#dfe8d8',tasks:base.map((t,i)=>({id:uid(),title:t,energy:i<2?'Low':'Steady',minutes:i<2?5:15,done:false}))});save();closeSheet();go('rooms')}
 function delRoom(id){confirmBox('Delete this room?',()=>{state.rooms=state.rooms.filter(r=>r.id!==id);save();render()})}
-function toggleTask(rid,tid){const r=state.rooms.find(x=>x.id===rid),t=r.tasks.find(x=>x.id===tid);t.done=!t.done;if(t.done)state.wins++;save();render()}
+function toggleTask(rid,tid){const r=state.rooms.find(x=>x.id===rid),t=r.tasks.find(x=>x.id===tid);t.done=!t.done;state.wins=Math.max(0,state.wins+(t.done?1:-1));save();render()}
 function addTask(rid){const v=document.getElementById('task-'+rid).value.trim();if(!v)return;state.rooms.find(r=>r.id===rid).tasks.push({id:uid(),title:v,energy,minutes,done:false});save();render()}
 function editTask(rid,tid){const r=state.rooms.find(x=>x.id===rid),t=r.tasks.find(x=>x.id===tid);openSheet(`<h2 class="serif">Edit micro-step</h2><input id="editTitle" value="${esc(t.title)}"><label>Energy</label><select id="editEnergy">${['Low','Steady','Full'].map(e=>`<option ${t.energy===e?'selected':''}>${e}</option>`).join('')}</select><label>Minutes</label><select id="editMinutes">${[5,15,30].map(m=>`<option ${t.minutes===m?'selected':''}>${m}</option>`).join('')}</select><button class="btn" onclick="saveTask('${rid}','${tid}')">Save</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`)}
 function saveTask(rid,tid){const t=state.rooms.find(x=>x.id===rid).tasks.find(x=>x.id===tid),v=$('#editTitle').value.trim();if(!v)return;t.title=v;t.energy=$('#editEnergy').value;t.minutes=+$('#editMinutes').value;save();closeSheet();render()}
 function delTask(rid,tid){confirmBox('Delete this micro-step?',()=>{const r=state.rooms.find(x=>x.id===rid);r.tasks=r.tasks.filter(t=>t.id!==tid);save();render()})}
-function addDump(){const v=$('#dumpText').value.trim();if(!v)return;state.dump.push({id:uid(),text:v,kind:'Later'});save();render()}
+function addDump(){const v=$('#dumpText').value.trim();if(!v){toast('Type one thought first 🌿');return}state.dump.push({id:uid(),text:v,kind:'Later'});save();render()}
 function sortDump(id,k){const d=state.dump.find(d=>d.id===id);d.kind=k;if(k==='Room'&&!d.roomId&&state.rooms[0])d.roomId=state.rooms[0].id;save();render()}
 function setDumpRoom(id,rid){state.dump.find(d=>d.id===id).roomId=rid;save()}
 function delDump(id){state.dump=state.dump.filter(d=>d.id!==id);save();render()}
 function convertDump(id){const d=state.dump.find(x=>x.id===id);if(d.kind==='Life Admin'){state.life.push({id:uid(),title:d.text,kind:'Call',due:''})}
 else{let room=state.rooms.find(r=>r.id===d.roomId)||state.rooms[0];if(!room){room={id:uid(),name:'Kitchen',icon:'🍳',color:'#dfe8d8',last:'',tasks:[]};state.rooms.push(room)}room.tasks.push({id:uid(),title:d.text,energy:'Low',minutes:5,done:false})}
 state.dump=state.dump.filter(x=>x.id!==id);save();render();toast('Turned into one small step 🌿')}
-function addLife(){const v=$('#lifeTitle').value.trim();if(!v)return;state.life.push({id:uid(),title:v,kind:$('#lifeKind').value,due:$('#lifeDue').value});save();render()}
+function addLife(){const v=$('#lifeTitle').value.trim();if(!v){toast('Name the reminder first 🌿');return}state.life.push({id:uid(),title:v,kind:$('#lifeKind').value,due:$('#lifeDue').value});save();render()}
 function delLife(id){state.life=state.life.filter(l=>l.id!==id);state.wins++;save();render();toast('Done. Small win 🌿')}
-function tickTimer(){remain=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));const el=$('#timerText');if(el)el.textContent=fmt(remain);if(remain<=0){clearInterval(timer);timer=null;toast('Time. That counts 🌿')}}
+function tickTimer(){remain=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));const el=$('#timerText');if(el)el.textContent=fmt(remain);if(remain<=0){clearInterval(timer);timer=null;const el2=$('#timerText');if(el2)el2.textContent='0:00 🌿';if(navigator.vibrate)navigator.vibrate([120,60,120]);try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);o.start();o.stop(ctx.currentTime+.7)}catch(e){}toast('Time. That counts 🌿')}}
 function startTimer(){const n=nextTask();if(!n){toast('No task fits that energy and time 🌿');return}currentTask=n;remain=n.t.minutes*60;timerPaused=false;timerEnd=Date.now()+remain*1000;
 openSheet(`<div class="label" style="text-align:center">Your one next step</div><h2 class="serif" style="text-align:center">${esc(n.t.title)}</h2><div class="timer" id="timerText">${fmt(remain)}</div>
 <p style="text-align:center"><button class="btn alt" onclick="pauseTimer(this)">Pause</button> <button class="btn" onclick="finishTimer()">Done ✓</button> <button class="btn alt" onclick="closeSheet()">Stop</button></p>`);
 clearInterval(timer);timer=setInterval(tickTimer,250)}
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function pauseTimer(b){if(!timerPaused){remain=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timer);timer=null;timerPaused=true;b.textContent='Resume'}else{timerEnd=Date.now()+remain*1000;timerPaused=false;b.textContent='Pause';clearInterval(timer);timer=setInterval(tickTimer,250);tickTimer()}}
-function finishTimer(){if(currentTask){currentTask.t.done=true;state.wins++;save()}closeSheet();render();toast('Small win logged 🌿')}
+function finishTimer(){if(currentTask&&!currentTask.t.done){currentTask.t.done=true;state.wins++;save()}closeSheet();render();toast('Small win logged 🌿')}
 function printTpl(name){let body='';
 if(name==='Room Reset Cards')body=state.rooms.map(r=>`<p><b>${esc(r.name)}</b> — ${pct(r)}%<br>${r.tasks.map(t=>'☐ '+esc(t.title)+' ('+t.energy+' · '+t.minutes+' min)').join('<br>')}</p>`).join('')||'<p>Room: __________<br>☐ 5-min step<br>☐ 15-min step<br>☐ 30-min step</p>';
 else if(name==='Weekly Rhythm')body=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(d=>`<p><b>${d}</b> — one room: __________ &nbsp; ☐ 5 &nbsp; ☐ 15 &nbsp; ☐ 30 min<br>Small win: ________________________________</p>`).join('');
 else if(name==='Brain Dump Sheet')body='<p>Empty your head. Sort later: Room / Life Admin / Later.</p>'+Array.from({length:14},()=>'<p>☐ ______________________________________________ &nbsp; Room / Life / Later</p>').join('')+(state.dump.length?'<h3>Saved thoughts</h3>'+state.dump.map(d=>'<p>☐ '+esc(d.text)+'</p>').join(''):'');
 else body='<table style="width:100%;border-collapse:collapse"><tr><th align="left">Item</th><th align="left">Type</th><th align="left">Due</th><th>Done</th></tr>'+(state.life.map(l=>`<tr><td>${esc(l.title)}</td><td>${esc(l.kind)}</td><td>${esc(l.due||'')}</td><td>☐</td></tr>`).join('')+Array.from({length:8},()=>'<tr><td>______________</td><td>Bill / Call / Appt / Return</td><td>__________</td><td>☐</td></tr>').join(''))+'</table>';
-$('#printArea').innerHTML=`<section class="panel"><h2 class="serif">${name}</h2>${body}<p>Missed a day? Start again here. No catching up.</p></section>`;setTimeout(()=>print(),100)}
+$('#printArea').innerHTML=`<section class="panel"><h2 class="serif">${name}</h2>${body}<p>Missed a day? Start again here. No catching up.</p></section>`;document.body.classList.add('printing');setTimeout(()=>{print();document.body.classList.remove('printing')},100)}
 function exportBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='nestreset-backup.json';a.click()}
 function importBackup(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.rooms))throw 0;
 state={name:String(d.name||'').slice(0,40),rooms:d.rooms.filter(r=>r&&r.name).map(r=>({id:String(r.id||uid()),name:String(r.name).slice(0,40),icon:String(r.icon||'🌿').slice(0,4),color:/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#dfe8d8',last:String(r.last||''),tasks:Array.isArray(r.tasks)?r.tasks.filter(t=>t&&t.title).map(t=>({id:String(t.id||uid()),title:String(t.title).slice(0,120),energy:['Low','Steady','Full'].includes(t.energy)?t.energy:'Low',minutes:[5,15,30].includes(+t.minutes)?+t.minutes:5,done:!!t.done})):[]})),
 dump:Array.isArray(d.dump)?d.dump.filter(x=>x&&x.text).map(x=>({id:String(x.id||uid()),text:String(x.text).slice(0,160),kind:['Later','Room','Life Admin'].includes(x.kind)?x.kind:'Later',roomId:String(x.roomId||'')})):[],
-life:Array.isArray(d.life)?d.life.filter(x=>x&&x.title).map(x=>({id:String(x.id||uid()),title:String(x.title).slice(0,120),kind:String(x.kind||'Bill'),due:String(x.due||'')})):[],wins:Number.isFinite(+d.wins)?Math.max(0,+d.wins):0};
+life:Array.isArray(d.life)?d.life.filter(x=>x&&x.title).map(x=>({id:String(x.id||uid()),title:String(x.title).slice(0,120),kind:String(x.kind||'Bill'),due:String(x.due||'')})):[],wins:Number.isFinite(+d.wins)?Math.max(0,+d.wins):0,routines:Array.isArray(d.routines)&&d.routines.length?d.routines.filter(x=>x&&x.name).map(x=>({id:String(x.id||uid()),name:String(x.name).slice(0,40),text:String(x.text||'').slice(0,160),done:String(x.done||'')})):defaultRoutines()};
 save();render();toast('Backup restored 🌿')}catch(_){toast('That backup file is not valid')}})}
 function confirmBox(msg,fn){openSheet(`<h2 class="serif">${msg}</h2><button class="btn terra" id="yesBtn">Yes</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`);$('#yesBtn').onclick=()=>{closeSheet();fn()}}
 function loadSample(){confirmBox('Replace current data with optional sample data?',()=>{state=sample();save();go('home')})}
-function clearAll(){confirmBox('Clear all NestReset data on this device?',()=>{state={name:'',rooms:[],dump:[],life:[],wins:0};save();go('home')})}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+function clearAll(){confirmBox('Clear all NestReset data on this device?',()=>{state={name:'',rooms:[],dump:[],life:[],wins:0,routines:defaultRoutines()};save();go('home')})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();
+if(e.key==='Tab'&&$('#modal').classList.contains('open')){const f=[...$('#sheet').querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 render();
-</script><script>if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
-</body></html>
+</script><script>if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
