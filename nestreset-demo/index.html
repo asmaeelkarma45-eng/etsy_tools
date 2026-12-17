@@ -1,0 +1,228 @@
+<!doctype html><html lang="en"><head><script>window.__READ_ONLY_DEMO__=true;try{Storage.prototype.getItem=function(){return null};Storage.prototype.setItem=function(){};Storage.prototype.removeItem=function(){};Storage.prototype.clear=function(){};}catch(e){}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>NestReset — ADHD Cleaning Planner — Read-only Demo</title><meta name="description" content="One small home reset at a time, matched to your energy and time."><meta name="theme-color" content="#425c45"><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+<style>
+:root{--cream:#f8f2e7;--paper:#fffdf8;--green:#425c45;--green2:#5d7a5e;--sage:#dfe8d8;--terra:#d98a5f;--peach:#f6dfc9;--gold:#e9c46a;--ink:#2f3a30;--mut:#7a7264;--line:#e7dcc9;--r:20px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.layout{display:flex;min-height:100vh}.side{width:220px;background:#f1e8d8;border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh}
+.logo{display:flex;gap:10px;align-items:center}.logoMark{width:42px;height:42px;border:2px solid var(--green);border-radius:22px 22px 6px 6px;display:grid;place-items:center;font-size:20px;background:linear-gradient(180deg,#fff,#f6dfc9)}
+.logo b{font-family:Georgia,serif;font-size:24px;color:var(--green);font-weight:500}.logo small{display:block;letter-spacing:.18em;font-size:9px;color:var(--mut)}
+.nav{display:grid;gap:6px;margin-top:28px}.nav button,.ghost{border:0;background:transparent;text-align:left;padding:12px 14px;border-radius:14px;color:var(--ink)}
+.nav button.on{background:var(--green);color:#fff}.main{flex:1;max-width:1080px;margin:auto;padding:26px 28px 110px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center}.avatar{width:42px;height:42px;border-radius:50%;background:var(--peach);display:grid;place-items:center;border:0}
+.greet{font-size:clamp(34px,6vw,54px);margin:22px 0 4px;color:var(--green)}.greet i{font-weight:400}.sub{color:#8a6a4f;margin:0 0 24px}
+.label{letter-spacing:.16em;font-size:12px;color:#8a6a4f;text-transform:uppercase}
+.energy{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;margin:10px 0 18px}
+.energy button{border:0;background:transparent;padding:13px;border-radius:999px}.energy button.on{background:var(--green);color:#fff}
+.hero{background:radial-gradient(circle at 88% 20%,#6d8a6b 0 18%,transparent 19%),linear-gradient(120deg,var(--green) 62%,#7d9a7c 63%,var(--terra) 130%);color:#fff;border-radius:28px;padding:28px;box-shadow:0 18px 40px #425c4530}
+.hero h2{font-size:clamp(30px,5vw,46px);margin:8px 0}.pills{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.pill{border:1px solid #ffffff88;background:transparent;color:#fff;border-radius:999px;padding:8px 16px}.pill.on{background:#f8ead6;color:var(--green);border-color:#f8ead6}
+.start{width:100%;border:0;background:#f8ead6;color:var(--green);border-radius:999px;padding:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.start span:last-child{background:var(--green);color:#fff;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:left;width:100%}
+.ico{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px;margin-bottom:12px}.g{background:var(--sage)}.p{background:#f3c6a5}.y{background:#f7df9d}
+.card h3{margin:0;font-size:22px}.card p{color:var(--mut);margin:5px 0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:20px;margin:16px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar{height:8px;background:#eee2cf;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.roomRow{display:grid;grid-template-columns:44px 1fr 44px;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f0e6d4;cursor:pointer}
+.roomIco{width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.fresh{background:linear-gradient(90deg,#f8e3cb,#fbeedc);border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;margin:16px 0}
+.btn{border:0;background:var(--green);color:#fff;padding:12px 18px;border-radius:999px}.btn.alt{background:#fff;color:var(--green);border:1px solid var(--line)}.btn.terra{background:var(--terra)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:14px;background:#fff;margin:5px 0 12px}
+.task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #f0e6d4}.task input{width:auto;margin:0}.done{text-decoration:line-through;color:var(--mut)}
+.tag{font-size:12px;background:var(--sage);padding:4px 9px;border-radius:99px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bottom{display:none}.modal{position:fixed;inset:0;background:#2f3a3088;display:none;place-items:center;padding:18px;z-index:20}.modal.open{display:grid}
+.sheet{background:var(--paper);border-radius:26px;padding:26px;max-width:520px;width:100%;max-height:90vh;overflow:auto}
+.timer{font-family:Georgia,serif;font-size:76px;text-align:center;color:var(--green);margin:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:30}
+.empty{text-align:center;padding:36px}.small{color:var(--mut);font-size:14px}
+@media(max-width:760px){.side{display:none}.main{padding:18px 16px 104px}.cards{grid-template-columns:repeat(3,1fr);gap:8px}.card{padding:13px}.card h3{font-size:17px}.card p{font-size:12px}.ico{width:40px;height:40px}
+.bottom{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:#fffdf8ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
+.bottom button{border:0;background:transparent;color:var(--mut);font-size:12px}.bottom button.on{color:var(--green);font-weight:700}.bottom .plus{background:var(--green);color:#fff;width:54px;height:54px;border-radius:50%;font-size:28px;margin:auto}
+.grid2{grid-template-columns:1fr}.greet{font-size:38px}}
+:focus-visible{outline:3px solid var(--terra);outline-offset:2px}.sr{position:absolute;left:-9999px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{body{background:#fff}.side,.bottom,.noPrint,.toast,.modal{display:none!important}.main{padding:0;max-width:none}body.printing .main>*{display:none!important}body.printing #printArea{display:block!important}.panel{border:0;break-inside:avoid} @page{size:Letter;margin:.6in}}
+</style><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NestReset">
+
+<link rel="apple-touch-icon" href="icons/icon.svg">
+</head><body>
+
+
+<div class="layout"><aside class="side"><div class="logo"><div class="logoMark">🌿</div><div><b>NestReset</b><small>ADHD HOME RESET</small></div></div>
+<nav class="nav" id="sideNav"></nav><p class="small">One small reset is enough.<br>No catching up.</p></aside>
+<main class="main" id="app"></main></div>
+<nav class="bottom" id="bottomNav"></nav>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const demo=true, KEY=demo?'nestreset.demo.v1':'nestreset.v1';
+let view='home', energy='Steady', minutes=5, timer=null, remain=0, currentTask=null, timerEnd=0, timerPaused=false, skipIds=new Set(), lastFocus=null;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const starterTasks={Kitchen:['Kitchen counter reset','Empty the sink','Wipe the stove','Take out recycling','Put 5 things away'],Bathroom:['Clear the sink','Hang towels','Wipe mirror','Empty small bin','Restock toilet roll'],Entryway:['Shoes in one place','Keys in bowl','Hang coats','Clear mail pile','Shake the mat'],Bedroom:['Make the bed','Clothes to chair','Clear nightstand','Open curtains','Laundry to basket'],Living:['Clear sofa','Fold blanket','Clear coffee table','Put remotes together','Water one plant'],Desk:['Clear desk surface','Sort 5 papers','Charge devices','Empty mug','Write tomorrow top 1']};
+function defaultRoutines(){return[{id:uid(),name:'Morning reset',text:'bed · curtains · one surface',done:''},{id:uid(),name:'Evening wind-down',text:'dishes to sink · clothes to chair · tomorrow top 1',done:''},{id:uid(),name:'Weekly reset',text:'entryway · bathroom · fridge check',done:''}]}
+function sample(){const mk=(name,icon,color,done)=>({id:uid(),name,icon,color,last:'',tasks:starterTasks[name].map((t,i)=>({id:uid(),title:t,energy:(name==='Kitchen'&&i===0)?'Steady':i<2?'Low':i<4?'Steady':'Full',minutes:i<2?5:i<4?15:30,done:name==='Kitchen'?i>0&&i<4:i<done}))});
+return{name:'Sam',rooms:[mk('Kitchen','🍳','#dfe8d8',0),mk('Bathroom','💧','#dcebf0',2),mk('Entryway','🚪','#f6dfc9',4),mk('Bedroom','🛏️','#eadff0',0),mk('Living','🛋️','#f7df9d',0),mk('Desk','✏️','#dfe8d8',0)],
+dump:['Call dentist','Find passport','Buy light bulbs','Return library book'].map(t=>({id:uid(),text:t,kind:'Later'})),
+life:[{id:uid(),title:'Electricity bill',kind:'Bill',due:''},{id:uid(),title:'Dentist appointment',kind:'Appointment',due:''}],wins:3,routines:defaultRoutines()}}
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!state||!Array.isArray(state.rooms)){state=demo?sample():{name:'',rooms:[],dump:[],life:[],wins:0,routines:defaultRoutines()};save()}
+if(!Array.isArray(state.routines)||!state.routines.length)state.routines=defaultRoutines();
+if(!Array.isArray(state.dump))state.dump=[];if(!Array.isArray(state.life))state.life=[];
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast('Storage is full — export a backup in Settings')}}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function pct(r){return r.tasks.length?Math.round(r.tasks.filter(t=>t.done).length/r.tasks.length*100):0}
+function candidates(){let all=[];state.rooms.forEach(r=>r.tasks.filter(t=>!t.done&&t.energy===energy&&t.minutes<=minutes).forEach(t=>all.push({r,t})));
+return all.sort((a,b)=>b.t.minutes-a.t.minutes)}
+function nextTask(){const all=candidates();return all.find(x=>!skipIds.has(x.t.id))||all[0]||null}
+function anotherStep(){const n=nextTask();if(n)skipIds.add(n.t.id);if(skipIds.size>=candidates().length)skipIds.clear();render()}
+function nav(){const items=[['home','⌂','Home'],['rooms','▦','Rooms'],['dump','💬','Dump'],['life','🔔','Life'],['print','🖨️','Printables'],['settings','⚙️','Settings']];
+$('#sideNav').innerHTML=items.map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')">${i[1]} ${i[2]}</button>`).join('');
+$('#bottomNav').innerHTML=[['home','⌂','Home'],['rooms','▦','Rooms']].map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')">${i[1]}<br>${i[2]}</button>`).join('')
++`<button class="plus" onclick="addMenu()">+</button>`+[['dump','💬','Dump'],['life','🔔','Life']].map(i=>`<button class="${view===i[0]?'on':''}" onclick="go('${i[0]}')">${i[1]}<br>${i[2]}</button>`).join('')}
+function go(v){view=v;render();scrollTo(0,0)}
+function header(){const h=new Date().getHours(),g=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+return`<div class="top"><div class="logo"><div class="logoMark">🌿</div><div><b>NestReset</b><small>ADHD HOME RESET</small></div></div>
+<div style="display:flex;gap:8px"><button class="avatar" onclick="go('settings')">${esc((state.name||'N')[0].toUpperCase())}</button> <button class="avatar" onclick="go('life')">🔔</button></div></div>
+<h1 class="greet">${g}${state.name?', <i>'+esc(state.name)+'</i>':''}</h1><p class="sub">One small reset is enough.</p>`}
+function home(){if(!state.rooms.length)return header()+`<div class="panel empty"><h2>Start with one room 🌿</h2><p class="small">Your app starts empty. Add your first room, or explore the optional sample first.</p>
+<button class="btn" onclick="addRoom()">Add my first room</button> <button class="btn alt" onclick="loadSample()">Explore sample data</button></div>`+fresh();
+const n=nextTask(),inProg=state.rooms.filter(r=>pct(r)>0&&pct(r)<100).length;
+return header()+`<div class="label">How's your energy?</div><div class="energy">${['Low','Steady','Full'].map(e=>`<button class="${energy===e?'on':''}" onclick="energy='${e}';skipIds.clear();render()">${e==='Low'?'Low ☾':e==='Steady'?'🌿 Steady':'☀ Full'}</button>`).join('')}</div>
+<section class="hero"><div class="label" style="color:#f6dfc9">Your one next step 🌿</div><h2>${n?esc(n.t.title):'No '+minutes+'-min '+energy+' task left 🌿'}</h2>${n?'':'<p>Try a longer time or another energy level — every task shown fits your choice.</p>'}
+<p>◷ 🌿 ${energy} energy${n?' · '+esc(n.r.name)+' · '+n.t.minutes+'-min step'+(n.t.minutes<minutes?' (fits inside your '+minutes+')':''):''}</p><div class="pills">${[5,15,30].map(m=>`<button class="pill ${minutes===m?'on':''}" onclick="minutes=${m};skipIds.clear();render()">${m} min</button>`).join('')}</div>
+<button class="start" ${n?'':'disabled style="opacity:.55"'} onclick="startTimer()"><span>${n?'Start '+n.t.minutes+'-min timer':'Choose another time'}</span><span>→</span></button>${candidates().length>1?'<p style="margin:12px 0 0"><button class="pill" onclick="anotherStep()">↻ Show me another step</button></p>':''}</section>
+<div class="cards"><button class="card" onclick="go('rooms')"><div class="ico g">⌂</div><h3>Rooms</h3><p>${inProg} rooms in progress</p></button>
+<button class="card" onclick="go('dump')"><div class="ico p">✏️</div><h3>Brain Dump</h3><p>${state.dump.length} thoughts saved</p></button>
+<button class="card" onclick="go('life')"><div class="ico y">🔔</div><h3>Life Admin</h3><p>${state.life.length} gentle reminders</p></button></div>
+<section class="panel"><div class="row"><h2>Rooms</h2><button class="ghost" onclick="go('rooms')">See all ›</button></div>
+${state.rooms.slice(0,3).map(r=>`<div class="roomRow" onclick="go('rooms')"><div class="roomIco" style="background:${r.color}">${r.icon}</div><div>${esc(r.name)}<div class="bar"><i style="width:${pct(r)}%;background:${pct(r)>75?'var(--green)':pct(r)>50?'var(--terra)':'#a9bfa0'}"></i></div></div><b>${pct(r)}%</b></div>`).join('')}</section>`+fresh()}
+function fresh(){return`<div class="fresh"><div class="ico p">♡</div><div><b>Missed a day? Start again here.</b><br><span class="small">No catching up.</span></div></div>
+<p class="noPrint"><button class="btn alt" onclick="go('print')">🖨️ Printables</button> <button class="btn alt" onclick="go('settings')">⚙️ Settings & backup</button></p>`}
+function rooms(){return header()+`<div class="row"><h2 class="serif">Rooms</h2><button class="btn" onclick="addRoom()">+ Add room</button></div>
+<p class="small">Micro-steps by energy and time. A gentle rhythm — never overdue.</p>
+${state.rooms.map(r=>`<section class="panel"><div class="row"><h3>${r.icon} ${esc(r.name)} <span class="tag">${pct(r)}%</span></h3><button class="ghost" onclick="delRoom('${r.id}')">Delete</button></div>
+<div class="bar"><i style="width:${pct(r)}%;background:var(--terra)"></i></div>
+${r.tasks.map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask('${r.id}','${t.id}')"><span class="${t.done?'done':''}" style="flex:1">${esc(t.title)}</span><span class="tag">${t.energy} · ${t.minutes} min</span><button class="ghost" aria-label="Edit task" onclick="editTask('${r.id}','${t.id}')">✏️</button><button class="ghost" aria-label="Delete task" onclick="delTask('${r.id}','${t.id}')">✕</button></div>`).join('')}
+<div class="row"><input id="task-${r.id}" placeholder="Add a micro-step…" aria-label="New micro-step for ${esc(r.name)}" onkeydown="if(event.key==='Enter')addTask('${r.id}')"><button class="btn alt" onclick="addTask('${r.id}')">Add</button></div></section>`).join('')||'<div class="panel empty">No rooms yet.</div>'}
+<section class="panel"><h3>Routines</h3><p class="small">Make them yours. Tick one when done — it resets tomorrow, no streaks, no guilt.</p>
+${state.routines.map(r=>{const today=new Date().toDateString();return`<div class="task"><input type="checkbox" aria-label="Done today: ${esc(r.name)}" ${r.done===today?'checked':''} onchange="toggleRoutine('${r.id}')"><span style="flex:1"><b>${esc(r.name)}</b><br><input value="${esc(r.text)}" aria-label="${esc(r.name)} steps" onchange="editRoutine('${r.id}',this.value)" style="margin:4px 0 0"></span></div>`}).join('')}</section>`}
+function toggleRoutine(id){const r=state.routines.find(x=>x.id===id),today=new Date().toDateString();r.done=r.done===today?'':today;if(r.done)state.wins++;save();render()}
+function editRoutine(id,v){state.routines.find(x=>x.id===id).text=v.trim().slice(0,160);save();toast('Routine saved 🌿')}
+function dump(){return header()+`<h2 class="serif">Brain Dump</h2><p class="small">Get it out of your head. Sort it later, gently.</p>
+<div class="panel"><input id="dumpText" placeholder="Type a thought…" aria-label="Brain dump thought" onkeydown="if(event.key==='Enter')addDump()"><button class="btn" onclick="addDump()">Save thought</button></div>
+${state.dump.length?'':'<div class="panel empty">Nothing saved yet. Your head can rest. 🌿</div>'}${state.dump.map(d=>`<div class="panel row"><span>${esc(d.text)}</span><span><select onchange="sortDump('${d.id}',this.value)" style="width:auto"><option ${d.kind==='Later'?'selected':''}>Later</option><option ${d.kind==='Room'?'selected':''}>Room</option><option ${d.kind==='Life Admin'?'selected':''}>Life Admin</option></select>
+${d.kind==='Room'?`<select onchange="setDumpRoom('${d.id}',this.value)" style="width:auto">${state.rooms.map(r=>`<option value="${r.id}" ${d.roomId===r.id?'selected':''}>${esc(r.name)}</option>`).join('')}</select>`:''}<button class="btn alt" onclick="convertDump('${d.id}')">Make task</button> <button class="ghost" onclick="delDump('${d.id}')">✕</button></span></div>`).join('')}`}
+function life(){return header()+`<h2 class="serif">Life Admin</h2><p class="small">Bills, calls, appointments and returns — gentle reminders, in-app only.</p>
+<div class="panel"><input id="lifeTitle" placeholder="e.g. Electricity bill" aria-label="Reminder title" onkeydown="if(event.key==='Enter')addLife()"><select id="lifeKind"><option>Bill</option><option>Call</option><option>Appointment</option><option>Return</option></select>
+<input type="date" id="lifeDue"><button class="btn" onclick="addLife()">Add reminder</button></div>
+${state.life.length?'':'<div class="panel empty">No reminders. Enjoy the quiet. 🌿</div>'}${[...state.life].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(l=>`<div class="panel row"><span><b>${esc(l.title)}</b><br><span class="small">${esc(l.kind)}${l.due?' · '+(l.due===new Date().toISOString().slice(0,10)?'Today':esc(l.due)):''}</span></span><button class="btn alt" onclick="delLife('${l.id}')">Done ✓</button></div>`).join('')}`}
+function printables(){const tpl=[['Room Reset Cards','One card per room, micro-steps by energy.'],['Weekly Rhythm','A gentle week, no catching up.'],['Brain Dump Sheet','Empty your head onto paper.'],['Life Admin Tracker','Bills, calls, appointments, returns.']];
+return header()+`<h2 class="serif">Printables</h2><p class="small">US Letter, print-and-write. Also included as an 8-page PDF.</p>
+${tpl.map(t=>`<div class="panel row"><span><b>${t[0]}</b><br><span class="small">${t[1]}</span></span><button class="btn" onclick="printTpl('${t[0]}')">Print</button></div>`).join('')}
+<div id="printArea"></div>`}
+function settings(){return header()+`<h2 class="serif">Settings & backup</h2><div class="panel"><label>Your name</label><input id="setName" value="${esc(state.name)}">
+<button class="btn" onclick="state.name=document.getElementById('setName').value.trim();save();render();toast('Saved 🌿')">Save</button></div>
+<div class="panel"><h3>Your data stays on this device</h3><p class="small">No account, no cloud sync. Export a backup so you never lose your resets.</p>
+<button class="btn" onclick="exportBackup()">Export backup</button> <label class="btn alt">Import backup<input type="file" accept=".json" hidden onchange="importBackup(event)"></label></div>
+<div class="panel"><button class="btn alt" onclick="loadSample()">Load optional sample data</button> <button class="btn terra" onclick="clearAll()">Clear all data</button>
+<p class="small">Organization tool only — not medical advice, diagnosis, or treatment.</p></div>`}
+function render(){nav();$('#app').innerHTML={home,rooms,dump,life,print:printables,settings}[view]()}
+function openSheet(h){lastFocus=document.activeElement;$('#sheet').innerHTML=h;$('#modal').classList.add('open');const f=$('#sheet').querySelector('input,select,button');if(f)f.focus()}function closeSheet(){$('#modal').classList.remove('open');clearInterval(timer);timer=null;timerPaused=false;if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeSheet()};
+function addMenu(){openSheet(`<h2 class="serif">Add one small thing</h2><p><button class="btn" onclick="closeSheet();addRoom()">⌂ Room</button></p><p><button class="btn" onclick="closeSheet();go('dump')">✏️ Brain dump thought</button></p><p><button class="btn" onclick="closeSheet();go('life')">🔔 Life admin reminder</button></p><button class="btn alt" onclick="closeSheet()">Close</button>`)}
+function addRoom(){openSheet(`<h2 class="serif">Add a room</h2><input id="roomName" placeholder="Room name" aria-label="Room name" onkeydown="if(event.key==='Enter')saveRoom()"><button class="btn" onclick="saveRoom()">Add room</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`)}
+function saveRoom(){const n=$('#roomName').value.trim();if(!n){toast('Give the room a name first 🌿');return}const base=starterTasks[n]||['Clear one surface','Put 5 things away','Wipe one spot','Empty small bin','Open a window'];
+state.rooms.push({id:uid(),name:n,icon:'🌿',color:'#dfe8d8',tasks:base.map((t,i)=>({id:uid(),title:t,energy:i<2?'Low':'Steady',minutes:i<2?5:15,done:false}))});save();closeSheet();go('rooms')}
+function delRoom(id){confirmBox('Delete this room?',()=>{state.rooms=state.rooms.filter(r=>r.id!==id);save();render()})}
+function toggleTask(rid,tid){const r=state.rooms.find(x=>x.id===rid),t=r.tasks.find(x=>x.id===tid);t.done=!t.done;state.wins=Math.max(0,state.wins+(t.done?1:-1));save();render()}
+function addTask(rid){const v=document.getElementById('task-'+rid).value.trim();if(!v)return;state.rooms.find(r=>r.id===rid).tasks.push({id:uid(),title:v,energy,minutes,done:false});save();render()}
+function editTask(rid,tid){const r=state.rooms.find(x=>x.id===rid),t=r.tasks.find(x=>x.id===tid);openSheet(`<h2 class="serif">Edit micro-step</h2><input id="editTitle" value="${esc(t.title)}"><label>Energy</label><select id="editEnergy">${['Low','Steady','Full'].map(e=>`<option ${t.energy===e?'selected':''}>${e}</option>`).join('')}</select><label>Minutes</label><select id="editMinutes">${[5,15,30].map(m=>`<option ${t.minutes===m?'selected':''}>${m}</option>`).join('')}</select><button class="btn" onclick="saveTask('${rid}','${tid}')">Save</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`)}
+function saveTask(rid,tid){const t=state.rooms.find(x=>x.id===rid).tasks.find(x=>x.id===tid),v=$('#editTitle').value.trim();if(!v)return;t.title=v;t.energy=$('#editEnergy').value;t.minutes=+$('#editMinutes').value;save();closeSheet();render()}
+function delTask(rid,tid){confirmBox('Delete this micro-step?',()=>{const r=state.rooms.find(x=>x.id===rid);r.tasks=r.tasks.filter(t=>t.id!==tid);save();render()})}
+function addDump(){const v=$('#dumpText').value.trim();if(!v){toast('Type one thought first 🌿');return}state.dump.push({id:uid(),text:v,kind:'Later'});save();render()}
+function sortDump(id,k){const d=state.dump.find(d=>d.id===id);d.kind=k;if(k==='Room'&&!d.roomId&&state.rooms[0])d.roomId=state.rooms[0].id;save();render()}
+function setDumpRoom(id,rid){state.dump.find(d=>d.id===id).roomId=rid;save()}
+function delDump(id){state.dump=state.dump.filter(d=>d.id!==id);save();render()}
+function convertDump(id){const d=state.dump.find(x=>x.id===id);if(d.kind==='Life Admin'){state.life.push({id:uid(),title:d.text,kind:'Call',due:''})}
+else{let room=state.rooms.find(r=>r.id===d.roomId)||state.rooms[0];if(!room){room={id:uid(),name:'Kitchen',icon:'🍳',color:'#dfe8d8',last:'',tasks:[]};state.rooms.push(room)}room.tasks.push({id:uid(),title:d.text,energy:'Low',minutes:5,done:false})}
+state.dump=state.dump.filter(x=>x.id!==id);save();render();toast('Turned into one small step 🌿')}
+function addLife(){const v=$('#lifeTitle').value.trim();if(!v){toast('Name the reminder first 🌿');return}state.life.push({id:uid(),title:v,kind:$('#lifeKind').value,due:$('#lifeDue').value});save();render()}
+function delLife(id){state.life=state.life.filter(l=>l.id!==id);state.wins++;save();render();toast('Done. Small win 🌿')}
+function tickTimer(){remain=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));const el=$('#timerText');if(el)el.textContent=fmt(remain);if(remain<=0){clearInterval(timer);timer=null;const el2=$('#timerText');if(el2)el2.textContent='0:00 🌿';if(navigator.vibrate)navigator.vibrate([120,60,120]);try{const ctx=new (window.AudioContext||window.webkitAudioContext)(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.7);o.start();o.stop(ctx.currentTime+.7)}catch(e){}toast('Time. That counts 🌿')}}
+function startTimer(){const n=nextTask();if(!n){toast('No task fits that energy and time 🌿');return}currentTask=n;remain=n.t.minutes*60;timerPaused=false;timerEnd=Date.now()+remain*1000;
+openSheet(`<div class="label" style="text-align:center">Your one next step</div><h2 class="serif" style="text-align:center">${esc(n.t.title)}</h2><div class="timer" id="timerText">${fmt(remain)}</div>
+<p style="text-align:center"><button class="btn alt" onclick="pauseTimer(this)">Pause</button> <button class="btn" onclick="finishTimer()">Done ✓</button> <button class="btn alt" onclick="closeSheet()">Stop</button></p>`);
+clearInterval(timer);timer=setInterval(tickTimer,250)}
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function pauseTimer(b){if(!timerPaused){remain=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));clearInterval(timer);timer=null;timerPaused=true;b.textContent='Resume'}else{timerEnd=Date.now()+remain*1000;timerPaused=false;b.textContent='Pause';clearInterval(timer);timer=setInterval(tickTimer,250);tickTimer()}}
+function finishTimer(){if(currentTask&&!currentTask.t.done){currentTask.t.done=true;state.wins++;save()}closeSheet();render();toast('Small win logged 🌿')}
+function printTpl(name){let body='';
+if(name==='Room Reset Cards')body=state.rooms.map(r=>`<p><b>${esc(r.name)}</b> — ${pct(r)}%<br>${r.tasks.map(t=>'☐ '+esc(t.title)+' ('+t.energy+' · '+t.minutes+' min)').join('<br>')}</p>`).join('')||'<p>Room: __________<br>☐ 5-min step<br>☐ 15-min step<br>☐ 30-min step</p>';
+else if(name==='Weekly Rhythm')body=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(d=>`<p><b>${d}</b> — one room: __________ &nbsp; ☐ 5 &nbsp; ☐ 15 &nbsp; ☐ 30 min<br>Small win: ________________________________</p>`).join('');
+else if(name==='Brain Dump Sheet')body='<p>Empty your head. Sort later: Room / Life Admin / Later.</p>'+Array.from({length:14},()=>'<p>☐ ______________________________________________ &nbsp; Room / Life / Later</p>').join('')+(state.dump.length?'<h3>Saved thoughts</h3>'+state.dump.map(d=>'<p>☐ '+esc(d.text)+'</p>').join(''):'');
+else body='<table style="width:100%;border-collapse:collapse"><tr><th align="left">Item</th><th align="left">Type</th><th align="left">Due</th><th>Done</th></tr>'+(state.life.map(l=>`<tr><td>${esc(l.title)}</td><td>${esc(l.kind)}</td><td>${esc(l.due||'')}</td><td>☐</td></tr>`).join('')+Array.from({length:8},()=>'<tr><td>______________</td><td>Bill / Call / Appt / Return</td><td>__________</td><td>☐</td></tr>').join(''))+'</table>';
+$('#printArea').innerHTML=`<section class="panel"><h2 class="serif">${name}</h2>${body}<p>Missed a day? Start again here. No catching up.</p></section>`;document.body.classList.add('printing');setTimeout(()=>{print();document.body.classList.remove('printing')},100)}
+function exportBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));a.download='nestreset-backup.json';a.click()}
+function importBackup(e){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d||!Array.isArray(d.rooms))throw 0;
+state={name:String(d.name||'').slice(0,40),rooms:d.rooms.filter(r=>r&&r.name).map(r=>({id:String(r.id||uid()),name:String(r.name).slice(0,40),icon:String(r.icon||'🌿').slice(0,4),color:/^#[0-9a-f]{6}$/i.test(r.color||'')?r.color:'#dfe8d8',last:String(r.last||''),tasks:Array.isArray(r.tasks)?r.tasks.filter(t=>t&&t.title).map(t=>({id:String(t.id||uid()),title:String(t.title).slice(0,120),energy:['Low','Steady','Full'].includes(t.energy)?t.energy:'Low',minutes:[5,15,30].includes(+t.minutes)?+t.minutes:5,done:!!t.done})):[]})),
+dump:Array.isArray(d.dump)?d.dump.filter(x=>x&&x.text).map(x=>({id:String(x.id||uid()),text:String(x.text).slice(0,160),kind:['Later','Room','Life Admin'].includes(x.kind)?x.kind:'Later',roomId:String(x.roomId||'')})):[],
+life:Array.isArray(d.life)?d.life.filter(x=>x&&x.title).map(x=>({id:String(x.id||uid()),title:String(x.title).slice(0,120),kind:String(x.kind||'Bill'),due:String(x.due||'')})):[],wins:Number.isFinite(+d.wins)?Math.max(0,+d.wins):0,routines:Array.isArray(d.routines)&&d.routines.length?d.routines.filter(x=>x&&x.name).map(x=>({id:String(x.id||uid()),name:String(x.name).slice(0,40),text:String(x.text||'').slice(0,160),done:String(x.done||'')})):defaultRoutines()};
+save();render();toast('Backup restored 🌿')}catch(_){toast('That backup file is not valid')}})}
+function confirmBox(msg,fn){openSheet(`<h2 class="serif">${msg}</h2><button class="btn terra" id="yesBtn">Yes</button> <button class="btn alt" onclick="closeSheet()">Cancel</button>`);$('#yesBtn').onclick=()=>{closeSheet();fn()}}
+function loadSample(){confirmBox('Replace current data with optional sample data?',()=>{state=sample();save();go('home')})}
+function clearAll(){confirmBox('Clear all NestReset data on this device?',()=>{state={name:'',rooms:[],dump:[],life:[],wins:0,routines:defaultRoutines()};save();go('home')})}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();
+if(e.key==='Tab'&&$('#modal').classList.contains('open')){const f=[...$('#sheet').querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+render();
+</script>
+<style id="demoStyle">
+#demoBanner{position:fixed;top:0;left:0;right:0;z-index:100000;background:#425c45;color:#fffdf8;font:700 14px/1.35 system-ui,sans-serif;text-align:center;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+#demoBanner small{display:block;font-weight:500;opacity:.92}
+body{padding-top:74px!important}
+#demoToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:100001;background:#1c2420;color:#fff;padding:12px 16px;border-radius:999px;font:600 14px system-ui;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%)}
+@media print{body>*{display:none!important}body::after{content:"Read-only demo — purchase the full version to print.";display:block;font:700 18px system-ui;padding:40px}}
+</style>
+<div id="demoBanner">READ-ONLY DEMO · Sample data only<small>Browse every section. Adding, editing, saving, exporting and printing are available in the full version.</small></div>
+<div id="demoToast" role="status"></div>
+<script>
+(function(){
+ var allowClick=["^go\\(", "^closeSheet\\(\\);go\\(", "^closeSheet\\(\\)$", "^energy=", "^minutes=", "^anotherStep\\(", "^startTimer\\(", "^pauseTimer\\(", "^finishTimer\\("].map(function(s){return new RegExp(s)});
+ var allowChange=[].map(function(s){return new RegExp(s)});
+ var toast=document.getElementById('demoToast'),timer;
+ function blocked(e){if(e){e.preventDefault();e.stopImmediatePropagation();}toast.textContent='Read-only demo — this is available in the full version.';toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600);return false;}
+ window.__demoBlocked=blocked;
+ document.addEventListener('click',function(e){
+   var el=e.target.closest('[onclick],a,button,input,select,textarea'); if(!el)return;
+   if(/INPUT|SELECT|TEXTAREA/.test(el.tagName)){var oc2=((el.getAttribute('onchange')||'')+' '+(el.getAttribute('oninput')||'')).trim(); if(allowChange.some(function(r){return r.test(oc2)}))return; blocked(e); return;}
+   var oc=(el.getAttribute('onclick')||'').trim();
+   if(oc && allowClick.some(function(r){return r.test(oc)}))return;
+   if(el.tagName==='A' && (el.getAttribute('href')||'').startsWith('#'))return;
+   blocked(e);
+ },true);
+ document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName)){var oc=((e.target.getAttribute('onchange')||'')+' '+(e.target.getAttribute('oninput')||'')).trim(); if(!allowChange.some(function(r){return r.test(oc)}))blocked(e);}},true);
+ ['change','input','submit'].forEach(function(type){
+   document.addEventListener(type,function(e){
+     var oc=((e.target.getAttribute&& (e.target.getAttribute('on'+type)||''))||'').trim();
+     if(oc && allowChange.some(function(r){return r.test(oc)}))return;
+     blocked(e);
+   },true);
+ });
+ function lockFields(){
+   document.querySelectorAll('input,textarea,select').forEach(function(el){
+     var oc=((el.getAttribute('onchange')||'')+' '+(el.getAttribute('oninput')||'')).trim();
+     var ok=allowChange.some(function(r){return r.test(oc)});
+     if(!ok){el.readOnly=true; if(el.tagName==='SELECT'||el.type==='file'||el.type==='checkbox'||el.type==='radio')el.disabled=true; el.setAttribute('aria-readonly','true');}
+   });
+ }
+ new MutationObserver(lockFields).observe(document.body,{childList:true,subtree:true});
+ lockFields();
+ window.print=function(){blocked();};
+})();
+</script>
+</body></html>

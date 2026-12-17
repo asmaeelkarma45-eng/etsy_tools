@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head><script>window.__READ_ONLY_DEMO__=true;try{Storage.prototype.getItem=function(){return null};Storage.prototype.setItem=function(){};Storage.prototype.removeItem=function(){};Storage.prototype.clear=function(){};}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LeaseCompass — Rental Property Tracker — Read-only Demo</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fffdf8;--ink:#14231c;--muted:#6b7a6f;--line:#e4ddcd;--pine:#0c2b21;--pine2:#123a2c;--green:#177a52;--green2:#0f5c3e;--mint:#e6f2e9;--brass:#c2923a;--brass2:#a67c2e;--amber:#9a6a12;--amberbg:#fdf0d3;--red:#b42318;--redbg:#fdecea;--radius:20px;--shadow:0 1px 2px rgba(20,35,28,.05),0 12px 32px -12px rgba(20,35,28,.16);--shadow-lg:0 2px 4px rgba(20,35,28,.06),0 24px 48px -16px rgba(12,43,33,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(1100px 520px at 85% -10%,#e9e2cf 0,transparent 60%),radial-gradient(900px 500px at -10% 0,#e2efe4 0,transparent 55%),var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+a{color:var(--green2)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+h2,h3,.brand h1,.stat strong,.hero-num,.receipt h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif}
+.app{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--pine2),var(--pine) 55%,#081f17);color:#eaf4ee;padding:26px 20px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:13px;align-items:center;margin-bottom:30px}.head-actions{display:none}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#f3d894,var(--brass));color:var(--pine);display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(194,146,58,.65),inset 0 1px 0 rgba(255,255,255,.6)}
+.logo svg{width:26px;height:26px}
+.brand h1{font-size:21px;margin:0;letter-spacing:.01em}.brand p{margin:3px 0 0;color:#a9c6b4;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.nav{display:grid;gap:5px}
+.nav button{border:0;background:transparent;color:#cfe3d6;text-align:left;padding:11px 13px;border-radius:13px;font-weight:650;display:flex;align-items:center;gap:11px;transition:background .15s,color .15s}
+.nav .ico{display:grid;place-items:center;width:22px;height:22px;flex:0 0 22px}.nav .ico svg{width:20px;height:20px}
+.nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav button.active{background:linear-gradient(90deg,rgba(243,216,148,.22),rgba(255,255,255,.07));color:#fff;box-shadow:inset 2px 0 0 var(--brass)}
+.side .note{margin-top:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:14px;border-radius:15px;font-size:12.5px;line-height:1.55;color:#cfe3d6}
+.side .note strong{color:#f3d894}
+.main{padding:30px 32px 44px;max-width:1280px;width:100%;margin:0 auto}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:22px}
+.top h2{margin:0;font-size:34px;letter-spacing:-.01em;font-weight:600}
+.top p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brass2);margin:0 0 6px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 16px;border-radius:13px;font-weight:700;box-shadow:0 1px 2px rgba(20,35,28,.06);transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(20,35,28,.3)}
+.btn.primary{background:linear-gradient(180deg,#1c8a5f,var(--green2));border-color:var(--green2);color:#fff}
+.btn.brass{background:linear-gradient(180deg,#d9ab52,var(--brass2));border-color:var(--brass2);color:#fff}
+.btn.danger{color:var(--red)}.btn.small{padding:8px 12px;font-size:13px;border-radius:11px}
+.grid{display:grid;gap:16px}.stats{grid-template-columns:repeat(4,1fr)}.cols2{grid-template-columns:1.35fr .85fr}.cols3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:19px;font-weight:600}
+.card .sub{color:var(--muted);font-size:13px;margin:0 0 14px;line-height:1.5}
+.stat{position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--green),#57b98a)}
+.stat:nth-child(2)::before{background:linear-gradient(90deg,var(--brass),#e5c476)}
+.stat:nth-child(3)::before{background:linear-gradient(90deg,var(--red),#e07a6f)}
+.stat:nth-child(4)::before{background:linear-gradient(90deg,#2c5f7c,#6fa8c4)}
+.stat label{color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.stat strong{display:block;font-size:31px;margin-top:8px;letter-spacing:-.02em;font-weight:600}
+.stat span{color:var(--muted);font-size:13px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.hero{background:linear-gradient(135deg,var(--pine2) 0,var(--pine) 58%,#071d15 100%);color:#f2f7f2;border-radius:26px;padding:26px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;margin-bottom:16px}
+.hero::after{content:"";position:absolute;right:-70px;top:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(243,216,148,.28),transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.5fr .9fr 1fr;gap:24px;position:relative;z-index:1;align-items:center}
+.hero .eyebrow{color:#e5c476}
+.hero-num{font-size:46px;line-height:1.02;font-weight:600;letter-spacing:-.02em}
+.hero p{color:#bfd6c7;font-size:13.5px;line-height:1.55;margin:10px 0 0}
+.hero-parts{display:grid;gap:7px;margin-top:16px;font-size:13px}
+.hero-parts div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid rgba(255,255,255,.13);padding-top:7px;color:#d9e9de}
+.hero-parts strong{color:#fff}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;margin:0 auto;background:conic-gradient(#e5c476 calc(var(--pct)*1%),rgba(255,255,255,.14) 0)}
+.ring-in{width:104px;height:104px;border-radius:50%;background:var(--pine);display:grid;place-items:center;text-align:center}
+.ring-in strong{font-size:27px;font-family:Georgia,serif;display:block;line-height:1}
+.ring-in span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#a9c6b4}
+.hero-next{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:17px}
+.hero-next h4{margin:0 0 6px;font-size:15.5px}.hero-next p{margin:0 0 13px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid #eee7d7;vertical-align:top}
+tbody tr{transition:background .12s}tbody tr:hover{background:#faf6ea}
+th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.09em}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--mint);color:var(--green2)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.warn{background:var(--amberbg);color:#7a4d00}.badge.bad{background:var(--redbg);color:var(--red)}.badge.gray{background:#efece2;color:#5d685f}
+.list{display:grid;gap:10px}
+.item{display:flex;justify-content:space-between;gap:14px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#fff}
+.item h4{margin:0 0 4px;font-size:15px}.item p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.form{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:12.5px;font-weight:750;color:#3c4a40;letter-spacing:.02em}
+input,select,textarea{width:100%;border:1px solid #d8d0ba;border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);transition:border-color .12s,box-shadow .12s}
+textarea{min-height:82px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(23,122,82,.18)}
+button:focus-visible{outline:3px solid rgba(194,146,58,.5);outline-offset:2px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px}.toolbar .field{min-width:180px}.spacer{flex:1}
+.empty{text-align:center;padding:44px 22px;color:var(--muted)}
+.empty .glyph{width:64px;height:64px;margin:0 auto 16px;border-radius:20px;background:linear-gradient(145deg,var(--mint),#f3e9cf);display:grid;place-items:center;color:var(--green2)}
+.empty .glyph svg{width:32px;height:32px}
+.empty strong{color:var(--ink);display:block;font-size:20px;margin-bottom:7px;font-family:Georgia,serif;font-weight:600}
+.empty p{max-width:440px;margin:0 auto;line-height:1.6}
+.modal{position:fixed;inset:0;background:rgba(8,25,18,.58);backdrop-filter:blur(3px);display:none;place-items:center;padding:18px;z-index:20}
+.modal.open{display:grid}
+.dialog{background:var(--card);border-radius:24px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:26px;box-shadow:var(--shadow-lg)}
+.dialoghead{display:flex;justify-content:space-between;gap:14px;align-items:start;margin-bottom:18px}
+.dialoghead h3{margin:0;font-size:24px;font-weight:600}
+.x{border:0;background:#f0ead8;width:38px;height:38px;border-radius:12px;font-size:20px;color:var(--ink)}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--pine);color:#fff;padding:14px 17px;border-radius:14px;box-shadow:var(--shadow-lg);display:none;z-index:30;max-width:360px;border-left:4px solid var(--brass)}
+.toast.show{display:block}
+.progress{height:9px;background:#ece5d2;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),#57b98a);border-radius:99px}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px 18px}.kv span{color:var(--muted)}
+.hidden{display:none!important}.printonly{display:none}
+.actioncard{border-color:#d9c48d;background:linear-gradient(180deg,#fffaf0,#fffdf8)}
+.actionitem{display:flex;gap:14px;align-items:flex-start;padding:16px;border:1px solid var(--line);border-radius:17px;background:#fff;box-shadow:0 4px 14px -8px rgba(20,35,28,.18)}
+.rank{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--green2);font-weight:900;font-family:Georgia,serif}
+.rank.bad{background:var(--redbg);color:var(--red)}.rank.warn{background:var(--amberbg);color:#7a4d00}
+.actionitem h4{margin:0 0 4px;font-size:15.5px}.actionitem p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.impact{margin-left:auto;text-align:right;flex:0 0 auto}.impact strong{display:block;font-size:19px;font-family:Georgia,serif}.impact span{color:var(--muted);font-size:12px}
+.calcresult{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:15px}
+.calcresult div{background:linear-gradient(160deg,var(--mint),#f7efdb);border:1px solid #e0d6b8;border-radius:15px;padding:14px}
+.calcresult label{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+.calcresult strong{display:block;font-size:22px;margin-top:5px;font-family:Georgia,serif;font-weight:600}
+.receipt{border:1px solid var(--line);border-top:6px solid var(--brass);border-radius:18px;padding:26px;background:#fff}
+.receipt h3{font-size:28px;margin:4px 0 0;font-weight:600}.receipt .amount{font-size:38px;font-weight:600;margin:18px 0;font-family:Georgia,serif}
+#receiptPrint{display:none}
+.chart{display:flex;align-items:flex-end;gap:14px;height:170px;padding-top:10px}
+.chart .col{flex:1;display:grid;gap:7px;justify-items:center;align-content:end;height:100%}
+.chart .bars{display:flex;align-items:flex-end;gap:4px;height:118px}
+.chart .bar{width:15px;border-radius:6px 6px 2px 2px;min-height:3px}
+.chart .bar.in{background:linear-gradient(180deg,#57b98a,var(--green2))}
+.chart .bar.out{background:linear-gradient(180deg,#e5c476,var(--brass2))}
+.chart .mlab{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.unitstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.unitcard{border:1px solid var(--line);border-radius:17px;padding:16px;background:#fff;position:relative;overflow:hidden}
+.unitcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--green)}
+.unitcard.warn::before{background:var(--brass)}.unitcard.bad::before{background:var(--red)}.unitcard.gray::before{background:#b9beb4}
+.unitcard h4{margin:0 0 3px;font-size:15px}.unitcard p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55}
+.unitcard .rent{font-family:Georgia,serif;font-size:21px;margin-top:10px}
+.brief{background:linear-gradient(160deg,#fdf8ea,#fffdf8);border-color:#e3d3a4}
+.brief p{line-height:1.65;color:#37463c;margin:0 0 12px;font-size:14.5px}
+@media(max-width:900px){
+ html,body{overflow-x:hidden}
+ .app{display:block;min-height:100dvh}
+ .side{position:sticky;top:0;z-index:15;height:auto;padding:calc(12px + env(safe-area-inset-top)) 16px 8px;background:transparent;color:var(--pine);display:block}
+ .brand{margin:0;gap:10px}.logo{width:42px;height:42px;border-radius:50%;background:var(--pine);color:#f3d894;box-shadow:none}.logo svg{width:24px;height:24px}.brand h1{font-size:21px;color:var(--pine)}.brand p{display:none}
+ .brand .head-actions{margin-left:auto;display:flex;gap:10px;align-items:center}
+ .bellbtn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--pine);display:grid;place-items:center;position:relative}
+ .bellbtn svg{width:20px;height:20px}.bellbtn i{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:#d98a2b}
+ .avatar{width:42px;height:42px;border-radius:50%;background:var(--pine);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:18px;border:0}
+ body.route-dashboard .top{display:none}
+ .side .note{display:none}
+ .nav{position:fixed;left:0;right:0;bottom:0;z-index:25;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,253,248,.97);border-top:1px solid var(--line);box-shadow:0 -8px 28px rgba(20,35,28,.10)}
+ .nav button{min-height:52px;padding:5px 2px;border-radius:14px;text-align:center;font-size:11.5px;font-weight:700;color:#7a857c;display:grid;justify-items:center;gap:3px;background:transparent}
+ .nav .ico{width:auto;height:auto}.nav .ico svg{width:22px;height:22px}
+ .nav button.active{background:transparent;color:var(--green2);box-shadow:inset 0 -3px 0 #d98a2b;border-radius:0}
+ .nav button.fab{width:56px;height:56px;min-height:56px;margin:-22px auto 0;border-radius:50%;background:linear-gradient(180deg,#14704c,#0b4a32);color:#fff;font-size:30px;font-weight:400;display:grid;place-items:center;box-shadow:0 12px 24px -8px rgba(11,74,50,.55)}
+ .main{padding:18px 14px calc(96px + env(safe-area-inset-bottom));max-width:100%}
+ .top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:16px}.top h2{font-size:27px}.top p{font-size:14px;line-height:1.45}
+ .actions{width:100%}.actions .btn{flex:1 1 auto;min-height:48px}
+ .grid{gap:12px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.cols2,.cols3{grid-template-columns:1fr}
+ .card{padding:17px;border-radius:19px;min-width:0}.stat strong{font-size:24px;overflow-wrap:anywhere}
+ .hero{padding:21px;border-radius:22px}.hero-grid{grid-template-columns:1fr;gap:18px}.hero-num{font-size:38px}
+ .ring{width:118px;height:118px}.ring-in{width:92px;height:92px}
+ .toolbar{flex-direction:column;align-items:stretch;gap:10px}.toolbar .field{min-width:0;width:100%}.toolbar .spacer{display:none}.toolbar .btn{width:100%;min-height:48px}
+ .form{grid-template-columns:1fr}.field.full{grid-column:auto}
+ input,select,textarea{min-height:48px;font-size:16px;padding:12px}
+ .btn{min-height:44px}.btn.small{min-height:44px;padding:9px 13px}
+ .item{flex-wrap:wrap}.item .btn{margin-left:auto}
+ table,thead,tbody,tr,td{display:block;width:100%}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ tbody{display:grid;gap:12px}
+ tr{border:1px solid var(--line);border-radius:16px;padding:8px 14px;background:#fff}
+ td{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid #f0ead8;text-align:right;overflow-wrap:anywhere}
+ td:last-child{border-bottom:0}
+ td::before{content:attr(data-label);flex:0 0 38%;text-align:left;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding-top:3px}
+ td[data-label=""]::before{display:none}
+ td[data-label=""]{justify-content:flex-end}
+ td:empty{display:none}
+ .actionitem{flex-wrap:wrap}.actionitem .actions{width:100%;padding-left:50px}.actionitem .actions .btn{flex:1}
+ .impact{margin-left:50px;text-align:left}
+ .calcresult{grid-template-columns:1fr}
+ .chart{gap:8px}.chart .bar{width:11px}
+ .modal{place-items:end stretch;padding:0}.dialog{max-width:none;max-height:94dvh;border-radius:24px 24px 0 0;padding:21px 16px calc(21px + env(safe-area-inset-bottom))}
+ .toast{left:14px;right:14px;bottom:calc(88px + env(safe-area-inset-bottom));max-width:none}
+}
+@media(max-width:380px){.stats{grid-template-columns:1fr!important}.collect-card{grid-template-columns:1fr}.greet h2{font-size:25px}.main{padding-left:12px;padding-right:12px}.hero-num{font-size:33px}}
+
+/* Concept-aligned dashboard */
+.concept{max-width:560px;margin:0 auto}
+.greet{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:4px 0 16px}
+.greet h2{margin:0;font-size:30px;font-weight:600;color:var(--pine);letter-spacing:-.01em}
+.greet p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.datechip{flex:0 0 auto;background:#f1ead9;border:1px solid var(--line);border-radius:11px;padding:7px 11px;font-size:12.5px;font-weight:700;color:#5c5340}
+.ac-hero{background:linear-gradient(150deg,#0e4d36,#093626 70%);color:#f4f8f2;border-radius:24px;padding:20px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden;margin-bottom:14px}
+.ac-hero::after{content:"";position:absolute;right:-60px;bottom:-90px;width:230px;height:230px;border-radius:50%;border:26px solid rgba(243,216,148,.10)}
+.ac-head{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.ac-title{display:flex;gap:11px;align-items:center}.ac-title h3{margin:0;font-size:18px;font-family:Inter,system-ui,sans-serif;font-weight:800}
+.ac-title p{margin:2px 0 0;color:#bcd8c6;font-size:12.5px}
+.ac-bell{width:40px;height:40px;border-radius:13px;background:rgba(243,216,148,.18);display:grid;place-items:center;color:#f3d894}
+.ac-bell svg{width:20px;height:20px}
+.viewall{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px}
+.ac-amount{position:relative;z-index:1;margin-top:16px;font-family:Georgia,serif;font-size:40px;font-weight:600}
+.ac-amount span{font-family:Inter,system-ui,sans-serif;font-size:16px;font-weight:600;color:#dcefe2}
+.ac-sub{position:relative;z-index:1;color:#bcd8c6;font-size:13px;margin:3px 0 14px}
+.ac-row{position:relative;z-index:1;width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.05);border:0;border-top:1px solid rgba(255,255,255,.14);color:#fff;padding:13px 2px;font:inherit}
+.ac-row .dot{flex:0 0 34px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900}
+.ac-row .dot.bad{background:#a63a2e}.ac-row .dot.warn{background:#8a6420}
+.ac-row h4{margin:0;font-size:14.5px}.ac-row p{margin:2px 0 0;color:#bcd8c6;font-size:12.5px}
+.ac-row .chev{margin-left:auto;color:#dcefe2;font-size:20px}
+.collect-card{display:grid;grid-template-columns:1.25fr .75fr;gap:8px;align-items:center}
+.collect-card h3{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:16px;color:var(--pine)}
+.arcwrap{text-align:center}.arcwrap .pct{font-family:Georgia,serif;font-size:34px;font-weight:600;color:var(--pine);margin-top:-58px}
+.arcwrap .pct small{display:block;font-family:Inter,system-ui,sans-serif;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.arcwrap p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.kvrow{display:flex;gap:10px;align-items:center;padding:9px 0}
+.kvrow .ic{flex:0 0 36px;width:36px;height:36px;border-radius:12px;display:grid;place-items:center}
+.kvrow strong{display:block;font-size:16px}.kvrow span{color:var(--muted);font-size:12.5px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.quad button{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:19px;padding:16px;box-shadow:var(--shadow);font:inherit;color:var(--ink)}
+.quad .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-bottom:10px}
+.quad .ic svg{width:21px;height:21px}
+.quad h4{margin:0 0 4px;font-size:16px}.quad p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.quad .tag{display:inline-block;margin-top:8px;background:var(--amberbg);color:#7a4d00;border-radius:999px;padding:3px 9px;font-size:11.5px;font-weight:800}
+.quad .tag.green{background:var(--mint);color:var(--green2)}
+.linkbtn{background:none;border:0;color:var(--green2);font:inherit;font-size:13px;font-weight:800;cursor:pointer;padding:6px 2px}
+.upcoming{display:block}
+.upcoming-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.upcoming h3{font-family:Inter,system-ui,sans-serif;font-weight:800;font-size:16px;margin:0}
+.upcoming-row{display:flex;align-items:center;gap:12px}
+.upcoming-photo{width:76px;height:56px;flex:0 0 76px;object-fit:cover;border-radius:10px;display:block}
+.upcoming-meta{min-width:0;flex:1}
+.upcoming .datechip{flex:0 0 auto;white-space:nowrap}
+@media(max-width:420px){.upcoming-row{flex-wrap:wrap}.upcoming-photo{width:68px;height:50px;flex-basis:68px}.upcoming .datechip{margin-left:80px}}
+.monthbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.monthbar select{flex:1}.monthbar .btn{flex:0 0 auto}
+.belowfold{max-width:560px;margin:22px auto 0}
+.belowfold>.card,.belowfold>.grid{margin-bottom:16px}
+@media(min-width:901px){.concept{max-width:760px}.belowfold{max-width:1100px}}
+
+
+/* Compact first-screen fit (concept fold at 390x844) */
+@media(max-width:900px){
+ .side{padding:calc(8px + env(safe-area-inset-top)) 16px 2px}
+ .logo{width:37px;height:37px}.logo svg{width:23px;height:23px}
+ .brand h1{font-size:20px}
+ .bellbtn,.avatar{width:37px;height:37px}
+ .main{padding-top:6px}
+ .greet{margin:2px 0 9px;align-items:center}
+ .greet h2{font-size:25px;line-height:1.12}
+ .greet p{font-size:12.5px;margin-top:2px}
+ .datechip{padding:5px 9px;font-size:11.5px;border-radius:9px}
+ .ac-hero{padding:14px 16px 8px;border-radius:21px;margin-bottom:10px}
+ .ac-bell{width:34px;height:34px;border-radius:11px}
+ .ac-title h3{font-size:16px}.ac-title p{font-size:11.5px}
+ .viewall{padding:5px 11px;font-size:12px}
+ .ac-amount{font-size:33px;margin-top:10px}
+ .ac-amount span{font-size:14px}
+ .ac-sub{font-size:12px;margin:1px 0 8px}
+ .ac-row{padding:8px 2px;gap:10px}
+ .ac-row .dot{flex-basis:29px;width:29px;height:29px;font-size:13px}
+ .ac-row h4{font-size:13.5px}.ac-row p{font-size:11.5px;margin-top:1px}
+ .collect-card{padding:12px 14px;border-radius:19px}
+ .collect-card h3{font-size:15px}
+ .collect-card .sub{font-size:12px}
+ .arcwrap svg{width:148px;height:81px}
+ .arcwrap .pct{font-size:27px;margin-top:-45px}
+ .arcwrap .pct small{font-size:9.5px}
+ .arcwrap p{font-size:12px;margin-top:5px}
+ .kvrow{padding:5px 0;gap:8px}
+ .kvrow .ic{flex-basis:31px;width:31px;height:31px;border-radius:10px}
+ .kvrow strong{font-size:14.5px}.kvrow span{font-size:11.5px}
+ .collect-card .btn.small{min-height:32px;padding:4px 6px;font-size:12.5px}
+ .quad{gap:8px;margin:9px 0}
+ .quad button{padding:10px 12px;border-radius:16px}
+ .quad .ic{width:32px;height:32px;border-radius:10px;margin-bottom:6px}
+ .quad .ic svg{width:17px;height:17px}
+ .quad h4{font-size:14.5px;margin-bottom:2px}
+ .quad p{font-size:12px;line-height:1.35}
+ .quad .tag{margin-top:5px;padding:2px 8px;font-size:10.5px}
+ .upcoming{padding:11px 14px;border-radius:19px}
+ .upcoming-head{margin-bottom:7px}
+ .upcoming h3{font-size:15px}
+ .upcoming-row{flex-wrap:nowrap;gap:10px}
+ .upcoming-photo{width:64px;height:46px;flex-basis:64px}
+ .upcoming-meta p:first-child{font-size:13.5px}
+ .upcoming-meta .small{font-size:11.5px}
+ .upcoming .datechip{margin-left:0;padding:5px 8px;font-size:11px}
+ .monthbar{margin:12px 0 0}
+ .nav{padding-top:6px}
+ .nav button{min-height:48px}
+ .nav button.fab{width:52px;height:52px;min-height:52px}
+}
+
+@media(max-width:900px){
+ .greet h2{font-size:23px}
+ .ac-hero{padding:12px 15px 6px}
+ .ac-amount{font-size:30px;margin-top:8px}
+ .ac-row{padding:7px 2px}
+ .collect-card{padding:10px 13px}
+ .arcwrap svg{width:126px;height:69px}
+ .arcwrap .pct{font-size:24px;margin-top:-39px}
+ .arcwrap p{margin-top:3px}
+ .kvrow{padding:4px 0}
+ .quad button{display:grid;grid-template-columns:32px 1fr;column-gap:9px;align-items:center;padding:9px 11px}
+ .quad .ic{grid-row:1/4;margin:0}
+ .quad h4{grid-column:2}
+ .quad p{grid-column:2}
+ .quad .tag{grid-column:2;justify-self:start}
+ .upcoming{padding:10px 13px}
+ .upcoming-photo{width:58px;height:42px;flex-basis:58px}
+}
+
+@media(max-width:900px){
+ .main{padding-top:3px}
+ .greet{margin-bottom:7px}
+ .ac-amount{margin-top:6px}
+ .ac-sub{margin-bottom:6px}
+ .ac-row{padding:6px 2px}
+ .collect-card{padding:9px 13px}
+ .arcwrap svg{width:118px;height:65px}
+ .arcwrap .pct{margin-top:-37px}
+ .quad{margin:8px 0}
+ .quad button{padding:8px 11px}
+ .upcoming{padding:9px 13px}
+ .upcoming-head{margin-bottom:5px}
+ .upcoming-meta p:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+@media(max-width:900px){
+ .upcoming-photo{width:52px;flex-basis:52px}
+ .upcoming-meta p:first-child{font-size:12.5px}
+ .upcoming-meta .small{white-space:nowrap}
+ .upcoming .datechip{font-size:10.5px;padding:5px 7px}
+}
+.dash-more{margin-bottom:12px}.dash-more>summary{list-style:none;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px 17px;font-weight:800;color:var(--pine);box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center}.dash-more>summary::-webkit-details-marker{display:none}.dash-more>summary::after{content:"›";font-size:22px;color:var(--green2);transition:transform .15s}.dash-more[open]>summary{border-radius:17px 17px 0 0}.dash-more[open]>summary::after{transform:rotate(90deg)}.dash-more>.card{border-radius:0 0 17px 17px;margin-bottom:0!important}
+@media(min-width:901px){.dash-more>summary{display:none}.dash-more:not([open])>*:not(summary){display:block}.dash-more>.card{border-radius:var(--radius);margin-bottom:16px!important}}
+/* Desktop + tablet: full-width two-column dashboard, slim light sidebar */
+@media(min-width:701px){
+ .app{grid-template-columns:212px minmax(0,1fr)}
+ .side{background:rgba(255,253,248,.82);backdrop-filter:blur(10px);color:var(--pine);border-right:1px solid var(--line);padding:24px 16px}
+ .brand{gap:10px;margin-bottom:24px}.brand h1{font-size:19px;color:var(--pine)}.brand p{color:var(--muted);font-size:9.5px}
+ .logo{width:40px;height:40px;border-radius:50%;background:var(--pine);color:#f3d894;box-shadow:none}.logo svg{width:23px;height:23px}
+ .nav button{color:#40534a;padding:10px 11px}
+ .nav button:hover{background:var(--mint);color:var(--pine)}
+ .nav button.active{background:var(--pine);color:#fff;box-shadow:none}
+ .side .note{background:#f7f1df;border-color:var(--line);color:#5c5340}
+ .side .note strong{color:var(--pine)}
+ .main{max-width:none;margin:0;padding:26px 30px 40px}
+ body.route-dashboard .top{justify-content:flex-end;margin-bottom:10px}
+ body.route-dashboard .top>div{display:none}
+ .concept{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:16px;align-items:stretch}
+ .concept .greet{grid-column:1/-1;margin:0 0 2px}
+ .concept .ac-hero{margin:0;height:100%}
+ .concept .collect-card{height:100%}
+ .concept .quad{margin:0;height:100%}
+ .concept .quad button{display:grid;grid-template-columns:38px 1fr;column-gap:11px;align-items:center;padding:14px}
+ .concept .quad .ic{grid-row:1/4;margin:0;width:38px;height:38px}
+ .concept .quad h4,.concept .quad p,.concept .quad .tag{grid-column:2}
+ .concept .quad .tag{justify-self:start}
+ .concept .upcoming{height:100%;display:flex;flex-direction:column;justify-content:center}
+ .concept .upcoming-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
+ .concept .upcoming-meta p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .concept .monthbar{grid-column:1/-1;margin:0}
+ .concept .monthbar select{max-width:300px}
+ .belowfold{max-width:1240px;margin:16px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+ .belowfold .dash-more{margin:0}
+ .dash-more>summary{display:none}
+ .dash-more:not([open])>*:not(summary){display:block}
+ .dash-more>.card{border-radius:var(--radius);margin-bottom:0!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+ .app{grid-template-columns:184px minmax(0,1fr)}
+ .side{padding:20px 13px}.brand h1{font-size:17px}.brand p{display:none}
+ .main{padding:22px 20px 34px}
+ .concept{grid-template-columns:minmax(0,1.05fr) minmax(270px,.95fr);gap:13px}
+ .greet h2{font-size:27px}
+ .ac-hero{padding:17px}.ac-amount{font-size:34px}
+ .collect-card{grid-template-columns:1fr;gap:2px;padding:16px}
+ .arcwrap svg{width:150px;height:82px}.arcwrap .pct{font-size:27px;margin-top:-46px}
+ .kvrow{padding:5px 0}
+ .concept .quad button{padding:11px;grid-template-columns:32px 1fr;column-gap:9px}
+ .concept .quad .ic{width:32px;height:32px}
+ .upcoming-photo{width:64px;height:48px;flex-basis:64px}
+ .belowfold{grid-template-columns:1fr}
+ /* undo phone table-cards / stacked toolbars on tablet */
+ table{display:table}thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+ tbody{display:table-row-group}tr{display:table-row;border:0;padding:0;background:transparent}
+ td{display:table-cell;padding:11px 8px;border-bottom:1px solid #eee7d7;text-align:left}
+ td::before{display:none}
+ .toolbar{flex-direction:row;align-items:end}.toolbar .field{width:auto;min-width:170px}.toolbar .spacer{display:block}.toolbar .btn{width:auto}
+ .form{grid-template-columns:repeat(2,1fr)}.field.full{grid-column:1/-1}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .cols2,.cols3{grid-template-columns:1fr 1fr}
+ .modal{place-items:center;padding:18px}.dialog{max-width:760px;border-radius:24px;padding:26px}
+ .toast{left:auto;right:18px;bottom:18px}
+ input,select,textarea{font-size:15px;min-height:44px}
+}
+@media(min-width:701px) and (max-width:900px){
+ .app{display:grid;grid-template-columns:168px minmax(0,1fr);min-height:100vh}
+ .side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:20px 13px}
+ .brand{margin-bottom:22px}.brand .head-actions{display:none}
+ .nav{position:static;display:grid;grid-template-columns:1fr;gap:5px;padding:0;background:transparent;border:0;box-shadow:none}
+ .nav button{min-height:44px;padding:10px 11px;border-radius:12px;text-align:left;font-size:14px;display:flex;justify-content:flex-start;gap:10px}
+ .nav button.active{background:var(--pine);color:#fff;box-shadow:none;border-radius:12px}
+ .side .note{display:block;margin-top:auto;font-size:11.5px;padding:11px}
+ .main{padding:20px 16px 30px}
+ .concept{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+ .ac-amount{font-size:30px}.ac-title h3{font-size:16px}
+ .upcoming .datechip{white-space:normal;text-align:center}
+}
+
+.print-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.print-card{padding:18px}.print-card h3{margin:0 0 6px}.print-card p{color:var(--muted);line-height:1.5;margin:0 0 14px}
+.print-sheet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:16px;overflow:auto}
+.print-sheet h2{font-family:Georgia,serif;color:var(--pine);margin:0 0 4px}.print-sheet .sub{color:var(--muted);margin:0 0 16px}
+.print-table{width:100%;border-collapse:collapse;font-size:13px}.print-table th,.print-table td{border:1px solid #d8d2c2;padding:8px;text-align:left;vertical-align:top}.print-table th{background:#f4efe0;color:var(--pine)}
+.check-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}.check-list li{display:flex;gap:10px;align-items:flex-start}.box{width:16px;height:16px;border:1.5px solid #8a948c;border-radius:3px;flex:0 0 16px;margin-top:2px}
+.write-line{border-bottom:1px solid #cfc8b4;min-height:22px}
+#printablePrint{display:none}
+@media print{body.print-printable .app,body.print-printable .modal,body.print-printable .toast{display:none!important}body.print-printable #printablePrint{display:block}.print-page{page-break-after:always}.print-page:last-child{page-break-after:auto}.print-sheet{border:0;border-radius:0;padding:0;margin:0;overflow:visible}.print-table{font-size:11px}.print-table th,.print-table td{padding:6px}}
+@media print{body{background:#fff}.side,.actions,.toolbar,.no-print,.hero,.chart-card{display:none!important}.app{display:block}.main{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}.printonly{display:block}body.print-receipt .app,body.print-receipt .modal,body.print-receipt .toast{display:none!important}body.print-receipt #receiptPrint{display:block}@page{size:Letter;margin:.55in}}
+</style>
+<meta name="theme-color" content="#0c2b21">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="LeaseCompass">
+
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<style>#lcInstall{position:fixed;left:14px;right:14px;bottom:86px;z-index:9999;background:#0c2b21;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.28);display:none;gap:12px;align-items:center;font-family:system-ui}#lcInstall.show{display:flex}#lcInstall p{margin:0;font-size:14px;line-height:1.4;flex:1}#lcInstall button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:#d9ab52;color:#14231c}#lcInstall .x{background:transparent;color:#fff;padding:8px}@media(min-width:701px){#lcInstall{left:auto;right:22px;bottom:22px;max-width:430px}}</style>
+</head>
+<body>
+
+
+<div class="app">
+<aside class="side">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="#0c2b21" stroke="none"/></svg></div><div><h1>LeaseCompass<span style="color:#d98a2b">.</span></h1><p>Small landlord command center</p></div><div class="head-actions"><button class="bellbtn" aria-label="Action Center" onclick="go('dashboard');setTimeout(openActionList,60)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i></i></button><button class="avatar" id="avatarBtn" aria-label="Settings" onclick="go('settings')">L</button></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="note"><strong>Your data stays here.</strong><br>LeaseCompass saves in this browser. Export a backup regularly, especially before clearing browser data or changing devices.</div>
+</aside>
+<main class="main">
+  <div class="top"><div><h2 id="pageTitle">Dashboard</h2><p id="pageSub">Rent, leases, expenses and maintenance in one calm place.</p></div><div class="actions" id="topActions"></div></div>
+  <section id="view"></section>
+</main>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><div class="dialoghead"><div><h3 id="modalTitle"></h3><p class="muted small" id="modalSub"></p></div><button class="x" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div><section id="receiptPrint" aria-hidden="true"></section><section id="printablePrint" aria-hidden="true"></section>
+<input type="file" id="importFile" accept="application/json" class="hidden">
+<script>
+const IS_DEMO=true;
+const KEY=IS_DEMO?'leasecompass.demo.v1':'leasecompass.v1';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36);
+const today=()=>new Date().toISOString().slice(0,10);
+const monthKey=d=>d.slice(0,7);
+const num=(v,fallback=0)=>{const n=Number(v);return Number.isFinite(n)?n:fallback;};
+const localeFor=()=>['EUR','GBP'].includes(state.settings.currency)?'en-GB':'en-US';
+const money=n=>new Intl.NumberFormat(localeFor(),{style:'currency',currency:state.settings.currency||'USD'}).format(num(n));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtDate=s=>{if(!s)return '—';const d=new Date(s+'T12:00:00');return Number.isNaN(d.getTime())?'—':d.toLocaleDateString(localeFor(),{day:'numeric',month:'short',year:'numeric'});};
+let state=load();
+let route='dashboard';
+let selectedMonth=monthKey(today());
+let reportYear=String(new Date().getFullYear());
+let calc={leaseId:'',vacantDays:21,turnoverCost:750,increasePct:3};
+function blank(){return {version:1,settings:{currency:'USD',businessName:''},properties:[],units:[],leases:[],payments:[],transactions:[],maintenance:[]};}
+
+function isRecord(v){return !!v&&typeof v==='object'&&!Array.isArray(v);}
+function cleanText(v,max=500){return typeof v==='string'?v.slice(0,max):v==null?'':String(v).slice(0,max);}
+function cleanId(v,seen){let id=cleanText(v,100).trim();if(!id||seen.has(id))id=uid();seen.add(id);return id;}
+function cleanDate(v){const d=cleanText(v,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return '';const parsed=new Date(d+'T12:00:00');return Number.isNaN(parsed.getTime())||parsed.toISOString().slice(0,10)!==d?'':d;}
+function cleanMonth(v){const m=cleanText(v,7);return /^\d{4}-(0[1-9]|1[0-2])$/.test(m)?m:'';}
+function cleanAmount(v){return Math.max(0,num(v));}
+function sanitizeBackup(d){
+ if(!isRecord(d)||!Array.isArray(d.properties)||!Array.isArray(d.leases))return null;
+ const rows=v=>Array.isArray(v)?v.filter(isRecord):[];
+ const settings=isRecord(d.settings)?d.settings:{};
+ const currencies=['USD','EUR','GBP','CAD','AUD'];
+ const out=blank();
+ out.version=1;
+ out.settings={currency:currencies.includes(settings.currency)?settings.currency:'USD',businessName:cleanText(settings.businessName,200)};
+ const propertyIds=new Set();
+ out.properties=rows(d.properties).map(r=>({id:cleanId(r.id,propertyIds),name:cleanText(r.name,200).trim()||'Untitled property',address:cleanText(r.address,500)}));
+ const unitIds=new Set();
+ out.units=rows(d.units).filter(r=>propertyIds.has(cleanText(r.propertyId,100))).map(r=>({id:cleanId(r.id,unitIds),propertyId:cleanText(r.propertyId,100),name:cleanText(r.name,200).trim()||'Unit',beds:cleanText(r.beds,50),baths:cleanText(r.baths,50)}));
+ const leaseIds=new Set();
+ out.leases=rows(d.leases).filter(r=>unitIds.has(cleanText(r.unitId,100))).map(r=>({id:cleanId(r.id,leaseIds),unitId:cleanText(r.unitId,100),tenant:cleanText(r.tenant,200).trim()||'Tenant',contact:cleanText(r.contact,200),startDate:cleanDate(r.startDate),endDate:cleanDate(r.endDate),rent:cleanAmount(r.rent),dueDay:Math.min(31,Math.max(1,Math.round(num(r.dueDay,1))||1)),deposit:cleanAmount(r.deposit),status:r.status==='ended'?'ended':'active',notes:cleanText(r.notes,1000)}));
+ const paymentIds=new Set();
+ out.payments=rows(d.payments).filter(r=>leaseIds.has(cleanText(r.leaseId,100))&&cleanMonth(r.month)).map(r=>({id:cleanId(r.id,paymentIds),leaseId:cleanText(r.leaseId,100),month:cleanMonth(r.month),date:cleanDate(r.date),amount:cleanAmount(r.amount),method:cleanText(r.method,100),notes:cleanText(r.notes,1000)}));
+ const transactionIds=new Set();
+ out.transactions=rows(d.transactions).filter(r=>cleanDate(r.date)).map(r=>({id:cleanId(r.id,transactionIds),type:r.type==='income'?'income':'expense',date:cleanDate(r.date),category:cleanText(r.category,100).trim()||'Other expense',unitId:unitIds.has(cleanText(r.unitId,100))?cleanText(r.unitId,100):'',amount:cleanAmount(r.amount),notes:cleanText(r.notes,1000)}));
+ const maintenanceIds=new Set(),priorities=['Low','Normal','High','Urgent'],statuses=['Open','In progress','Completed'];
+ out.maintenance=rows(d.maintenance).filter(r=>unitIds.has(cleanText(r.unitId,100))).map(r=>({id:cleanId(r.id,maintenanceIds),unitId:cleanText(r.unitId,100),title:cleanText(r.title,300).trim()||'Maintenance request',priority:priorities.includes(r.priority)?r.priority:'Normal',status:statuses.includes(r.status)?r.status:'Open',reportedDate:cleanDate(r.reportedDate),vendor:cleanText(r.vendor,200),estimatedCost:cleanAmount(r.estimatedCost),actualCost:cleanAmount(r.actualCost),notes:cleanText(r.notes,1000)}));
+ return out;
+}
+function isSampleState(d){try{const tenants=(d.leases||[]).map(l=>l.tenant).sort().join('|');return d.settings&&d.settings.businessName==='Alex Rivera'&&tenants==='Alex Morgan|Jordan Lee|Priya Shah';}catch{return false;}}
+function load(){try{const raw=localStorage.getItem(KEY);if(!raw)return blank();const parsed=JSON.parse(raw);if(!IS_DEMO&&isSampleState(parsed)){localStorage.removeItem(KEY);return blank();}return sanitizeBackup(parsed)||blank();}catch{return blank();}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3200);}
+const PROPERTY_PHOTO='data:image/webp;base64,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';
+const ICONS={dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/></svg>',rent:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>',properties:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M15 9h3a2 2 0 0 1 2 2v10M3 21h18M8.5 7h3M8.5 11h3M8.5 15h3"/></svg>',leases:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>',money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5"/><path d="M3 10.5h18"/><circle cx="16.8" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>',maintenance:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 1 5.3-3.8l-2.6 2.6 1.4 2.4 3-.7a4 4 0 0 1-5.2 4.4L8 19.7a2.1 2.1 0 0 1-3-3l8.3-8.3a4 4 0 0 1 1.2-1.9Z"/></svg>',reports:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M21 20H3"/></svg>',printables:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/></svg>',settings:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>'};
+const routes=[['dashboard','Dashboard'],['rent','Rent'],['properties','Properties'],['leases','Leases'],['money','Money'],['maintenance','Repairs'],['reports','Reports'],['printables','Printables'],['settings','Settings']];
+function renderNav(){document.body.className='route-'+route;const av=$('#avatarBtn');if(av)av.textContent=(state.settings.businessName||'L').trim().charAt(0).toUpperCase()||'L';
+ if(window.innerWidth<=700){const item=(id,label)=>`<button class="${route===id?'active':''}" ${route===id?'aria-current="page"':''} onclick="go('${id}')"><span class="ico" aria-hidden="true">${ICONS[id]}</span>${label}</button>`;
+  $('#nav').innerHTML=item('dashboard','Home')+item('rent','Rent')+`<button class="fab" aria-label="Add" onclick="openAddMenu()">+</button>`+item('leases','Leases')+`<button class="${['properties','money','maintenance','reports','printables','settings'].includes(route)?'active':''}" onclick="openMoreMenu()"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></span>More</button>`;return;}
+ $('#nav').innerHTML=routes.map(([id,label])=>`<button class="${route===id?'active':''}" ${route===id?'aria-current="page"':''} onclick="go('${id}')"><span class="ico" aria-hidden="true">${ICONS[id]}</span>${label}</button>`).join('');}
+function openAddMenu(){openModal('Add','What would you like to record?',`<div class="list"><button class="btn primary" onclick="closeModal();openPaymentForm()">Record rent payment</button><button class="btn" onclick="closeModal();openLeaseForm()">Add tenant & lease</button><button class="btn" onclick="closeModal();openPropertyForm()">Add property</button><button class="btn" onclick="closeModal();openMaintForm()">Add repair request</button></div>`);}
+function openMoreMenu(){openModal('More','All LeaseCompass sections.',`<div class="list">${[['properties','Properties'],['money','Money'],['maintenance','Repairs'],['reports','Reports'],['printables','Printables'],['settings','Settings']].map(([id,l])=>`<button class="btn" onclick="closeModal();go('${id}')">${l}</button>`).join('')}</div>`);}
+let lastMobile=window.innerWidth<=700;window.addEventListener('resize',()=>{const m=window.innerWidth<=700;if(m!==lastMobile){lastMobile=m;renderNav();}});
+function go(id){route=id;render();}
+function unitById(id){return state.units.find(u=>u.id===id)} function propById(id){return state.properties.find(p=>p.id===id)}
+function leaseById(id){return state.leases.find(l=>l.id===id)}
+function unitLabel(id){const u=unitById(id);if(!u)return 'Unknown unit';const p=propById(u.propertyId);return `${p?p.name:'Property'} · ${u.name}`;}
+function activeLeases(){return state.leases.filter(l=>l.status!=='ended');}
+function leaseActiveInMonth(l,m){const start=monthKey(l.startDate||'9999-12');const end=l.endDate?monthKey(l.endDate):'9999-12';return l.status!=='ended'&&start<=m&&end>=m;}
+function dueDateFor(l,m){const [y,mo]=m.split('-').map(Number);const last=new Date(y,mo,0).getDate();const day=Math.min(Number(l.dueDay||1),last);return `${m}-${String(day).padStart(2,'0')}`;}
+function paymentsFor(leaseId,m){return state.payments.filter(p=>p.leaseId===leaseId&&p.month===m);}
+function rentRows(m){return activeLeases().filter(l=>leaseActiveInMonth(l,m)).map(l=>{const due=Number(l.rent||0);const paid=paymentsFor(l.id,m).reduce((s,p)=>s+Number(p.amount||0),0);const balance=Math.max(due-paid,0);const dueDate=dueDateFor(l,m);const daysLate=balance>0?Math.max(0,Math.floor((new Date(today())-new Date(dueDate))/86400000)):0;let status='Due';if(balance===0)status='Paid';else if(paid>0&&daysLate>0)status='Partial · overdue';else if(paid>0)status='Partial';else if(daysLate>0)status='Overdue';return {lease:l,due,paid,balance,dueDate,daysLate,status};}).sort((a,b)=>b.daysLate-a.daysLate||b.balance-a.balance);}
+function totalsForMonth(m){const rows=rentRows(m);return {expected:rows.reduce((s,r)=>s+r.due,0),collected:rows.reduce((s,r)=>s+Math.min(r.paid,r.due),0),outstanding:rows.reduce((s,r)=>s+r.balance,0),overdue:rows.filter(r=>r.balance>0&&r.daysLate>0).length,rows};}
+function txTotals(filter){const tx=state.transactions.filter(filter);return {income:tx.filter(t=>t.type==='income').reduce((s,t)=>s+Number(t.amount||0),0),expenses:tx.filter(t=>t.type==='expense').reduce((s,t)=>s+Number(t.amount||0),0)};}
+function badge(status){const cls=status==='Paid'||status==='Completed'||status==='Active'?'':status.includes('Overdue')||status==='Urgent'?'bad':status.includes('Partial')||status==='Ending soon'||status==='Open'?'warn':'gray';return `<span class="badge ${cls}">${esc(status)}</span>`;}
+function empty(title,text,btn=''){return `<div class="card empty"><div class="glyph">${ICONS.dashboard}</div><strong>${title}</strong><p>${text}</p><div style="margin-top:18px">${btn}</div></div>`;}
+function monthOptions(){const base=new Date();let out='';for(let i=-11;i<=3;i++){const d=new Date(base.getFullYear(),base.getMonth()+i,1);const v=d.toISOString().slice(0,7);out+=`<option value="${v}" ${v===selectedMonth?'selected':''}>${d.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</option>`;}return out;}
+function setHead(title,sub,actions=''){$('#pageTitle').textContent=title;$('#pageSub').textContent=sub;$('#topActions').innerHTML=actions;}
+function decorateTables(){$$('#view table').forEach(t=>{const heads=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.label=heads[i]||''));});}
+function render(){renderNav();({dashboard:viewDashboard,rent:viewRent,properties:viewProperties,leases:viewLeases,money:viewMoney,maintenance:viewMaintenance,reports:viewReports,printables:viewPrintables,settings:viewSettings}[route]||viewDashboard)();decorateTables();}
+
+function daysFromToday(date){return Math.round((new Date(date+'T12:00:00')-new Date(today()+'T12:00:00'))/86400000);}
+function leaseCurrent(l){return l.status!=='ended'&&l.startDate<=today()&&(!l.endDate||l.endDate>=today());}
+function actionItems(){
+ const items=[];const rows=rentRows(monthKey(today()));
+ rows.filter(r=>r.balance>0&&r.daysLate>0).forEach(r=>items.push({score:100+r.daysLate,kind:'bad',title:`Collect ${money(r.balance)} from ${r.lease.tenant}`,text:`${unitLabel(r.lease.unitId)} · ${r.daysLate} day${r.daysLate===1?'':'s'} late · due ${fmtDate(r.dueDate)}${r.paid?` · ${money(r.paid)} already paid`:''}`,impact:r.balance,impactLabel:'rent outstanding',buttons:`<button class="btn small primary" onclick="openReminder('${r.lease.id}','${monthKey(today())}')">Remind tenant</button><button class="btn small brass" onclick="markPaid('${r.lease.id}','${monthKey(today())}')">Mark paid</button><button class="btn small" onclick="openPaymentForm('${r.lease.id}')">Record payment</button>`}));
+ rows.filter(r=>r.balance>0&&r.daysLate===0&&daysFromToday(r.dueDate)<=7).forEach(r=>items.push({score:55-daysFromToday(r.dueDate),kind:'warn',title:`Rent due soon: ${r.lease.tenant}`,text:`${unitLabel(r.lease.unitId)} · due ${fmtDate(r.dueDate)}`,impact:r.balance,impactLabel:'coming due',buttons:`<button class="btn small" onclick="openReminder('${r.lease.id}','${monthKey(today())}')">Send-ready reminder</button>`}));
+ activeLeases().filter(l=>l.endDate&&daysFromToday(l.endDate)>=0&&daysFromToday(l.endDate)<=60).forEach(l=>{const d=daysFromToday(l.endDate);items.push({score:85-Math.min(d,60)/2,kind:d<=30?'bad':'warn',title:`Lease ending in ${d} day${d===1?'':'s'}: ${l.tenant}`,text:`${unitLabel(l.unitId)} · ends ${fmtDate(l.endDate)} · plan renewal, move-out and deposit accounting`,impact:Number(l.deposit||0),impactLabel:'deposit held',buttons:`<button class="btn small" onclick="go('leases')">Review lease</button>`});});
+ state.maintenance.filter(m=>m.status!=='Completed'&&['High','Urgent'].includes(m.priority)).forEach(m=>items.push({score:m.priority==='Urgent'?95:75,kind:m.priority==='Urgent'?'bad':'warn',title:`${m.priority} repair: ${m.title}`,text:`${unitLabel(m.unitId)} · ${m.status} · reported ${fmtDate(m.reportedDate)}${m.vendor?` · ${m.vendor}`:''}`,impact:Number(m.estimatedCost||0),impactLabel:'estimated cost',buttons:`<button class="btn small" onclick="go('maintenance')">Open repairs</button>`}));
+ state.units.filter(u=>!state.leases.some(l=>l.unitId===u.id&&leaseCurrent(l))).forEach(u=>{const past=state.leases.filter(l=>l.unitId===u.id).sort((a,b)=>(b.endDate||b.startDate).localeCompare(a.endDate||a.startDate))[0];const rent=past?Number(past.rent||0):0;items.push({score:70,kind:'warn',title:`Vacant unit: ${unitLabel(u.id)}`,text:rent?`No current lease. Last recorded rent was ${money(rent)}/month, so every vacant week costs about ${money(rent*12/52)} in forgone rent.`:'No current lease recorded. Add a lease or use the planner below to price vacancy time.',impact:rent,impactLabel:rent?'monthly rent at risk':'',buttons:`<button class="btn small" onclick="openLeaseForm()">Add lease</button>`});});
+ return items.sort((a,b)=>b.score-a.score);
+}
+function actionCenterHTML(){
+ const items=actionItems();const overdue=items.filter(i=>i.impactLabel==='rent outstanding').reduce((s,i)=>s+i.impact,0);
+ return `<div class="card actioncard" style="margin-bottom:16px"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><h3>Action Center</h3><p class="muted" style="margin:0">Your next moves, ranked by urgency and money involved.</p></div>${overdue?`<div class="impact"><strong>${money(overdue)}</strong><span>overdue rent to collect</span></div>`:''}</div>
+ ${items.length?`<div class="list" style="margin-top:15px">${items.slice(0,6).map((i,n)=>`<div class="actionitem"><div class="rank ${i.kind}">${n+1}</div><div><h4>${esc(i.title)}</h4><p>${esc(i.text)}</p><div class="actions" style="margin-top:10px">${i.buttons}</div></div>${i.impact?`<div class="impact"><strong>${money(i.impact)}</strong><span>${esc(i.impactLabel)}</span></div>`:''}</div>`).join('')}</div>${items.length>6?`<p class="muted small">+ ${items.length-6} more actions in Rent, Leases and Repairs.</p>`:''}`:'<p class="muted" style="margin-top:14px">All clear. No overdue rent, urgent repairs, vacancies or lease deadlines in the next 60 days.</p>'}</div>`;
+}
+function reminderText(leaseId,m,tone){
+ const l=leaseById(leaseId);if(!l)return '';const row=rentRows(m).find(r=>r.lease.id===leaseId);const balance=row?row.balance:Number(l.rent||0);const paid=row?row.paid:0;const due=row?row.dueDate:dueDateFor(l,m);const first=l.tenant.split(' ')[0];const monthName=new Date(m+'-02T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});const sign=state.settings.businessName?`\n\nThank you,\n${state.settings.businessName}`:'\n\nThank you.';
+ if(balance<=0)return `Hi ${first}, confirming that your ${monthName} rent for ${unitLabel(l.unitId)} is fully paid. Thank you!${sign}`;
+ if(tone==='firm')return `Hi ${first}, this is a follow-up on your ${monthName} rent for ${unitLabel(l.unitId)}. The balance currently showing is ${money(balance)}${paid?` after your ${money(paid)} payment`:''}; rent was due ${fmtDate(due)}. Please pay the remaining balance or reply today with your payment date so I can update the record.${sign}`;
+ return `Hi ${first}, a friendly reminder that ${money(balance)} remains for your ${monthName} rent at ${unitLabel(l.unitId)}${paid?` after your ${money(paid)} payment`:''}. Rent was due ${fmtDate(due)}. Please let me know when payment is on its way, and I will update your record right away.${sign}`;
+}
+function openReminder(leaseId,m=selectedMonth){
+ const l=leaseById(leaseId);if(!l)return;
+ openModal('Tenant rent reminder','Copy this message into text, email or WhatsApp. LeaseCompass does not send it for you.',`<div class="form"><div class="field"><label>Tone</label><select id="reminderTone" onchange="refreshReminder('${leaseId}','${m}')"><option value="polite">Polite</option><option value="firm">Firm follow-up</option></select></div><div class="field"><label>Tenant</label><input value="${esc(l.tenant)} · ${esc(unitLabel(l.unitId))}" readonly></div><div class="field full"><label>Message</label><textarea id="reminderBody" rows="9">${esc(reminderText(leaseId,m,'polite'))}</textarea></div><div class="field full actions"><button class="btn primary" onclick="copyReminder()">Copy reminder</button><button class="btn" onclick="closeModal()">Close</button></div></div>`);
+}
+function refreshReminder(leaseId,m){$('#reminderBody').value=reminderText(leaseId,m,$('#reminderTone').value);}
+async function copyReminder(){const box=$('#reminderBody');try{await navigator.clipboard.writeText(box.value);toast('Reminder copied. Paste it into your message app.');}catch{box.focus();box.select();document.execCommand('copy');toast('Reminder selected and copied if your browser allows it.');}}
+function receiptHTML(paymentId){
+ const p=state.payments.find(x=>x.id===paymentId);if(!p)return '';const l=leaseById(p.leaseId);const row=l?rentRows(p.month).find(r=>r.lease.id===l.id):null;const balance=row?row.balance:0;const monthName=new Date(p.month+'-02T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});const number='LC-'+p.date.replaceAll('-','')+'-'+p.id.slice(0,6).toUpperCase();
+ return `<div class="receipt"><p class="muted small" style="margin:0">LEASECOMPASS RENT RECEIPT · ${number}</p><h3>Rent receipt</h3><div class="amount">${money(p.amount)}</div><div class="kv"><span>Received from</span><strong>${esc(l?l.tenant:'Tenant')}</strong><span>Property / unit</span><strong>${esc(l?unitLabel(l.unitId):'—')}</strong><span>Rent month</span><strong>${monthName}</strong><span>Payment date</span><strong>${fmtDate(p.date)}</strong><span>Method</span><strong>${esc(p.method)}</strong><span>Remaining balance for ${monthName}</span><strong>${money(balance)}</strong>${p.notes?`<span>Notes</span><strong>${esc(p.notes)}</strong>`:''}<span>Received by</span><strong>${esc(state.settings.businessName||'Landlord / property manager')}</strong></div><p class="muted small" style="margin-top:22px">Generated from the payment recorded in LeaseCompass. Keep with your rental records.</p></div>`;
+}
+function openReceipt(paymentId){openModal('Printable rent receipt','Print it or save it as a PDF from your browser.',`${receiptHTML(paymentId)}<div class="actions" style="margin-top:16px"><button class="btn primary" onclick="printReceipt('${paymentId}')">Print / save PDF</button><button class="btn" onclick="closeModal()">Close</button></div>`);}
+function printReceipt(paymentId){$('#receiptPrint').innerHTML=receiptHTML(paymentId);document.body.classList.add('print-receipt');window.print();setTimeout(()=>document.body.classList.remove('print-receipt'),500);}
+function calculatorHTML(){
+ const leases=activeLeases();if(!leases.length)return '';
+ if(!leases.some(l=>l.id===calc.leaseId))calc.leaseId=leases[0].id;
+ const l=leaseById(calc.leaseId);const rent=Number(l.rent||0);const daily=rent*12/365;const vacancyLoss=daily*Number(calc.vacantDays||0);const total=vacancyLoss+Number(calc.turnoverCost||0);const monthlyGain=rent*Number(calc.increasePct||0)/100;const annualGain=monthlyGain*12;const payback=monthlyGain?total/monthlyGain:0;
+ return `<div class="card" style="margin-top:16px"><h3>Vacancy & rent-change planner</h3><p class="muted">Price empty days and turnover before they surprise you, then see what a rent increase really earns.</p><div class="form">
+ <div class="field"><label>Lease</label><select onchange="calc.leaseId=this.value;render()">${leases.map(x=>`<option value="${x.id}" ${x.id===calc.leaseId?'selected':''}>${esc(x.tenant)} · ${esc(unitLabel(x.unitId))} · ${money(x.rent)}/mo</option>`).join('')}</select></div>
+ <div class="field"><label>Vacant days</label><input type="number" min="0" max="365" value="${esc(calc.vacantDays)}" oninput="calc.vacantDays=Math.max(0,num(this.value));refreshCalc()"></div>
+ <div class="field"><label>Turnover cost</label><input type="number" min="0" step="1" value="${esc(calc.turnoverCost)}" oninput="calc.turnoverCost=Math.max(0,num(this.value));refreshCalc()"></div>
+ <div class="field"><label>Rent increase %</label><input type="number" min="0" max="50" step="0.5" value="${esc(calc.increasePct)}" oninput="calc.increasePct=num(this.value);refreshCalc()"></div></div>
+ <div class="calcresult" id="calcResult">${calcResultsHTML(rent,vacancyLoss,total,monthlyGain,annualGain,payback)}</div>
+ <p class="muted small">Estimate only: daily rent = monthly rent × 12 ÷ 365. Check your lease and local rules before changing rent.</p></div>`;
+}
+function calcResultsHTML(rent,vacancyLoss,total,monthlyGain,annualGain,payback){return `<div><label>Forgone rent while vacant</label><strong>${money(vacancyLoss)}</strong></div><div><label>Vacancy + turnover impact</label><strong>${money(total)}</strong></div><div><label>New rent after increase</label><strong>${money(rent+monthlyGain)}/mo</strong></div><div><label>Extra rent per year</label><strong>${money(annualGain)}</strong></div><div><label>Months of increase to offset turnover</label><strong>${payback?payback.toFixed(1):'—'}</strong></div><div><label>Cost of one vacant week</label><strong>${money(rent*12/52)}</strong></div>`;}
+function refreshCalc(){const l=leaseById(calc.leaseId);if(!l)return;const rent=Number(l.rent||0);const vacancyLoss=rent*12/365*Number(calc.vacantDays||0);const total=vacancyLoss+Number(calc.turnoverCost||0);const monthlyGain=rent*Number(calc.increasePct||0)/100;$('#calcResult').innerHTML=calcResultsHTML(rent,vacancyLoss,total,monthlyGain,monthlyGain*12,monthlyGain?total/monthlyGain:0);}
+
+function markPaid(leaseId,m=selectedMonth){const row=rentRows(m).find(r=>r.lease.id===leaseId);if(!row||row.balance<=0){toast('Nothing outstanding for this lease.');return;}state.payments.push({id:uid(),leaseId,month:m,date:today(),amount:row.balance,method:'Bank transfer',notes:'Marked paid in full'});save();toast(`Marked paid: ${money(row.balance)} from ${row.lease.tenant}.`);render();}
+function moneyToProtect(){const items=actionItems();const parts={overdue:0,deposit:0,repairs:0,vacancy:0};items.forEach(i=>{if(i.impactLabel==='rent outstanding')parts.overdue+=i.impact;else if(i.impactLabel==='deposit held')parts.deposit+=i.impact;else if(i.impactLabel==='estimated cost')parts.repairs+=i.impact;else if(i.impactLabel==='monthly rent at risk')parts.vacancy+=i.impact;});return {parts,total:parts.overdue+parts.deposit+parts.repairs+parts.vacancy,items};}
+function heroHTML(t,pct){
+ const mp=moneyToProtect();const occupied=state.units.filter(u=>state.leases.some(l=>l.unitId===u.id&&leaseCurrent(l))).length;
+ const next=mp.items[0];
+ const part=(label,v)=>v?`<div><span>${label}</span><strong>${money(v)}</strong></div>`:'';
+ return `<section class="hero"><div class="hero-grid">
+  <div><p class="eyebrow">Money to protect</p><div class="hero-num">${money(mp.total)}</div>
+  <p>${mp.total?'Every dollar below is tied to a named tenant, deadline, repair or empty unit — work the Action Center and watch it fall.':'Nothing at risk right now. Rent, deadlines, repairs and occupancy are all under control.'}</p>
+  <div class="hero-parts">${part('Overdue rent',mp.parts.overdue)}${part('Deposits on ending leases',mp.parts.deposit)}${part('Urgent repair estimates',mp.parts.repairs)}${part('Vacant-unit rent at risk',mp.parts.vacancy)}</div></div>
+  <div><div class="ring" style="--pct:${pct}"><div class="ring-in"><div><strong>${pct}%</strong><span>rent collected</span></div></div></div>
+  <p style="text-align:center">${money(t.collected)} of ${money(t.expected)} expected<br>${occupied} of ${state.units.length} units occupied</p></div>
+  <div class="hero-next"><p class="eyebrow">Next best move</p>${next?`<h4>${esc(next.title)}</h4><p>${esc(next.text)}</p><div class="actions">${next.buttons}</div>`:'<h4>All clear</h4><p>No overdue rent, urgent repairs, vacancies or lease deadlines in the next 60 days.</p>'}</div>
+ </div></section>`;
+}
+function weeklyBriefText(){
+ const t=totalsForMonth(monthKey(today()));const mp=moneyToProtect();
+ const soon=activeLeases().filter(l=>l.endDate&&daysFromToday(l.endDate)>=0&&daysFromToday(l.endDate)<=60);
+ const open=state.maintenance.filter(m=>m.status!=='Completed');
+ const lines=[`LeaseCompass weekly brief — ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}`,
+ `Rent: ${money(t.collected)} collected of ${money(t.expected)} expected this month; ${money(t.outstanding)} outstanding${t.overdue?` across ${t.overdue} overdue lease${t.overdue===1?'':'s'}`:''}.`,
+ `Money to protect: ${money(mp.total)} (overdue rent ${money(mp.parts.overdue)}, deposits on ending leases ${money(mp.parts.deposit)}, urgent repairs ${money(mp.parts.repairs)}, vacancy rent at risk ${money(mp.parts.vacancy)}).`,
+ soon.length?`Lease deadlines: ${soon.map(l=>`${l.tenant} ends ${fmtDate(l.endDate)} (deposit held ${money(l.deposit)})`).join('; ')}.`:'Lease deadlines: none in the next 60 days.',
+ open.length?`Open repairs: ${open.map(m=>`${m.title} (${m.priority}, ${m.status})`).join('; ')}.`:'Open repairs: none.',
+ mp.items.length?`Next moves: ${mp.items.slice(0,3).map((i,n)=>`${n+1}. ${i.title}`).join(' ')}`:'Next moves: none — portfolio is quiet.'];
+ return lines.join('\n');
+}
+async function copyBrief(){try{await navigator.clipboard.writeText(weeklyBriefText());toast('Weekly brief copied.');}catch{toast('Copy blocked by browser — select the brief text manually.');}}
+function briefHTML(){return `<div class="card brief" style="margin-bottom:16px"><p class="eyebrow">Weekly brief</p><h3>Your week, written for you</h3>${weeklyBriefText().split('\n').slice(1).map(l=>`<p>${esc(l)}</p>`).join('')}<div class="actions"><button class="btn small brass" onclick="copyBrief()">Copy brief</button></div></div>`;}
+function chartHTML(){
+ const months=[];const base=new Date();
+ for(let i=5;i>=0;i--){const d=new Date(base.getFullYear(),base.getMonth()-i,1);const m=d.toISOString().slice(0,7);const rows=rentRows(m);const collected=rows.reduce((s,r)=>s+Math.min(r.paid,r.due),0);const tx=txTotals(x=>monthKey(x.date)===m);months.push({label:d.toLocaleDateString('en-US',{month:'short'}),inc:collected+tx.income,out:tx.expenses});}
+ const max=Math.max(1,...months.flatMap(x=>[x.inc,x.out]));
+ return `<div class="card chart-card" style="margin-bottom:16px"><p class="eyebrow">Cash flow</p><h3>Last 6 months</h3><p class="sub">Rent collected plus other income, against recorded expenses.</p><div class="chart">${months.map(x=>`<div class="col"><div class="bars"><div class="bar in" style="height:${Math.max(3,x.inc/max*118)}px" title="In ${money(x.inc)}"></div><div class="bar out" style="height:${Math.max(3,x.out/max*118)}px" title="Out ${money(x.out)}"></div></div><span class="mlab">${x.label}</span></div>`).join('')}</div><div class="legend"><span><i style="background:var(--green)"></i>Money in</span><span><i style="background:var(--brass)"></i>Expenses</span></div></div>`;
+}
+function unitStripHTML(){
+ if(!state.units.length)return '';
+ const rows=rentRows(monthKey(today()));
+ const cards=state.units.map(u=>{const l=state.leases.find(x=>x.unitId===u.id&&leaseCurrent(x));const r=l?rows.find(x=>x.lease.id===l.id):null;
+  const cls=!l?'gray':r&&r.balance>0&&r.daysLate>0?'bad':r&&r.balance>0?'warn':'';
+  const status=!l?'Vacant':r?r.status:'Active';
+  const days=l&&l.endDate?daysFromToday(l.endDate):null;
+  return `<div class="unitcard ${cls}"><h4>${esc(unitLabel(u.id))}</h4><p>${l?esc(l.tenant):'No current lease'}${days!==null&&days>=0?` · lease ends in ${days} days`:''}</p><div class="rent">${l?money(l.rent)+'<span class="muted small">/mo</span>':'—'}</div><p style="margin-top:8px">${badge(status)}${r&&r.balance>0?` <strong>${money(r.balance)}</strong> <span class="muted">outstanding</span>`:''}</p></div>`;}).join('');
+ return `<div class="card" style="margin-bottom:16px"><p class="eyebrow">Portfolio</p><h3>Every unit at a glance</h3><p class="sub">Tenant, rent, lease runway and this month's status — no table digging.</p><div class="unitstrip">${cards}</div></div>`;
+}
+
+
+function conceptDashboardHTML(t,pct,soon,openMaint,monthTx){
+ const hour=new Date().getHours();const greet=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+ const name=(state.settings.businessName||'').trim().split(' ')[0];
+ const items=actionItems();
+ const overdueRows=t.rows.filter(r=>r.balance>0&&r.daysLate>0);
+ const overdueAmt=overdueRows.reduce((s,r)=>s+r.balance,0);
+ const owing=t.rows.filter(r=>r.balance>0).length;
+ const nextLease=soon[0];
+ const monthName=new Date(selectedMonth+'-02T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
+ const arcLen=251.2, arcOn=Math.min(pct,100)/100*arcLen;
+ const active=activeLeases().filter(l=>leaseCurrent(l)).length;
+ const inProgress=openMaint.filter(m=>m.status==='In progress').length;
+ const firstProp=state.properties[0];
+ const propUnits=firstProp?state.units.filter(u=>u.propertyId===firstProp.id):[];
+ const propRent=activeLeases().filter(l=>propUnits.some(u=>u.id===l.unitId)).reduce((s,l)=>s+Number(l.rent||0),0);
+ const nextDue=t.rows.filter(r=>r.balance>0).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))[0];
+ const bell='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg>';
+ return `<div class="concept">
+ <div class="greet"><div><h2>${greet}${name?', '+esc(name):''}</h2><p>Here's your portfolio at a glance.</p></div><div class="datechip">${new Date().toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</div></div>
+ <section class="ac-hero">
+  <div class="ac-head"><div class="ac-title"><div class="ac-bell">${bell}</div><div><h3>Action Center</h3><p>${items.length} item${items.length===1?'':'s'} need${items.length===1?'s':''} attention</p></div></div><button class="viewall" onclick="openActionList()">View all &rsaquo;</button></div>
+  <div class="ac-amount">${money(t.outstanding)} <span>to collect</span></div>
+  <p class="ac-sub">from ${owing} tenant${owing===1?'':'s'} this month</p>
+  <button class="ac-row" onclick="go('rent')"><span class="dot bad">!</span><span><h4>Overdue rent</h4><p>${overdueRows.length} tenant${overdueRows.length===1?'':'s'} &middot; ${money(overdueAmt)} overdue</p></span><span class="chev">&rsaquo;</span></button>
+  ${nextLease?`<button class="ac-row" onclick="go('leases')"><span class="dot warn">&#128197;</span><span><h4>Lease ending soon</h4><p>${esc(unitLabel(nextLease.unitId))} &middot; in ${daysFromToday(nextLease.endDate)} days</p></span><span class="chev">&rsaquo;</span></button>`:`<button class="ac-row" onclick="go('leases')"><span class="dot warn">&#10003;</span><span><h4>No lease deadlines</h4><p>Nothing ending in the next 60 days</p></span><span class="chev">&rsaquo;</span></button>`}
+ </section>
+ <div class="card collect-card">
+  <div><h3>Collected rent</h3><p class="sub" style="margin-bottom:2px">${monthName}</p>
+   <div class="arcwrap"><svg width="190" height="104" viewBox="0 0 190 104" role="img" aria-label="${pct}% collected"><path d="M15 96 A80 80 0 0 1 175 96" fill="none" stroke="#e7dfca" stroke-width="15" stroke-linecap="round"/><path d="M15 96 A80 80 0 0 1 175 96" fill="none" stroke="#177a52" stroke-width="15" stroke-linecap="round" stroke-dasharray="${arcOn.toFixed(1)} ${arcLen}"/></svg>
+   <div class="pct">${pct}%<small>collected</small></div><p>${money(t.collected)} of ${money(t.expected)}</p></div></div>
+  <div>
+   <div class="kvrow"><span class="ic" style="background:var(--mint);color:var(--green2)">${ICONS.dashboard}</span><span><strong>${money(t.collected)}</strong><span>Received</span></span></div>
+   <div class="kvrow"><span class="ic" style="background:var(--amberbg);color:var(--amber)">&#9719;</span><span><strong>${money(t.outstanding)}</strong><span>Remaining</span></span></div>
+   <button class="btn small" style="border:0;box-shadow:none;color:var(--green2);font-weight:800" onclick="go('reports')">View report &rsaquo;</button>
+  </div>
+ </div>
+ <div class="quad">
+  <button onclick="go('rent')"><span class="ic" style="background:var(--pine);color:#fff">${ICONS.money}</span><h4>Rent</h4><p>${money(t.collected)} collected</p>${overdueRows.length?`<span class="tag">&bull; ${overdueRows.length} overdue</span>`:'<span class="tag green">All paid</span>'}</button>
+  <button onclick="go('leases')"><span class="ic" style="background:#dcead9;color:var(--green2)">${ICONS.leases}</span><h4>Leases</h4><p>${active} active</p>${soon.length?`<span class="tag green">${soon.length} ending soon</span>`:''}</button>
+  <button onclick="go('maintenance')"><span class="ic" style="background:#f7dfae;color:#8a6420">${ICONS.maintenance}</span><h4>Repairs</h4><p>${openMaint.length} open request${openMaint.length===1?'':'s'}<br>${inProgress} in progress</p></button>
+  <button onclick="go('reports')"><span class="ic" style="background:#dde3f5;color:#43548c">${ICONS.reports}</span><h4>Reports</h4><p>Income &amp; expenses<br>Net ${money(monthTx.income-monthTx.expenses)}</p></button>
+ </div>
+ <div class="card upcoming"><div class="upcoming-head"><h3>Upcoming</h3><button class="linkbtn" onclick="go('properties')">See all</button></div><div class="upcoming-row"><img class="upcoming-photo" src="${PROPERTY_PHOTO}" alt="Rental property" width="76" height="56"><div class="upcoming-meta"><p style="margin:0 0 2px;font-weight:750">${firstProp?esc(firstProp.name):'No property yet'}</p><p class="muted small" style="margin:0">${propUnits.length} unit${propUnits.length===1?'':'s'} &middot; ${money(propRent)} / mo</p></div>${nextDue?`<span class="datechip">Rent due ${fmtDate(nextDue.dueDate)}</span>`:''}</div></div>
+ <div class="monthbar"><select aria-label="Month" onchange="selectedMonth=this.value;render()">${monthOptions()}</select><button class="btn primary" onclick="openPaymentForm()">Record payment</button></div>
+ </div>`;
+}
+
+function openActionList(){const d=document.getElementById('actionList');if(d){d.open=true;d.scrollIntoView({behavior:'smooth'});}}
+function viewDashboard(){
+ setHead('Dashboard','Rent, leases, expenses and maintenance in one calm place.',`<button class="btn" onclick="loadSample()">Load sample data</button><button class="btn primary" onclick="openLeaseForm()">Add tenant & lease</button>`);
+ if(!state.properties.length){$('#view').innerHTML=empty('Start with your first property','Add a property, then a unit and lease. LeaseCompass will build the monthly rent ledger for you.',`<button class="btn primary" onclick="openPropertyForm()">Add property</button> <button class="btn" onclick="loadSample()">Explore sample data</button>`);return;}
+ const t=totalsForMonth(selectedMonth);const pct=t.expected?Math.round(t.collected/t.expected*100):0;
+ const soon=activeLeases().filter(l=>l.endDate&&new Date(l.endDate)>=new Date(today())&&(new Date(l.endDate)-new Date(today()))/86400000<=60).sort((a,b)=>a.endDate.localeCompare(b.endDate));
+ const openMaint=state.maintenance.filter(m=>m.status!=='Completed').sort((a,b)=>(a.priority==='Urgent'?0:1)-(b.priority==='Urgent'?0:1));
+ const monthTx=txTotals(x=>monthKey(x.date)===selectedMonth);
+ $('#view').innerHTML=`
+ ${conceptDashboardHTML(t,pct,soon,openMaint,monthTx)}
+ <div class="belowfold">
+ <details class="dash-more" id="actionList"><summary>Action Center — all next moves</summary>${actionCenterHTML()}</details>
+ <details class="dash-more"><summary>Weekly brief</summary>${briefHTML()}</details>
+ </div>`;
+}
+function viewRent(){
+ setHead('Rent ledger','Monthly charges, partial payments and arrears.',`<button class="btn primary" onclick="openPaymentForm()">Record payment</button>`);
+ const t=totalsForMonth(selectedMonth);
+ $('#view').innerHTML=`<div class="toolbar"><div class="field"><label>Month</label><select onchange="selectedMonth=this.value;render()">${monthOptions()}</select></div><div class="spacer"></div><button class="btn" onclick="exportCSV('rent')">Export CSV</button><button class="btn" onclick="window.print()">Print rent roll</button></div>
+ ${t.rows.length?`<div class="card"><table><thead><tr><th>Tenant</th><th>Unit</th><th>Due date</th><th>Rent</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody>${t.rows.map(r=>`<tr><td><strong>${esc(r.lease.tenant)}</strong></td><td>${esc(unitLabel(r.lease.unitId))}</td><td>${fmtDate(r.dueDate)}</td><td>${money(r.due)}</td><td>${money(r.paid)}</td><td><strong>${money(r.balance)}</strong></td><td>${badge(r.status)}</td><td>${r.balance>0?`<button class="btn small" onclick="openReminder('${r.lease.id}','${selectedMonth}')">Remind</button> `:''}<button class="btn small" onclick="openPaymentForm('${r.lease.id}')">Record</button></td></tr>`).join('')}</tbody></table></div>`:
+ empty('No rent charges for this month','Add an active lease with a start date in or before this month.',`<button class="btn primary" onclick="openLeaseForm()">Add tenant & lease</button>`)}
+ <div class="card" style="margin-top:16px"><h3>Payments in ${selectedMonth}</h3>${state.payments.filter(p=>p.month===selectedMonth).length?`<table><thead><tr><th>Date</th><th>Tenant</th><th>Method</th><th>Amount</th><th>Notes</th><th></th></tr></thead><tbody>${state.payments.filter(p=>p.month===selectedMonth).sort((a,b)=>b.date.localeCompare(a.date)).map(p=>{const l=leaseById(p.leaseId);return `<tr><td>${fmtDate(p.date)}</td><td>${esc(l?l.tenant:'Deleted lease')}</td><td>${esc(p.method)}</td><td>${money(p.amount)}</td><td>${esc(p.notes)}</td><td><button class="btn small" onclick="openReceipt('${p.id}')">Receipt</button> <button class="btn small danger" onclick="deleteItem('payments','${p.id}')">Delete</button></td></tr>`}).join('')}</tbody></table>`:'<p class="muted">No payments recorded yet.</p>'}</div>`;
+}
+function viewProperties(){
+ setHead('Properties','Properties and units you manage.',`<button class="btn" onclick="openUnitForm()">Add unit</button><button class="btn primary" onclick="openPropertyForm()">Add property</button>`);
+ $('#view').innerHTML=state.properties.length?`${unitStripHTML()}<div class="grid cols3">${state.properties.map(p=>{const units=state.units.filter(u=>u.propertyId===p.id);return `<div class="card"><h3>${esc(p.name)}</h3><p class="muted">${esc(p.address||'No address saved')}</p><div class="kv"><span>Units</span><strong>${units.length}</strong><span>Active leases</span><strong>${activeLeases().filter(l=>units.some(u=>u.id===l.unitId)).length}</strong></div><div class="list" style="margin-top:14px">${units.map(u=>`<div class="item"><div><h4>${esc(u.name)}</h4><p>${esc(u.beds||'')} ${u.baths?'· '+esc(u.baths)+' bath':''}</p></div><button class="btn small" onclick="openUnitForm('${u.id}')">Edit</button></div>`).join('')||'<p class="muted">No units yet.</p>'}</div><div class="actions" style="margin-top:14px"><button class="btn small" onclick="openPropertyForm('${p.id}')">Edit property</button><button class="btn small" onclick="openUnitForm('', '${p.id}')">Add unit</button></div></div>`}).join('')}</div>`:
+ empty('No properties yet','Add your first property to begin.',`<button class="btn primary" onclick="openPropertyForm()">Add property</button>`);
+}
+function leaseStatus(l){if(l.status==='ended')return 'Ended';if(l.endDate&&(new Date(l.endDate)-new Date(today()))/86400000<=60&&(new Date(l.endDate)-new Date(today()))>=0)return 'Ending soon';return 'Active';}
+function viewLeases(){
+ setHead('Tenants & leases','Lease dates, deposits and rent amounts.',`<button class="btn primary" onclick="openLeaseForm()">Add tenant & lease</button>`);
+ $('#view').innerHTML=state.leases.length?`<div class="card"><table><thead><tr><th>Tenant</th><th>Unit</th><th>Lease</th><th>Rent</th><th>Deposit held</th><th>Status</th><th></th></tr></thead><tbody>${state.leases.map(l=>`<tr><td><strong>${esc(l.tenant)}</strong><br><span class="muted small">${esc(l.contact||'')}</span></td><td>${esc(unitLabel(l.unitId))}</td><td>${fmtDate(l.startDate)} – ${l.endDate?fmtDate(l.endDate):'Open-ended'}</td><td>${money(l.rent)}<br><span class="muted small">Due day ${esc(l.dueDay)}</span></td><td>${money(l.deposit)}</td><td>${badge(leaseStatus(l))}</td><td><button class="btn small" onclick="openLeaseForm('${l.id}')">Edit</button></td></tr>`).join('')}</tbody></table></div>`:
+ empty('No leases yet','Add a tenant and lease after creating a property and unit.',`<button class="btn primary" onclick="openLeaseForm()">Add tenant & lease</button>`);
+}
+function viewMoney(){
+ setHead('Income & expenses','A clear record for monthly reviews and year-end organization.',`<button class="btn primary" onclick="openTxForm()">Add transaction</button>`);
+ const tx=state.transactions.filter(t=>monthKey(t.date)===selectedMonth).sort((a,b)=>b.date.localeCompare(a.date));
+ const tot=txTotals(t=>monthKey(t.date)===selectedMonth);
+ $('#view').innerHTML=`<div class="toolbar"><div class="field"><label>Month</label><select onchange="selectedMonth=this.value;render()">${monthOptions()}</select></div><div class="spacer"></div><button class="btn" onclick="exportCSV('transactions')">Export CSV</button></div>
+ <div class="grid stats" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><label>Income</label><strong>${money(tot.income)}</strong></div><div class="card stat"><label>Expenses</label><strong>${money(tot.expenses)}</strong></div><div class="card stat"><label>Net</label><strong>${money(tot.income-tot.expenses)}</strong></div></div>
+ <div class="card" style="margin-top:16px">${tx.length?`<table><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Property / unit</th><th>Amount</th><th>Notes</th><th></th></tr></thead><tbody>${tx.map(t=>`<tr><td>${fmtDate(t.date)}</td><td>${badge(t.type==='income'?'Active':'Ending soon').replace(/Active|Ending soon/,t.type)}</td><td>${esc(t.category)}</td><td>${t.unitId?esc(unitLabel(t.unitId)):'General'}</td><td><strong>${t.type==='expense'?'−':''}${money(t.amount)}</strong></td><td>${esc(t.notes)}</td><td><button class="btn small" onclick="openTxForm('${t.id}')">Edit</button></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No income or expenses recorded for this month.</p>'}</div>
+ <p class="muted small">Rent payments are tracked in the rent ledger. Add other income here, such as late fees or reimbursements. This is an organizational record, not tax advice.</p>`;
+}
+function viewMaintenance(){
+ setHead('Maintenance','Requests, priorities, vendors and costs.',`<button class="btn primary" onclick="openMaintForm()">Add request</button>`);
+ const items=[...state.maintenance].sort((a,b)=>(a.status==='Completed')-(b.status==='Completed')||b.reportedDate.localeCompare(a.reportedDate));
+ $('#view').innerHTML=items.length?`<div class="grid cols2">${items.map(m=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:12px"><h3>${esc(m.title)}</h3>${badge(m.priority)}</div><p class="muted">${esc(unitLabel(m.unitId))} · Reported ${fmtDate(m.reportedDate)}</p><div class="kv"><span>Status</span><strong>${esc(m.status)}</strong><span>Vendor</span><strong>${esc(m.vendor||'—')}</strong><span>Estimated</span><strong>${money(m.estimatedCost)}</strong><span>Actual</span><strong>${money(m.actualCost)}</strong></div>${m.notes?`<p>${esc(m.notes)}</p>`:''}<div class="actions" style="margin-top:14px"><button class="btn small" onclick="openMaintForm('${m.id}')">Edit</button>${m.status!=='Completed'?`<button class="btn small" onclick="completeMaint('${m.id}')">Mark completed</button>`:''}</div></div>`).join('')}</div>`:
+ empty('No maintenance requests','Add a request when something needs attention.',`<button class="btn primary" onclick="openMaintForm()">Add request</button>`);
+}
+function viewReports(){
+ setHead('Reports & exports','Printable summaries and spreadsheet-friendly CSV files.',`<button class="btn" onclick="window.print()">Print report</button>`);
+ const years=[...new Set([String(new Date().getFullYear()),...state.transactions.map(t=>t.date.slice(0,4)),...state.payments.map(p=>p.month.slice(0,4))])].sort().reverse();
+ if(!years.includes(reportYear))reportYear=years[0];
+ const yearTx=state.transactions.filter(t=>t.date.startsWith(reportYear));
+ const cats={};yearTx.forEach(t=>{cats[t.category]=cats[t.category]||{income:0,expense:0};cats[t.category][t.type]+=Number(t.amount||0);});
+ const rentPaid=state.payments.filter(p=>p.month.startsWith(reportYear)).reduce((s,p)=>s+Number(p.amount||0),0);
+ const tot=txTotals(t=>t.date.startsWith(reportYear));
+ $('#view').innerHTML=`<div class="toolbar no-print"><div class="field"><label>Year</label><select onchange="reportYear=this.value;render()">${years.map(y=>`<option ${y===reportYear?'selected':''}>${y}</option>`).join('')}</select></div><div class="spacer"></div><button class="btn" onclick="exportCSV('rent')">Rent CSV</button><button class="btn" onclick="exportCSV('transactions')">Income & expenses CSV</button><button class="btn" onclick="exportCSV('maintenance')">Maintenance CSV</button></div>
+ <div class="printonly"><h2>LeaseCompass yearly summary — ${reportYear}</h2><p>${esc(state.settings.businessName||'Rental property records')}</p></div>
+ <div class="grid stats" style="grid-template-columns:repeat(3,1fr)"><div class="card stat"><label>Rent payments recorded</label><strong>${money(rentPaid)}</strong></div><div class="card stat"><label>Other income</label><strong>${money(tot.income)}</strong></div><div class="card stat"><label>Expenses</label><strong>${money(tot.expenses)}</strong></div></div>
+ <div class="card" style="margin-top:16px"><h3>Income and expenses by category</h3>${Object.keys(cats).length?`<table><thead><tr><th>Category</th><th>Income</th><th>Expenses</th><th>Net</th></tr></thead><tbody>${Object.entries(cats).sort().map(([c,v])=>`<tr><td>${esc(c)}</td><td>${money(v.income)}</td><td>${money(v.expense)}</td><td><strong>${money(v.income-v.expense)}</strong></td></tr>`).join('')}</tbody></table>`:'<p class="muted">No transactions recorded for this year.</p>'}</div>
+ ${chartHTML()}${calculatorHTML()}
+ <p class="muted small">This summary helps organize records for review with your tax professional. It is not tax advice and does not file taxes.</p>`;
+}
+
+const PRINTABLES=[
+ ['rent-roll','Rent Roll','Monthly rent due, paid, balance and status for the selected month.'],
+ ['leases','Lease & Deposit Tracker','Lease dates, rent, due day and deposits held.'],
+ ['tenants','Tenant Directory','Tenant contact notes by property and unit.'],
+ ['money','Income & Expense Log','Recorded income and expenses with blank writing rows.'],
+ ['maintenance','Maintenance Log','Repairs, priority, vendor, cost and status.'],
+ ['move-in','Move-In Checklist','Keys, meters, condition notes and signatures.'],
+ ['move-out','Move-Out Checklist','Condition, forwarding address and deposit closing.']
+];
+let printablePreview='rent-roll';
+function blankRows(n,cols){return Array.from({length:n},()=>`<tr>${'<td>&nbsp;</td>'.repeat(cols)}</tr>`).join('');}
+function printTable(heads,rows,blanks=6){return `<table class="print-table"><thead><tr>${heads.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.join('')}${blankRows(blanks,heads.length)}</tbody></table>`;}
+function printableHTML(id){
+ const biz=esc(state.settings.businessName||'LeaseCompass rental records');
+ const head=(title,sub)=>`<div class="print-sheet"><p class="eyebrow">LeaseCompass printable</p><h2>${title}</h2><p class="sub">${biz} · ${sub}</p>`;
+ if(id==='rent-roll'){const t=totalsForMonth(selectedMonth);const rows=t.rows.map(r=>`<tr><td>${esc(unitLabel(r.lease.unitId))}</td><td>${esc(r.lease.tenant)}</td><td>${fmtDate(r.dueDate)}</td><td>${money(r.due)}</td><td>${money(r.paid)}</td><td>${money(r.balance)}</td><td>${esc(r.status)}</td></tr>`);return head('Rent Roll',selectedMonth)+printTable(['Property / unit','Tenant','Due date','Rent due','Paid','Balance','Status'],rows,5)+`<p><strong>Expected:</strong> ${money(t.expected)} &nbsp; <strong>Collected:</strong> ${money(t.collected)} &nbsp; <strong>Outstanding:</strong> ${money(t.outstanding)}</p></div>`;}
+ if(id==='leases'){const rows=state.leases.map(l=>`<tr><td>${esc(unitLabel(l.unitId))}</td><td>${esc(l.tenant)}</td><td>${fmtDate(l.startDate)}</td><td>${fmtDate(l.endDate)}</td><td>${money(l.rent)}</td><td>${esc(l.dueDay)}</td><td>${money(l.deposit)}</td><td>${esc(leaseStatus(l))}</td></tr>`);return head('Lease & Deposit Tracker','all recorded leases')+printTable(['Property / unit','Tenant','Start','End','Rent','Due day','Deposit held','Status'],rows,6)+'</div>';}
+ if(id==='tenants'){const rows=activeLeases().map(l=>`<tr><td>${esc(l.tenant)}</td><td>${esc(unitLabel(l.unitId))}</td><td>${esc(l.contact||'')}</td><td>${fmtDate(l.endDate)}</td><td></td></tr>`);return head('Tenant Directory','active tenants')+printTable(['Tenant','Property / unit','Contact','Lease ends','Notes'],rows,8)+'</div>';}
+ if(id==='money'){const rows=[...state.transactions].sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<tr><td>${fmtDate(t.date)}</td><td>${esc(t.type)}</td><td>${esc(t.category)}</td><td>${t.unitId?esc(unitLabel(t.unitId)):'General'}</td><td>${money(t.amount)}</td><td>${esc(t.notes||'')}</td></tr>`);return head('Income & Expense Log','recorded transactions')+printTable(['Date','Type','Category','Property / unit','Amount','Vendor / notes'],rows,10)+'</div>';}
+ if(id==='maintenance'){const rows=state.maintenance.map(m=>`<tr><td>${fmtDate(m.reportedDate)}</td><td>${esc(unitLabel(m.unitId))}</td><td>${esc(m.title)}</td><td>${esc(m.priority)}</td><td>${esc(m.status)}</td><td>${esc(m.vendor||'')}</td><td>${money(m.estimatedCost)}</td><td>${money(m.actualCost)}</td></tr>`);return head('Maintenance Log','repairs and vendors')+printTable(['Reported','Property / unit','Issue','Priority','Status','Vendor','Estimate','Actual'],rows,8)+'</div>';}
+ const items=id==='move-in'?['Keys and remotes handed over','Meter readings recorded','Smoke / CO alarms tested','Walls, floors and ceilings checked','Kitchen appliances checked','Bathroom plumbing checked','Windows, locks and doors checked','Photos taken','Deposit and first rent confirmed','Tenant signature / date','Landlord signature / date']:['Keys and remotes returned','Meter readings recorded','Walls, floors and ceilings checked','Kitchen appliances checked','Bathroom plumbing checked','Windows, locks and doors checked','Cleaning completed','Photos taken','Forwarding address received','Deposit deductions itemized','Deposit balance / refund date','Tenant signature / date','Landlord signature / date'];
+ const title=id==='move-in'?'Move-In Checklist':'Move-Out Checklist';
+ return head(title,'print and complete by hand')+`<p>Property / unit</p><div class="write-line"></div><p>Tenant</p><div class="write-line"></div><p>Date</p><div class="write-line"></div><br><ul class="check-list">${items.map(i=>`<li><span class="box"></span><span>${i}</span></li>`).join('')}</ul><p>Notes</p><div class="write-line"></div><div class="write-line"></div></div>`;
+}
+function viewPrintables(){
+ setHead('Printables','Print templates populated from your current records, with blank rows for handwriting.',`<button class="btn primary" onclick="printPrintable('all')">Print all</button>`);
+ $('#view').innerHTML=`<div class="toolbar no-print"><div class="field"><label>Rent Roll month</label><select onchange="selectedMonth=this.value;render()">${monthOptions()}</select></div><div class="spacer"></div><span class="muted small">US Letter · print or save as PDF</span></div>
+ <div class="print-grid">${PRINTABLES.map(([id,title,desc])=>`<div class="card print-card"><h3>${title}</h3><p>${desc}</p><div class="actions"><button class="btn" onclick="printablePreview='${id}';render()">Preview</button><button class="btn primary" onclick="printPrintable('${id}')">Print</button></div></div>`).join('')}</div>
+ <div class="no-print" style="margin-top:18px"><h3>Preview</h3>${printableHTML(printablePreview)}</div>`;
+}
+function printPrintable(id){
+ $('#printablePrint').innerHTML=id==='all'?PRINTABLES.map(([pid])=>`<div class="print-page">${printableHTML(pid)}</div>`).join(''):printableHTML(id);
+ document.body.classList.add('print-printable');window.print();setTimeout(()=>document.body.classList.remove('print-printable'),500);
+}
+function viewSettings(){
+ setHead('Settings & backup','Protect your records and make LeaseCompass yours.',`<button class="btn primary" onclick="exportBackup()">Export backup</button>`);
+ $('#view').innerHTML=`<div class="grid cols2">
+ <div class="card"><h3>Preferences</h3><form class="form" onsubmit="saveSettings(event)"><div class="field"><label>Business or owner name</label><input name="businessName" value="${esc(state.settings.businessName)}" placeholder="Optional"></div><div class="field"><label>Currency</label><select name="currency">${['USD','EUR','GBP','CAD','AUD'].map(c=>`<option ${state.settings.currency===c?'selected':''}>${c}</option>`).join('')}</select></div><div class="field full"><button class="btn primary">Save preferences</button></div></form></div>
+ <div class="card"><h3>Backup & restore</h3><p class="muted">Your records are saved in this browser on this device. Export a JSON backup regularly and keep it somewhere safe.</p><div class="actions"><button class="btn primary" onclick="exportBackup()">Export backup</button><button class="btn" onclick="document.querySelector('#importFile').click()">Import backup</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>Sample and reset</h3><div class="actions"><button class="btn" onclick="loadSample()">Load sample data</button><button class="btn danger" onclick="clearAll()">Clear all data</button></div></div>
+ </div><div class="card" style="margin-top:16px"><h3>Quick-start guide</h3><ol><li>Add a property and its units.</li><li>Add each tenant and lease, including rent, due day and deposit held.</li><li>Record rent payments each month, including partial payments.</li><li>Add expenses and maintenance as they happen.</li><li>Use the dashboard Action Center to work overdue rent, deadlines, vacancies and urgent repairs in priority order.</li><li>Copy a polite or firm rent reminder, and print a receipt from any recorded payment.</li><li>Open Printables to print templates populated from your records.</li><li>Export a backup after important updates.</li></ol><p class="muted">LeaseCompass does not sync between devices. To move records, export a backup on one device and import it on another.</p></div>`;
+}
+let lastFocus=null,confirmResolve=null;
+function openModal(title,sub,body){lastFocus=document.activeElement;$('#modalTitle').textContent=title;$('#modalSub').textContent=sub;$('#modalBody').innerHTML=body;$('#modal').classList.add('open');const f=$('#modalBody').querySelector('input,select,textarea,button')||$('#closeModal');setTimeout(()=>f&&f.focus(),30);}
+function closeModal(result){$('#modal').classList.remove('open');if(confirmResolve){const r=confirmResolve;confirmResolve=null;r(!!result);}if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+function confirmBox(title,message,confirmLabel='Confirm',danger=false){return new Promise(resolve=>{confirmResolve=resolve;openModal(title,'',`<p class="muted">${esc(message)}</p><div class="actions" style="margin-top:18px"><button type="button" class="btn ${danger?'danger':'primary'}" id="confirmYes">${esc(confirmLabel)}</button><button type="button" class="btn" id="confirmNo">Cancel</button></div>`);$('#confirmYes').onclick=()=>closeModal(true);$('#confirmNo').onclick=()=>closeModal(false);setTimeout(()=>$('#confirmNo').focus(),40);});}
+$('#closeModal').onclick=()=>closeModal(false);$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal(false);});
+document.addEventListener('keydown',e=>{if(!$('#modal').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeModal(false);}if(e.key==='Tab'){const els=[...$('#modal').querySelectorAll('button,input,select,textarea,a[href]')].filter(el=>!el.disabled&&el.offsetParent!==null);if(!els.length)return;const first=els[0],last=els[els.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+function formData(e){e.preventDefault();return Object.fromEntries(new FormData(e.target).entries());}
+function unitOptions(selected=''){return state.units.map(u=>`<option value="${u.id}" ${u.id===selected?'selected':''}>${esc(unitLabel(u.id))}</option>`).join('');}
+function openPropertyForm(id=''){const p=propById(id)||{name:'',address:''};openModal(id?'Edit property':'Add property','A house, duplex, building or other rental location.',`<form class="form" onsubmit="saveProperty(event,'${id}')"><div class="field full"><label>Property name *</label><input name="name" required value="${esc(p.name)}" placeholder="Maple Street Duplex"></div><div class="field full"><label>Address</label><input name="address" value="${esc(p.address)}" placeholder="Street, city, state"></div><div class="field full actions"><button class="btn primary">Save property</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div></form>`);}
+function saveProperty(e,id){const d=formData(e);if(id)Object.assign(propById(id),d);else state.properties.push({id:uid(),...d});save();closeModal();toast('Property saved.');render();}
+function openUnitForm(id='',propertyId=''){if(!state.properties.length){toast('Add a property first.');openPropertyForm();return;}const u=unitById(id)||{propertyId:propertyId||state.properties[0].id,name:'',beds:'',baths:''};openModal(id?'Edit unit':'Add unit','Each separately rented home or space.',`<form class="form" onsubmit="saveUnit(event,'${id}')"><div class="field"><label>Property *</label><select name="propertyId" required>${state.properties.map(p=>`<option value="${p.id}" ${p.id===u.propertyId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div><div class="field"><label>Unit name *</label><input name="name" required value="${esc(u.name)}" placeholder="Unit A"></div><div class="field"><label>Bedrooms</label><input name="beds" value="${esc(u.beds)}" placeholder="2 bed"></div><div class="field"><label>Bathrooms</label><input name="baths" value="${esc(u.baths)}" placeholder="1"></div><div class="field full actions"><button class="btn primary">Save unit</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div></form>`);}
+function saveUnit(e,id){const d=formData(e);if(id)Object.assign(unitById(id),d);else state.units.push({id:uid(),...d});save();closeModal();toast('Unit saved.');render();}
+function openLeaseForm(id=''){if(!state.units.length){toast('Add a property and unit first.');openUnitForm();return;}const l=leaseById(id)||{unitId:state.units[0].id,tenant:'',contact:'',startDate:today(),endDate:'',rent:'',dueDay:1,deposit:'',status:'active',notes:''};openModal(id?'Edit tenant & lease':'Add tenant & lease','LeaseCompass uses this to create monthly rent charges.',`<form class="form" onsubmit="saveLease(event,'${id}')"><div class="field"><label>Tenant name *</label><input name="tenant" required value="${esc(l.tenant)}"></div><div class="field"><label>Unit *</label><select name="unitId" required>${unitOptions(l.unitId)}</select></div><div class="field"><label>Contact notes</label><input name="contact" value="${esc(l.contact)}" placeholder="Email or phone"></div><div class="field"><label>Status</label><select name="status"><option value="active" ${l.status==='active'?'selected':''}>Active</option><option value="ended" ${l.status==='ended'?'selected':''}>Ended</option></select></div><div class="field"><label>Lease start *</label><input type="date" name="startDate" required value="${esc(l.startDate)}"></div><div class="field"><label>Lease end</label><input type="date" name="endDate" value="${esc(l.endDate)}"></div><div class="field"><label>Monthly rent *</label><input type="number" min="0" step="0.01" name="rent" required value="${esc(l.rent)}"></div><div class="field"><label>Rent due day *</label><input type="number" min="1" max="31" name="dueDay" required value="${esc(l.dueDay)}"></div><div class="field"><label>Deposit held</label><input type="number" min="0" step="0.01" name="deposit" value="${esc(l.deposit)}"></div><div class="field"><label>Notes</label><input name="notes" value="${esc(l.notes||'')}"></div><div class="field full actions"><button class="btn primary">Save lease</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div></form>`);}
+function saveLease(e,id){const d=formData(e);d.rent=num(d.rent);d.deposit=Math.max(0,num(d.deposit));d.dueDay=Math.min(31,Math.max(1,Math.round(num(d.dueDay,1))||1));if(!(d.rent>0)){toast('Enter a rent amount greater than zero.');return;}if(d.endDate&&d.endDate<d.startDate){toast('Lease end date must be after the start date.');return;}if(id)Object.assign(leaseById(id),d);else state.leases.push({id:uid(),...d});save();closeModal();toast('Lease saved.');render();}
+function openPaymentForm(leaseId=''){if(!activeLeases().length){toast('Add an active lease first.');openLeaseForm();return;}const selected=leaseId||activeLeases()[0].id;const row=rentRows(selectedMonth).find(r=>r.lease.id===selected);openModal('Record rent payment','Record full or partial payments for the selected month.',`<form class="form" onsubmit="savePayment(event)"><div class="field"><label>Tenant / lease *</label><select name="leaseId" required>${activeLeases().map(l=>`<option value="${l.id}" ${l.id===selected?'selected':''}>${esc(l.tenant)} · ${esc(unitLabel(l.unitId))}</option>`).join('')}</select></div><div class="field"><label>Rent month *</label><input type="month" name="month" required value="${selectedMonth}"></div><div class="field"><label>Payment date *</label><input type="date" name="date" required value="${today()}"></div><div class="field"><label>Amount *</label><input type="number" min="0.01" step="0.01" name="amount" required value="${row?row.balance:''}"></div><div class="field"><label>Method</label><select name="method">${['Bank transfer','Check','Cash','Card','Payment app','Other'].map(m=>`<option>${m}</option>`).join('')}</select></div><div class="field"><label>Notes</label><input name="notes" placeholder="Optional"></div><div class="field full actions"><button class="btn primary">Save payment</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div></form>`);}
+function savePayment(e){const d=formData(e);d.amount=num(d.amount);if(!(d.amount>0)){toast('Enter an amount greater than zero.');return;}state.payments.push({id:uid(),...d});selectedMonth=d.month;save();closeModal();toast('Payment recorded.');render();}
+const incomeCats=['Late fee','Reimbursement','Deposit received','Other income'];
+const expenseCats=['Repairs','Maintenance','Utilities','Insurance','Property tax','Management fees','Supplies','Cleaning','Travel','Professional services','Mortgage interest','Other expense'];
+function openTxForm(id=''){const t=state.transactions.find(x=>x.id===id)||{type:'expense',date:today(),category:'Repairs',unitId:'',amount:'',notes:''};openModal(id?'Edit transaction':'Add income or expense','Use categories that make year-end review easier.',`<form class="form" onsubmit="saveTx(event,'${id}')"><div class="field"><label>Type *</label><select name="type" id="txType" onchange="updateTxCats()"><option value="expense" ${t.type==='expense'?'selected':''}>Expense</option><option value="income" ${t.type==='income'?'selected':''}>Other income</option></select></div><div class="field"><label>Date *</label><input type="date" name="date" required value="${esc(t.date)}"></div><div class="field"><label>Category *</label><select name="category" id="txCat"></select></div><div class="field"><label>Property / unit</label><select name="unitId"><option value="">General</option>${unitOptions(t.unitId)}</select></div><div class="field"><label>Amount *</label><input type="number" min="0.01" step="0.01" name="amount" required value="${esc(t.amount)}"></div><div class="field"><label>Vendor / receipt reference</label><input name="notes" value="${esc(t.notes)}" placeholder="Vendor, invoice or notes"></div><div class="field full actions"><button class="btn primary">Save transaction</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div></form>`);updateTxCats(t.category);}
+function updateTxCats(selected=''){const type=$('#txType').value;const cats=type==='income'?incomeCats:expenseCats;$('#txCat').innerHTML=cats.map(c=>`<option ${c===selected?'selected':''}>${c}</option>`).join('');}
+function saveTx(e,id){const d=formData(e);d.amount=num(d.amount);if(!(d.amount>0)){toast('Enter an amount greater than zero.');return;}if(id)Object.assign(state.transactions.find(x=>x.id===id),d);else state.transactions.push({id:uid(),...d});selectedMonth=monthKey(d.date);save();closeModal();toast('Transaction saved.');render();}
+function openMaintForm(id=''){if(!state.units.length){toast('Add a property and unit first.');openUnitForm();return;}const m=state.maintenance.find(x=>x.id===id)||{unitId:state.units[0].id,title:'',priority:'Normal',status:'Open',reportedDate:today(),vendor:'',estimatedCost:'',actualCost:'',notes:''};openModal(id?'Edit maintenance':'Add maintenance request','Track the issue from report to completion.',`<form class="form" onsubmit="saveMaint(event,'${id}')"><div class="field full"><label>Issue *</label><input name="title" required value="${esc(m.title)}" placeholder="Kitchen faucet leak"></div><div class="field"><label>Unit *</label><select name="unitId" required>${unitOptions(m.unitId)}</select></div><div class="field"><label>Reported date *</label><input type="date" name="reportedDate" required value="${esc(m.reportedDate)}"></div><div class="field"><label>Priority</label><select name="priority">${['Low','Normal','High','Urgent'].map(p=>`<option ${m.priority===p?'selected':''}>${p}</option>`).join('')}</select></div><div class="field"><label>Status</label><select name="status">${['Open','In progress','Completed'].map(s=>`<option ${m.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div class="field"><label>Vendor</label><input name="vendor" value="${esc(m.vendor)}"></div><div class="field"><label>Estimated cost</label><input type="number" min="0" step="0.01" name="estimatedCost" value="${esc(m.estimatedCost)}"></div><div class="field"><label>Actual cost</label><input type="number" min="0" step="0.01" name="actualCost" value="${esc(m.actualCost)}"></div><div class="field"><label>Notes</label><input name="notes" value="${esc(m.notes)}"></div><div class="field full actions"><button class="btn primary">Save request</button><button type="button" class="btn" onclick="closeModal()">Cancel</button></div></form>`);}
+function saveMaint(e,id){const d=formData(e);d.estimatedCost=Math.max(0,num(d.estimatedCost));d.actualCost=Math.max(0,num(d.actualCost));if(id)Object.assign(state.maintenance.find(x=>x.id===id),d);else state.maintenance.push({id:uid(),...d});save();closeModal();toast('Maintenance saved.');render();}
+async function completeMaint(id){const m=state.maintenance.find(x=>x.id===id);m.status='Completed';if(m.actualCost>0&&await confirmBox('Add expense?','Add the actual cost as a maintenance expense?','Add expense'))state.transactions.push({id:uid(),type:'expense',date:today(),category:'Maintenance',unitId:m.unitId,amount:m.actualCost,notes:m.title});save();toast('Maintenance completed.');render();}
+async function deleteItem(collection,id){if(!await confirmBox('Delete record?','Delete this record? This cannot be undone.','Delete',true))return;state[collection]=state[collection].filter(x=>x.id!==id);save();toast('Record deleted.');render();}
+function saveSettings(e){const d=formData(e);state.settings={...state.settings,...d};save();toast('Preferences saved.');render();}
+function download(name,content,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
+function csvCell(v){return `"${String(v??'').replace(/"/g,'""')}"`;}
+function exportCSV(kind){let rows=[];
+ if(kind==='rent'){rows=[['Month','Tenant','Unit','Due date','Rent due','Paid','Balance','Status'],...rentRows(selectedMonth).map(r=>[selectedMonth,r.lease.tenant,unitLabel(r.lease.unitId),r.dueDate,r.due,r.paid,r.balance,r.status])];}
+ if(kind==='transactions'){rows=[['Date','Type','Category','Unit','Amount','Notes'],...state.transactions.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type,t.category,t.unitId?unitLabel(t.unitId):'General',t.amount,t.notes])];}
+ if(kind==='maintenance'){rows=[['Reported date','Issue','Unit','Priority','Status','Vendor','Estimated cost','Actual cost','Notes'],...state.maintenance.map(m=>[m.reportedDate,m.title,unitLabel(m.unitId),m.priority,m.status,m.vendor,m.estimatedCost,m.actualCost,m.notes])];}
+ download(`leasecompass-${kind}-${today()}.csv`,rows.map(r=>r.map(csvCell).join(',')).join('\n'),'text/csv');toast('CSV exported.');}
+function exportBackup(){download(`leasecompass-backup-${today()}.json`,JSON.stringify(state,null,2),'application/json');toast('Backup exported. Keep it somewhere safe.');}
+$('#importFile').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const imported=sanitizeBackup(JSON.parse(await file.text()));if(!imported)throw new Error('Invalid backup');if(!await confirmBox('Import backup?','Replace current LeaseCompass data with this backup?','Replace data',true))return;state=imported;save();toast('Backup imported.');render();}catch{toast('That file is not a valid LeaseCompass backup.');}e.target.value='';});
+async function clearAll(){if(!await confirmBox('Clear all data?','Clear all LeaseCompass data from this browser? Export a backup first if you may need it.','Clear all',true))return;state=blank();save();route='dashboard';toast('All data cleared.');render();}
+async function loadSample(){if(state.properties.length&&!await confirmBox('Load sample data?','Replace current data with sample data?','Replace data',true))return;const p1=uid(),p2=uid(),u1=uid(),u2=uid(),u3=uid(),l1=uid(),l2=uid(),l3=uid();const now=new Date();const ym=monthKey(today());const start=new Date(now.getFullYear(),now.getMonth()-8,1).toISOString().slice(0,10);const end=new Date(now.getFullYear(),now.getMonth()+4,0).toISOString().slice(0,10);const endSoon=new Date(now.getFullYear(),now.getMonth()+1,15).toISOString().slice(0,10);
+ state={version:1,settings:{currency:'USD',businessName:'Alex Rivera'},properties:[{id:p1,name:'Maple Street Duplex',address:'418 Maple Street, Austin, TX'},{id:p2,name:'Garden Court Condo',address:'22 Garden Court, Denver, CO'}],units:[{id:u1,propertyId:p1,name:'Unit A',beds:'2 bed',baths:'1'},{id:u2,propertyId:p1,name:'Unit B',beds:'3 bed',baths:'2'},{id:u3,propertyId:p2,name:'Condo 4B',beds:'2 bed',baths:'2'}],leases:[{id:l1,unitId:u1,tenant:'Jordan Lee',contact:'jordan@example.com',startDate:start,endDate:end,rent:1450,dueDay:1,deposit:1450,status:'active',notes:''},{id:l2,unitId:u2,tenant:'Priya Shah',contact:'priya@example.com',startDate:start,endDate:endSoon,rent:1850,dueDay:1,deposit:1850,status:'active',notes:''},{id:l3,unitId:u3,tenant:'Alex Morgan',contact:'alex@example.com',startDate:start,endDate:end,rent:1625,dueDay:5,deposit:1200,status:'active',notes:''}],payments:[{id:uid(),leaseId:l1,month:ym,date:ym+'-01',amount:1450,method:'Bank transfer',notes:''},{id:uid(),leaseId:l2,month:ym,date:ym+'-03',amount:900,method:'Payment app',notes:'Partial payment'}],transactions:[{id:uid(),type:'expense',date:ym+'-04',category:'Repairs',unitId:u1,amount:186.4,notes:'Plumber invoice 1042'},{id:uid(),type:'expense',date:ym+'-06',category:'Insurance',unitId:'',amount:142,notes:'Monthly premium'},{id:uid(),type:'income',date:ym+'-03',category:'Late fee',unitId:u2,amount:50,notes:'Recorded separately'}],maintenance:[{id:uid(),unitId:u2,title:'Bathroom exhaust fan noise',priority:'Normal',status:'In progress',reportedDate:today(),vendor:'Bright Electric',estimatedCost:220,actualCost:0,notes:'Tenant available weekday mornings'},{id:uid(),unitId:u3,title:'Replace HVAC filter',priority:'Low',status:'Open',reportedDate:today(),vendor:'',estimatedCost:35,actualCost:0,notes:''}]};save();route='dashboard';selectedMonth=ym;reportYear=String(now.getFullYear());render();}
+(function boot(){let demo=false;try{const q=new URLSearchParams(location.search);demo=!state.properties.length;}catch(e){}if(demo){loadSample();}else{render();}})();
+</script>
+
+
+<style id="demoStyle">
+#demoBanner{position:fixed;top:0;left:0;right:0;z-index:100000;background:#0c2b21;color:#fffdf8;font:700 14px/1.35 system-ui,sans-serif;text-align:center;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+#demoBanner small{display:block;font-weight:500;opacity:.92}
+body{padding-top:74px!important}
+#demoToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:100001;background:#1c2420;color:#fff;padding:12px 16px;border-radius:999px;font:600 14px system-ui;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%)}
+@media print{body>*{display:none!important}body::after{content:"Read-only demo — purchase the full version to print.";display:block;font:700 18px system-ui;padding:40px}}
+</style>
+<div id="demoBanner">READ-ONLY DEMO · Sample data only<small>Browse every section. Adding, editing, saving, exporting and printing are available in the full version.</small></div>
+<div id="demoToast" role="status"></div>
+<script>
+(function(){
+ var allowClick=["^go\\(", "^closeModal\\(\\);go\\(", "^closeModal\\(\\)$", "^printablePreview=", "^openActionList\\(", "^openMoreMenu\\(", "^openReminder\\(", "^openReceipt\\("].map(function(s){return new RegExp(s)});
+ var allowChange=["^selectedMonth=", "^reportYear=", "^calc\\.", "^refreshReminder\\("].map(function(s){return new RegExp(s)});
+ var toast=document.getElementById('demoToast'),timer;
+ function blocked(e){if(e){e.preventDefault();e.stopImmediatePropagation();}toast.textContent='Read-only demo — this is available in the full version.';toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600);return false;}
+ window.__demoBlocked=blocked;
+ document.addEventListener('click',function(e){
+   var el=e.target.closest('[onclick],a,button,input,select,textarea'); if(!el)return;
+   if(/INPUT|SELECT|TEXTAREA/.test(el.tagName)){var oc2=((el.getAttribute('onchange')||'')+' '+(el.getAttribute('oninput')||'')).trim(); if(allowChange.some(function(r){return r.test(oc2)}))return; blocked(e); return;}
+   var oc=(el.getAttribute('onclick')||'').trim();
+   if(oc && allowClick.some(function(r){return r.test(oc)}))return;
+   if(el.tagName==='A' && (el.getAttribute('href')||'').startsWith('#'))return;
+   blocked(e);
+ },true);
+ document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName)){var oc=((e.target.getAttribute('onchange')||'')+' '+(e.target.getAttribute('oninput')||'')).trim(); if(!allowChange.some(function(r){return r.test(oc)}))blocked(e);}},true);
+ ['change','input','submit'].forEach(function(type){
+   document.addEventListener(type,function(e){
+     var oc=((e.target.getAttribute&& (e.target.getAttribute('on'+type)||''))||'').trim();
+     if(oc && allowChange.some(function(r){return r.test(oc)}))return;
+     blocked(e);
+   },true);
+ });
+ function lockFields(){
+   document.querySelectorAll('input,textarea,select').forEach(function(el){
+     var oc=((el.getAttribute('onchange')||'')+' '+(el.getAttribute('oninput')||'')).trim();
+     var ok=allowChange.some(function(r){return r.test(oc)});
+     if(!ok){el.readOnly=true; if(el.tagName==='SELECT'||el.type==='file'||el.type==='checkbox'||el.type==='radio')el.disabled=true; el.setAttribute('aria-readonly','true');}
+   });
+ }
+ new MutationObserver(lockFields).observe(document.body,{childList:true,subtree:true});
+ lockFields();
+ window.print=function(){blocked();};
+})();
+</script>
+</body>
+</html>
