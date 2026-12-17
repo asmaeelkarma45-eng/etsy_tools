@@ -1,0 +1,19 @@
+{
+  "name": "NestReset \u2014 ADHD Cleaning Planner",
+  "short_name": "NestReset",
+  "description": "One small home reset at a time, matched to your energy and time.",
+  "id": "./",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f8f2e7",
+  "theme_color": "#425c45",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
