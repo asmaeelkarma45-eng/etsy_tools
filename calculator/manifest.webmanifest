@@ -1,0 +1,17 @@
+{
+  "name": "Etsy Fee Calculator",
+  "short_name": "Etsy Calc",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#f7f0dd",
+  "theme_color": "#0c2b21",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

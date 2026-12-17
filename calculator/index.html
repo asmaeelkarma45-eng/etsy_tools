@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة رسوم Etsy</title>
+<meta name="theme-color" content="#123f31">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Etsy Fees">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<style>
+:root{--pine:#123f31;--pine2:#1b5c46;--cream:#f7f1e3;--gold:#d9a441;--ink:#1d2b25;--muted:#68766f;--line:#e3dcc9;--card:#fffdf7;--bad:#b3261e;--good:#177245}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#f3ecd9,#fbf8ef);color:var(--ink)}
+.wrap{max-width:620px;margin:0 auto;padding:16px 14px 36px}
+header{background:var(--pine);color:#fff;border-radius:22px;padding:20px;text-align:center;box-shadow:0 12px 30px rgba(18,63,49,.22)}
+header h1{margin:0;font-size:27px}header p{margin:6px 0 0;color:#d8e8de;line-height:1.7}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 6px 18px rgba(60,50,20,.06)}
+label{display:block;font-weight:800;font-size:17px;margin-bottom:8px}label small{color:var(--muted);font-weight:600}
+.pricebox{display:flex;align-items:center;gap:8px;direction:ltr}
+.pricebox span{font-size:30px;font-weight:900;color:var(--pine)}
+#price{flex:1;width:100%;padding:16px;border:2px solid var(--gold);border-radius:16px;font-size:34px;font-weight:900;text-align:center;background:#fff;color:var(--ink)}
+.hero{background:linear-gradient(135deg,var(--pine),var(--pine2));color:#fff;border-radius:18px;padding:20px;text-align:center;margin-top:14px}
+.hero small{color:#cfe3d6;font-size:15px}.net{font-size:52px;font-weight:900;line-height:1.15;direction:ltr}.sub{color:#e7f0e9;line-height:1.7}
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.stat{background:#f4efe0;border-radius:14px;padding:14px;text-align:center}.stat small{color:var(--muted);display:block;line-height:1.5}.stat b{font-size:26px;direction:ltr;display:inline-block;color:var(--pine)}
+.verdict{margin-top:12px;border-radius:14px;padding:12px;font-weight:800;text-align:center;line-height:1.7}.good{background:#e3f3e8;color:var(--good)}.bad{background:#fbe7e5;color:var(--bad)}
+#installBtn{display:none;width:100%;margin-top:14px;border:0;border-radius:999px;padding:15px;font-size:17px;font-weight:900;background:var(--gold);color:#231a05;cursor:pointer}
+.install-note{font-size:13.5px;color:var(--muted);line-height:1.8;text-align:center;margin:10px 4px 0}
+details{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:6px 16px}
+summary{cursor:pointer;font-weight:900;color:var(--pine);padding:14px 0;font-size:16px}
+details label{font-size:14px;margin:12px 0 6px}
+details input,details select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:12px;font-size:16px;background:#fff;direction:ltr;text-align:left}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f4efe0;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:12px}
+.toggle b{font-size:14px}.toggle small{display:block;color:var(--muted);margin-top:2px;line-height:1.5}
+.switch{position:relative;width:54px;height:30px;flex:0 0 auto}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2;padding:0}
+.track{position:absolute;inset:0;background:#c9c2ab;border-radius:999px;transition:.2s}.track:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;background:#fff;border-radius:50%;transition:.2s}
+.switch input:checked+.track{background:var(--pine2)}.switch input:checked+.track:after{transform:translateX(-24px)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}td{padding:9px 4px;border-bottom:1px dashed var(--line)}td:last-child{text-align:left;direction:ltr;font-weight:700;white-space:nowrap}
+.note{font-size:13px;color:var(--muted);line-height:1.8;background:#fff8e6;border:1px solid #ecd9a8;border-radius:14px;padding:12px;margin:12px 0}
+</style></head><body><div class="wrap">
+<header><h1>حاسبة رسوم Etsy</h1><p>دخلي غير ثمن البيع، وشوفي شحال غادي يبقى ليك.</p></header>
+
+<section class="card">
+<label for="price">ثمن البيع <small>Sale price</small></label>
+<div class="pricebox"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="7" aria-label="Sale price in dollars"></div>
+
+<div class="hero"><small>الربح الصافي • Net profit</small><div class="net" id="net">$0.00</div><div class="sub" id="netMad"></div></div>
+<div class="fees">
+<div class="stat"><small>مجموع اقتطاعات Etsy<br>Total fees</small><b id="totalFees">$0</b></div>
+<div class="stat"><small>هامش الربح<br>Margin</small><b id="margin">0%</b></div>
+</div>
+<div class="verdict good" id="verdict"></div>
+<button id="installBtn" type="button">📲 ثبتي التطبيق في الهاتف</button>
+<p class="install-note" id="installNote">للتثبيت: افتحي قائمة المتصفح واختاري «Add to Home screen / إضافة إلى الشاشة الرئيسية».</p>
+</section>
+
+<details>
+<summary>⚙️ إعدادات متقدمة وتفاصيل الاقتطاعات</summary>
+<div class="row">
+<div><label>الخصم % <small>Discount</small></label><input id="discount" type="number" min="0" max="95" step="1" value="0"></div>
+<div><label>الكمية <small>Quantity</small></label><input id="qty" type="number" min="1" step="1" value="1"></div>
+</div>
+<div class="row">
+<div><label>تكاليفك $ <small>Your costs</small></label><input id="costs" type="number" min="0" step="0.01" value="0"></div>
+<div><label>سعر الصرف <small>MAD per $1</small></label><input id="rate" type="number" min="1" step="0.1" value="10"></div>
+</div>
+<div class="row">
+<div><label>الربح المستهدف $ <small>Target profit</small></label><input id="target" type="number" min="0" step="0.5" value="5"></div>
+<div><label>رسوم الإدراج $ <small>Listing fee</small></label><input id="listing" type="number" min="0" step="0.01" value="0.20"></div>
+</div>
+<div class="toggle"><div><b>تحويل العملة 2.5%</b><small>Currency conversion</small></div><span class="switch"><input id="conv" type="checkbox" checked><span class="track"></span></span></div>
+<div class="toggle"><div><b>Offsite Ads</b><small>إلا جات البيعة من إعلان خارجي</small></div><span class="switch"><input id="offsiteOn" type="checkbox"><span class="track"></span></span></div>
+<label>نسبة Offsite Ads</label><select id="offsiteRate"><option value="12">12%</option><option value="15" selected>15%</option></select>
+<label>ضريبة على الرسوم % <small>VAT / tax on fees</small></label><input id="vat" type="number" min="0" step="0.5" value="0">
+
+<table>
+<tr><td>المدخول بعد الخصم</td><td id="gross"></td></tr>
+<tr><td>رسوم الإدراج Listing</td><td id="fListing"></td></tr>
+<tr><td>رسوم المعاملة 6.5%</td><td id="fTrans"></td></tr>
+<tr><td>معالجة الدفع المغرب 4.5% + 5 MAD</td><td id="fPay"></td></tr>
+<tr><td>تحويل العملة 2.5%</td><td id="fConv"></td></tr>
+<tr><td>Offsite Ads</td><td id="fOff"></td></tr>
+<tr><td>ضريبة على الرسوم</td><td id="fVat"></td></tr>
+<tr><td>تكاليفك</td><td id="fCosts"></td></tr>
+<tr><td>ثمن التعادل</td><td id="breakeven"></td></tr>
+<tr><td>الثمن للربح المستهدف</td><td id="targetPrice"></td></tr>
+</table>
+<p class="note">حاسبة تقريبية للتخطيط لبائعة من المغرب: Listing $0.20، Transaction 6.5%، Payment 4.5% + 5 MAD. الرسوم الحقيقية تقدر تختلف حسب العملة والضرائب.</p>
+</details>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?'-$':'$')+Math.abs(n).toFixed(2);
+const num=(id,d=0)=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:d};
+function calc(){
+ const price=Math.max(0,num('price')),disc=Math.min(95,Math.max(0,num('discount')))/100;
+ const qty=Math.max(1,Math.round(num('qty',1))),costs=Math.max(0,num('costs'));
+ const target=Math.max(0,num('target')),rate=Math.max(1,num('rate',10));
+ const listingFee=Math.max(0,num('listing',.2)),vat=Math.max(0,num('vat'))/100;
+ const gross=price*(1-disc)*qty,fListing=listingFee*qty,fTrans=gross*.065;
+ const fixedPay=5/rate,fPay=gross*.045+fixedPay;
+ const fConv=$('conv').checked?gross*.025:0;
+ const offRate=$('offsiteOn').checked?num('offsiteRate',15)/100:0,fOff=gross*offRate;
+ const before=fListing+fTrans+fPay+fConv+fOff,fVat=before*vat,totalFees=before+fVat;
+ const net=gross-totalFees-costs,margin=gross>0?net/gross*100:0;
+ const r=.065+.045+($('conv').checked?.025:0)+offRate,fixed=fListing+fixedPay;
+ const denom=(1-r*(1+vat))*(1-disc)*qty;
+ const breakeven=denom>0?(fixed*(1+vat)+costs)/denom:0;
+ const targetPrice=denom>0?(fixed*(1+vat)+costs+target)/denom:0;
+ $('net').textContent=money(net);
+ $('netMad').textContent='≈ '+(net*rate).toFixed(2)+' درهم';
+ $('totalFees').textContent=money(totalFees);
+ $('margin').textContent=margin.toFixed(1)+'%';
+ $('gross').textContent=money(gross);$('fListing').textContent='-'+money(fListing);
+ $('fTrans').textContent='-'+money(fTrans);$('fPay').textContent='-'+money(fPay);
+ $('fConv').textContent='-'+money(fConv);$('fOff').textContent='-'+money(fOff);
+ $('fVat').textContent='-'+money(fVat);$('fCosts').textContent='-'+money(costs);
+ $('breakeven').textContent=money(breakeven);$('targetPrice').textContent=money(targetPrice);
+ const v=$('verdict');
+ if(net>0){v.className='verdict good';v.textContent='✅ رابحة: غادي يبقى ليك '+money(net)}
+ else if(net===0){v.className='verdict good';v.textContent='⚖️ تعادل: لا ربح لا خسارة'}
+ else{v.className='verdict bad';v.textContent='⚠️ خاسرة: طلعي الثمن على الأقل لـ '+money(breakeven)}
+}
+document.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',calc));calc();
+
+// PWA install
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').style.display='block';$('installNote').style.display='none';});
+$('installBtn').addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').style.display='none';});
+window.addEventListener('appinstalled',()=>{$('installBtn').style.display='none';$('installNote').textContent='✅ التطبيق تثبت في الهاتف.';$('installNote').style.display='block';});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script></body></html>
