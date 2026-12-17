@@ -186,24 +186,47 @@ render();
 body{padding-top:74px!important}
 #demoToast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(16px);z-index:100001;background:#1c2420;color:#fff;padding:12px 16px;border-radius:999px;font:600 14px system-ui;opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}
 #demoToast.show{opacity:1;transform:translateX(-50%)}
+#demoModal{position:fixed;inset:0;z-index:100002;background:rgba(38,32,28,.45);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:20px}
+#demoModal.show{display:flex}
+#demoCard{background:#fffdf8;color:#2b2622;max-width:430px;width:100%;border-radius:28px;padding:34px 28px 26px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);font-family:system-ui,sans-serif}
+#demoCard .lockIco{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:#fbe9dd;display:flex;align-items:center;justify-content:center;font-size:36px}
+#demoCard h2{margin:0 0 12px;font-size:27px;line-height:1.2}
+#demoCard p{margin:0 0 24px;font-size:16px;line-height:1.5;color:#5c554e}
+#demoBuy{display:block;background:#c65a35;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:16px;border-radius:16px}
+#demoKeep{display:block;width:100%;background:none;border:0;margin-top:14px;padding:10px;font:600 16px system-ui;color:#5c554e;cursor:pointer}
+#demoNote{display:none;margin-top:12px;font-size:13px;color:#8a7f74}
+.demoLock{font-size:.82em;margin-left:4px}
 @media print{body>*{display:none!important}body::after{content:"Read-only demo — purchase the full version to print.";display:block;font:700 18px system-ui;padding:40px}}
 </style>
-<div id="demoBanner">READ-ONLY DEMO · Sample data only<small>Browse every section. Adding, editing, saving, exporting and printing are available in the full version.</small></div>
+<div id="demoBanner">READ-ONLY DEMO · Sample data only<small>Try the basics free. Locked sections, adding, editing and saving unlock with the full version.</small></div>
+<div id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><div id="demoCard"><div class="lockIco" aria-hidden="true">🔒</div><h2 id="demoTitle">This section is locked</h2><p>This is part of the full version. The demo lets you try the basics so you can see how it feels.</p><a id="demoBuy" href="#" target="_blank" rel="noopener">Buy full version on Etsy</a><div id="demoNote">The Etsy listing link will be added here when the shop opens.</div><button id="demoKeep" type="button">Keep exploring</button></div></div>
 <div id="demoToast" role="status"></div>
 <script>
 (function(){
  var allowClick=["^go\\(", "^closeSheet\\(\\);go\\(", "^closeSheet\\(\\)$", "^energy=", "^minutes=", "^anotherStep\\(", "^startTimer\\(", "^pauseTimer\\(", "^finishTimer\\("].map(function(s){return new RegExp(s)});
  var allowChange=[].map(function(s){return new RegExp(s)});
+ var locked={"life": "Life Admin", "print": "Printables", "settings": "Settings & backup"};
  var toast=document.getElementById('demoToast'),timer;
- function blocked(e){if(e){e.preventDefault();e.stopImmediatePropagation();}toast.textContent='Read-only demo — this is available in the full version.';toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600);return false;}
+ var modal=document.getElementById('demoModal'),title=document.getElementById('demoTitle');
+ function showLock(label){title.textContent=label+' is locked';modal.classList.add('show');document.getElementById('demoBuy').focus();}
+ function hideLock(){modal.classList.remove('show');}
+ document.getElementById('demoKeep').addEventListener('click',hideLock);
+ modal.addEventListener('click',function(e){if(e.target===modal)hideLock();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')hideLock();});
+ var buy=document.getElementById('demoBuy');
+ if(buy.getAttribute('href')==='#')buy.addEventListener('click',function(e){e.preventDefault();document.getElementById('demoNote').style.display='block';});
+ function blocked(e,label){if(e){e.preventDefault();e.stopImmediatePropagation();}if(label){showLock(label);return false;}toast.textContent='Read-only demo — this is available in the full version.';toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},2600);return false;}
  window.__demoBlocked=blocked;
  document.addEventListener('click',function(e){
+   if(e.target.closest('#demoModal'))return;
    var el=e.target.closest('[onclick],a,button,input,select,textarea'); if(!el)return;
    if(/INPUT|SELECT|TEXTAREA/.test(el.tagName)){var oc2=((el.getAttribute('onchange')||'')+' '+(el.getAttribute('oninput')||'')).trim(); if(allowChange.some(function(r){return r.test(oc2)}))return; blocked(e); return;}
    var oc=(el.getAttribute('onclick')||'').trim();
+   var gm=oc.match(/go\('([a-z]+)'\)/);
+   if(gm && locked[gm[1]]){blocked(e,locked[gm[1]]);return;}
    if(oc && allowClick.some(function(r){return r.test(oc)}))return;
    if(el.tagName==='A' && (el.getAttribute('href')||'').startsWith('#'))return;
-   blocked(e);
+   blocked(e,'This feature');
  },true);
  document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.target.tagName)){var oc=((e.target.getAttribute('onchange')||'')+' '+(e.target.getAttribute('oninput')||'')).trim(); if(!allowChange.some(function(r){return r.test(oc)}))blocked(e);}},true);
  ['change','input','submit'].forEach(function(type){
@@ -220,8 +243,17 @@ body{padding-top:74px!important}
      if(!ok){el.readOnly=true; if(el.tagName==='SELECT'||el.type==='file'||el.type==='checkbox'||el.type==='radio')el.disabled=true; el.setAttribute('aria-readonly','true');}
    });
  }
- new MutationObserver(lockFields).observe(document.body,{childList:true,subtree:true});
- lockFields();
+ function decorate(){
+   document.querySelectorAll('button[onclick]').forEach(function(el){
+     var m=(el.getAttribute('onclick')||'').match(/^go\('([a-z]+)'\)$/);
+     if(m && locked[m[1]] && !el.querySelector('.demoLock')){
+       var s=document.createElement('span');s.className='demoLock';s.textContent='🔒';s.setAttribute('aria-hidden','true');el.appendChild(s);
+       el.setAttribute('aria-label',locked[m[1]]+' (locked in demo)');
+     }
+   });
+ }
+ new MutationObserver(function(){lockFields();decorate();}).observe(document.body,{childList:true,subtree:true});
+ lockFields();decorate();
  window.print=function(){blocked();};
 })();
 </script>
