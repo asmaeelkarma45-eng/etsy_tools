@@ -21,6 +21,9 @@ label{display:block;font-weight:800;font-size:17px;margin-bottom:8px}label small
 .pricebox{display:flex;align-items:center;gap:8px;direction:ltr}
 .pricebox span{font-size:30px;font-weight:900;color:var(--pine)}
 #price{flex:1;width:100%;padding:16px;border:2px solid var(--gold);border-radius:16px;font-size:34px;font-weight:900;text-align:center;background:#fff;color:var(--ink)}
+.listings{margin-top:14px}.listings label{margin-bottom:6px}
+#listings{width:100%;padding:13px;border:2px solid var(--line);border-radius:16px;font-size:26px;font-weight:900;text-align:center;background:#fff;color:var(--ink);direction:ltr}
+.listing-hint{text-align:center;color:var(--muted);font-size:14px;margin-top:6px;line-height:1.6}.listing-hint b{color:var(--pine);direction:ltr;display:inline-block}
 .hero{background:linear-gradient(135deg,var(--pine),var(--pine2));color:#fff;border-radius:18px;padding:20px;text-align:center;margin-top:14px}
 .hero small{color:#cfe3d6;font-size:15px}.net{font-size:52px;font-weight:900;line-height:1.15;direction:ltr}.sub{color:#e7f0e9;line-height:1.7}
 .fees{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
@@ -41,11 +44,16 @@ details input,details select{width:100%;padding:11px;border:1.5px solid var(--li
 table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}td{padding:9px 4px;border-bottom:1px dashed var(--line)}td:last-child{text-align:left;direction:ltr;font-weight:700;white-space:nowrap}
 .note{font-size:13px;color:var(--muted);line-height:1.8;background:#fff8e6;border:1px solid #ecd9a8;border-radius:14px;padding:12px;margin:12px 0}
 </style></head><body><div class="wrap">
-<header><h1>حاسبة رسوم Etsy</h1><p>دخلي غير ثمن البيع، وشوفي شحال غادي يبقى ليك.</p></header>
+<header><h1>حاسبة رسوم Etsy</h1><p>دخلي ثمن البيع وعدد Listings، وشوفي شحال غادي يبقى ليك.</p></header>
 
 <section class="card">
 <label for="price">ثمن البيع <small>Sale price</small></label>
 <div class="pricebox"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" value="7" aria-label="Sale price in dollars"></div>
+<div class="listings">
+<label for="listings">عدد Listings اللي عندك <small>Number of listings</small></label>
+<input id="listings" type="number" inputmode="numeric" min="0" step="1" value="1" aria-label="Number of listings">
+<div class="listing-hint">رسوم الإدراج: $0.20 × <span id="listingCountHint">1</span> = <b id="listingTotalHint">$0.20</b></div>
+</div>
 
 <div class="hero"><small>الربح الصافي • Net profit</small><div class="net" id="net">$0.00</div><div class="sub" id="netMad"></div></div>
 <div class="fees">
@@ -78,7 +86,7 @@ table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}td{padd
 
 <table>
 <tr><td>المدخول بعد الخصم</td><td id="gross"></td></tr>
-<tr><td>رسوم الإدراج Listing</td><td id="fListing"></td></tr>
+<tr><td id="fListingLabel">رسوم الإدراج Listing</td><td id="fListing"></td></tr>
 <tr><td>رسوم المعاملة 6.5%</td><td id="fTrans"></td></tr>
 <tr><td>معالجة الدفع المغرب 4.5% + 5 MAD</td><td id="fPay"></td></tr>
 <tr><td>تحويل العملة 2.5%</td><td id="fConv"></td></tr>
@@ -88,7 +96,7 @@ table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}td{padd
 <tr><td>ثمن التعادل</td><td id="breakeven"></td></tr>
 <tr><td>الثمن للربح المستهدف</td><td id="targetPrice"></td></tr>
 </table>
-<p class="note">حاسبة تقريبية للتخطيط لبائعة من المغرب: Listing $0.20، Transaction 6.5%، Payment 4.5% + 5 MAD. الرسوم الحقيقية تقدر تختلف حسب العملة والضرائب.</p>
+<p class="note">حاسبة تقريبية للتخطيط لبائعة من المغرب: Listing $0.20 × عدد Listings، Transaction 6.5%، Payment 4.5% + 5 MAD. الرسوم الحقيقية تقدر تختلف حسب العملة والضرائب.</p>
 </details>
 </div>
 <script>
@@ -100,7 +108,8 @@ function calc(){
  const qty=Math.max(1,Math.round(num('qty',1))),costs=Math.max(0,num('costs'));
  const target=Math.max(0,num('target')),rate=Math.max(1,num('rate',10));
  const listingFee=Math.max(0,num('listing',.2)),vat=Math.max(0,num('vat'))/100;
- const gross=price*(1-disc)*qty,fListing=listingFee*qty,fTrans=gross*.065;
+ const listings=Math.max(0,Math.round(num('listings',1)));
+ const gross=price*(1-disc)*qty,fListing=listingFee*listings,fTrans=gross*.065;
  const fixedPay=5/rate,fPay=gross*.045+fixedPay;
  const fConv=$('conv').checked?gross*.025:0;
  const offRate=$('offsiteOn').checked?num('offsiteRate',15)/100:0,fOff=gross*offRate;
@@ -114,6 +123,8 @@ function calc(){
  $('netMad').textContent='≈ '+(net*rate).toFixed(2)+' درهم';
  $('totalFees').textContent=money(totalFees);
  $('margin').textContent=margin.toFixed(1)+'%';
+ $('listingCountHint').textContent=listings;$('listingTotalHint').textContent=money(fListing);
+ $('fListingLabel').textContent='رسوم الإدراج Listing ('+money(listingFee)+' × '+listings+')';
  $('gross').textContent=money(gross);$('fListing').textContent='-'+money(fListing);
  $('fTrans').textContent='-'+money(fTrans);$('fPay').textContent='-'+money(fPay);
  $('fConv').textContent='-'+money(fConv);$('fOff').textContent='-'+money(fOff);
