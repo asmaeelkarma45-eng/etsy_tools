@@ -1,0 +1,67 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Groom Room — Gestion toilettage mobile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff7fb;color:#351326}button,input,select,textarea{font:inherit}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,#d9006c,#ff4fa3);color:#fff;padding:18px 20px 42px;border-radius:0 0 34px 34px;box-shadow:0 16px 40px #d9006c33}
+.brand{display:flex;align-items:center;gap:14px;max-width:1100px;margin:auto}.logo{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:34px;box-shadow:0 8px 24px #0002}.brand h1{margin:0;font-size:34px;letter-spacing:-1px}.brand p{margin:2px 0 0;opacity:.92}.lang{margin-left:auto;background:#ffffff2b;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.wrap{max-width:1100px;margin:-26px auto 90px;padding:0 16px;position:relative}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat,.card{background:#fff;border:1px solid #ffd7e9;border-radius:24px;padding:18px;box-shadow:0 12px 34px #8a004222}.stat b{display:block;font-size:28px;color:#d9006c}.stat span{color:#7a5a6b;font-size:14px}
+nav{display:flex;gap:9px;overflow:auto;padding:20px 2px 12px}nav button{white-space:nowrap;border:0;border-radius:999px;padding:12px 18px;background:#ffe3f0;color:#8a0042;font-weight:800;cursor:pointer}nav button.on{background:#351326;color:#fff}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.appt{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #ffe3f0}.appt:last-child{border:0}.time{font-weight:900;color:#d9006c;min-width:58px}.pet{font-size:28px;width:52px;height:52px;background:#fff0f7;border-radius:18px;display:grid;place-items:center}.appt h3{margin:0 0 3px}.muted{color:#7a5a6b}.pill{display:inline-block;background:#ffe3f0;color:#a10052;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;margin:3px 3px 0 0}.pill.green{background:#dcfce7;color:#166534}.pill.amber{background:#fef3c7;color:#92400e}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{border:0;border-radius:14px;padding:11px 15px;font-weight:850;cursor:pointer;background:#d9006c;color:#fff}.btn.alt{background:#25d366}.btn.soft{background:#ffe3f0;color:#a10052}.btn.dark{background:#351326}
+.service{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffe3f0}.service:last-child{border:0}.price{font-weight:900;color:#d9006c;white-space:nowrap}
+label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{width:100%;border:1.5px solid #ffc7df;border-radius:14px;padding:12px;background:#fff}textarea{min-height:92px}.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.check{border:1.5px solid #ffc7df;border-radius:14px;padding:11px;display:flex;gap:8px;align-items:center}.check input{width:auto}.total{font-size:24px;font-weight:950;color:#d9006c;margin:16px 0}
+.hidden{display:none}.route{display:flex;gap:8px;flex-wrap:wrap}.city{background:#351326;color:#fff;padding:9px 12px;border-radius:999px;font-weight:800}.city:after{content:' →';opacity:.6}.city:last-child:after{content:''}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:#351326;color:#fff;padding:14px 20px;border-radius:999px;font-weight:800;transition:.25s;z-index:9;box-shadow:0 14px 35px #0004}.toast.show{transform:translateX(-50%)}
+.demo{text-align:center;color:#8a5a72;margin:18px}.rtl{direction:rtl}.rtl .lang{margin-left:0;margin-right:auto}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.brand h1{font-size:27px}.logo{width:52px;height:52px}.checks{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="brand"><div class="logo">🐾</div><div><h1>Groom<span style="color:#ffe3f0">Room</span></h1><p data-fr="Toilettage mobile tout en douceur" data-ar="حلاقة وتنظيف الحيوانات في المنزل بلطف">Toilettage mobile tout en douceur</p></div><button class="lang" onclick="toggleLang()">العربية</button></div></header>
+<main class="wrap">
+<section class="stats">
+<div class="stat"><b>6</b><span data-fr="Rendez-vous aujourd’hui" data-ar="مواعيد اليوم">Rendez-vous aujourd’hui</span></div>
+<div class="stat"><b>3</b><span data-fr="Villes / zones" data-ar="مدن / مناطق">Villes / zones</span></div>
+<div class="stat"><b>1 450 MAD</b><span data-fr="Recette prévue" data-ar="مداخيل متوقعة">Recette prévue</span></div>
+<div class="stat"><b>4</b><span data-fr="Relances à faire" data-ar="زبناء خاصهم تذكير">Relances à faire</span></div></section>
+<nav><button class="on" onclick="show('today',this)" data-fr="📅 Aujourd’hui" data-ar="📅 اليوم">📅 Aujourd’hui</button><button onclick="show('clients',this)" data-fr="🐶 Clients & animaux" data-ar="🐶 الزبناء والحيوانات">🐶 Clients & animaux</button><button onclick="show('new',this)" data-fr="➕ Nouveau RDV" data-ar="➕ موعد جديد">➕ Nouveau RDV</button><button onclick="show('money',this)" data-fr="💰 Argent & relances" data-ar="💰 الفلوس والتذكيرات">💰 Argent & relances</button></nav>
+
+<section id="today"><div class="grid"><div class="card"><h2 data-fr="Route du jour" data-ar="مسار اليوم">Route du jour</h2><div class="route"><span class="city">Marrakech</span><span class="city">Casablanca</span><span class="city">Mohammédia</span></div>
+<div id="appointments"></div></div>
+<aside class="card"><h2 data-fr="Nos services" data-ar="خدماتنا">Nos services</h2><div id="services"></div><p class="muted" data-fr="Prix de démonstration — modifiables selon vos tarifs." data-ar="أثمنة تجريبية — قابلة للتعديل حسب أثمنتكم.">Prix de démonstration — modifiables selon vos tarifs.</p>
+<h2 data-fr="Zones desservies" data-ar="المدن اللي كنخدمو فيها">Zones desservies</h2><p>📍 Marrakech<br>📍 Salé · Rabat · Témara<br>📍 Skhirat · Bouznika<br>📍 Mohammédia<br>📍 Casablanca · Bouskoura · Dar Bouazza</p></aside></div></section>
+
+<section id="clients" class="hidden"><div class="grid"><div class="card"><h2 data-fr="Fiches clients & animaux" data-ar="بطاقات الزبناء والحيوانات">Fiches clients & animaux</h2><div id="clientsList"></div></div>
+<aside class="card"><h2 data-fr="À relancer bientôt" data-ar="خاصهم إعادة حجز قريباً">À relancer bientôt</h2><p>🐱 <b>Mimi</b> — dernier toilettage il y a 5 semaines</p><p>🐶 <b>Rocky</b> — dernier toilettage il y a 6 semaines</p><button class="btn alt" onclick="toastMsg('Message WhatsApp prêt à envoyer 💬')">💬 Préparer le rappel WhatsApp</button></aside></div></section>
+
+<section id="new" class="hidden"><div class="grid"><form class="card" onsubmit="addAppt(event)"><h2 data-fr="Nouveau rendez-vous" data-ar="موعد جديد">Nouveau rendez-vous</h2>
+<label>Client</label><input id="client" required placeholder="Ex. Sara">
+<label>Animal</label><input id="pet" required placeholder="Ex. Luna — chat">
+<label data-fr="Ville / zone" data-ar="المدينة / المنطقة">Ville / zone</label><select id="city"><option>Marrakech</option><option>Salé-Rabat-Témara</option><option>Skhirat-Bouznika</option><option>Mohammédia</option><option>Casablanca-Bouskoura-Dar Bouazza</option></select>
+<label data-fr="Heure" data-ar="الساعة">Heure</label><input id="hour" type="time" value="10:00">
+<label>Services</label><div class="checks" id="checks"></div><div class="total">Total : <span id="total">0</span> MAD</div>
+<button class="btn" data-fr="Ajouter au planning" data-ar="زيد في البرنامج">Ajouter au planning</button></form>
+<aside class="card"><h2 data-fr="Message WhatsApp prêt" data-ar="رسالة WhatsApp واجدة">Message WhatsApp prêt</h2><textarea id="wa">Bonjour 👋 Votre rendez-vous Groom Room est confirmé. Nous arrivons chez vous à l’heure prévue. Merci ! 🐾</textarea><button class="btn alt" onclick="copyWA()">💬 Copier le message</button><p class="muted" data-fr="Vous appuyez, le message est prêt — aucun envoi automatique." data-ar="كتضغطو والرسالة واجدة — بلا إرسال تلقائي.">Vous appuyez, le message est prêt — aucun envoi automatique.</p></aside></div></section>
+
+<section id="money" class="hidden"><div class="grid"><div class="card"><h2 data-fr="Argent du jour" data-ar="فلوس اليوم">Argent du jour</h2><div class="service"><span>✅ Payé</span><b class="price">900 MAD</b></div><div class="service"><span>⏳ À encaisser</span><b class="price">550 MAD</b></div><div class="service"><span>⛽ Carburant / produits</span><b class="price">-180 MAD</b></div><div class="service"><span><b>Net estimé</b></span><b class="price">1 270 MAD</b></div></div>
+<aside class="card"><h2 data-fr="Relances intelligentes" data-ar="تذكيرات ذكية">Relances intelligentes</h2><p data-fr="Les animaux dont le prochain toilettage approche apparaissent ici, pour recontacter le client avant qu’il parte ailleurs." data-ar="الحيوانات اللي قرب وقت الحلاقة ديالهم كيبانو هنا، باش تتواصلو مع الزبون قبل ما يمشي لبلاصة أخرى.">Les animaux dont le prochain toilettage approche apparaissent ici.</p><button class="btn" onclick="toastMsg('4 relances prêtes 💬')">Voir les relances</button></aside></div></section>
+<p class="demo">Démo de présentation · Données d’exemple · Application pour l’équipe Groom Room, pas pour les clients</p>
+</main><div class="toast" id="toast"></div>
+<script>
+const services=[['🛁 Bain shampoing',150],['🪮 Brossage & démêlage',100],['✂️ Coupe des poils',200],['🐾 Coupe des griffes',60],['👂 Nettoyage des oreilles',50]];
+let appts=[
+{t:'09:00',pet:'🐶',name:'Luna — Golden Retriever',client:'Sara · Guéliz, Marrakech',svc:'Bain + coupe + griffes',price:410,status:'Confirmé',cls:'green'},
+{t:'11:30',pet:'🐱',name:'Mimi — Chat persan',client:'Yasmine · Hivernage, Marrakech',svc:'Brossage & démêlage',price:100,status:'En route',cls:'amber'},
+{t:'14:00',pet:'🐶',name:'Rocky — Caniche',client:'Omar · Bouskoura, Casablanca',svc:'Bain + coupe',price:350,status:'Confirmé',cls:'green'},
+{t:'16:30',pet:'🐱',name:'Nala — Chat européen',client:'Khadija · Mohammédia',svc:'Bain + oreilles',price:200,status:'À confirmer',cls:'amber'}];
+const clients=[['🐶','Luna','Sara · Marrakech','Douce, aime l’eau · Dernier toilettage : aujourd’hui'],['🐱','Mimi','Yasmine · Marrakech','Peureuse, poils emmêlés · Il y a 5 semaines'],['🐶','Rocky','Omar · Casablanca','Énergique · Il y a 6 semaines'],['🐱','Nala','Khadija · Mohammédia','Calme · Sensible aux oreilles']];
+function render(){appointments.innerHTML=appts.map((a,i)=>`<div class="appt"><div class="time">${a.t}</div><div class="pet">${a.pet}</div><div style="flex:1"><h3>${a.name}</h3><div class="muted">${a.client}</div><span class="pill">${a.svc}</span><span class="pill ${a.cls}">${a.status}</span><span class="pill">${a.price} MAD</span><div class="actions"><button class="btn soft" onclick="cycle(${i})">Changer le statut</button><button class="btn alt" onclick="toastMsg('Rappel WhatsApp prêt pour ${a.name.split(' ')[0]} 💬')">💬 WhatsApp</button></div></div></div>`).join('');
+servicesEl=document.getElementById('services');servicesEl.innerHTML=services.map(s=>`<div class="service"><span>${s[0]}</span><span class="price">${s[1]} MAD</span></div>`).join('');
+clientsList.innerHTML=clients.map(c=>`<div class="appt"><div class="pet">${c[0]}</div><div><h3>${c[1]}</h3><div class="muted">${c[2]}</div><div>${c[3]}</div></div></div>`).join('');
+checks.innerHTML=services.map((s,i)=>`<label class="check"><input type="checkbox" value="${s[1]}" data-name="${s[0]}" onchange="calc()"> ${s[0]} · ${s[1]} MAD</label>`).join('');}
+function cycle(i){const s=['À confirmer','Confirmé','En route','Terminé ✅'];appts[i].status=s[(s.indexOf(appts[i].status)+1)%s.length];appts[i].cls=appts[i].status.includes('Terminé')||appts[i].status=='Confirmé'?'green':'amber';render();toastMsg('Statut mis à jour ✅')}
+function calc(){total.textContent=[...document.querySelectorAll('#checks input:checked')].reduce((a,x)=>a+ +x.value,0)}
+function addAppt(e){e.preventDefault();const chosen=[...document.querySelectorAll('#checks input:checked')];appts.push({t:hour.value,pet:pet.value.toLowerCase().includes('chat')?'🐱':'🐶',name:pet.value,client:client.value+' · '+city.value,svc:chosen.map(x=>x.dataset.name).join(' + ')||'À préciser',price:+total.textContent,status:'Confirmé',cls:'green'});appts.sort((a,b)=>a.t.localeCompare(b.t));render();show('today',document.querySelector('nav button'));toastMsg('Rendez-vous ajouté au planning ✅')}
+function show(id,btn){['today','clients','new','money'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!=id));document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');window.scrollTo({top:0,behavior:'smooth'})}
+function copyWA(){navigator.clipboard&&navigator.clipboard.writeText(wa.value);toastMsg('Message copié 💬')}
+function toastMsg(m){toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2600)}
+let ar=false;function toggleLang(){ar=!ar;document.body.classList.toggle('rtl',ar);document.documentElement.lang=ar?'ar':'fr';document.querySelectorAll('[data-fr]').forEach(e=>e.textContent=ar?e.dataset.ar:e.dataset.fr);document.querySelector('.lang').textContent=ar?'Français':'العربية'}
+render();
+</script></body></html>
