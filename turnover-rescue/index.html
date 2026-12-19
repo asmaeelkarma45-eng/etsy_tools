@@ -226,7 +226,7 @@ function sanitize(raw){
 let S;
 if(DEMO){S=structuredClone(sample);$('#demoBanner').classList.add('show')}
 else{try{S=sanitize(JSON.parse(localStorage.turnoverRescue))}catch(e){S=blank()}}
-function save(){if(!DEMO)localStorage.turnoverRescue=JSON.stringify(S);render()}
+function save(){if(!DEMO){try{localStorage.turnoverRescue=JSON.stringify(S)}catch(e){toast('Could not save in this browser. Export a backup from Settings.')}}render()}
 function toast(m){let t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',2400)}
 let modalResolve=null;
 function closeModal(v){$('#modalBack').classList.remove('show');if(modalResolve)modalResolve(v);modalResolve=null}
@@ -243,6 +243,7 @@ function learnedAverage(){const h=historyForSelected();return h.length?Math.roun
 function taskHTML(editable=false){return S.tasks.map((t,i)=>{let th=thumbs[i%thumbs.length];return `<div class="task"><label style="display:flex;align-items:center;gap:13px;flex:1;cursor:pointer;min-width:0"><input type="checkbox" data-task="${i}" ${t[1]?'checked':''}><span>${esc(t[0])}</span></label>${editable?`<span class="task-actions"><button class="mini" data-edit-task="${i}" aria-label="Edit ${esc(t[0])}">Edit</button><button class="mini danger" data-delete-task="${i}" aria-label="Delete ${esc(t[0])}">Delete</button></span>`:''}<span class="thumb"><img src="${thumbImgs[th[0]]}" width="50" height="36" loading="lazy" decoding="async" alt="" style="object-position:${th[1]};transform:scale(${th[2]})"></span></div>`}).join('')||'<p class="muted">No tasks yet. Add your first task below.</p>'}
 function nextLabel(){if(!S.plans[0])return'—';const raw=String(S.plans[0][2]||'');const part=raw.split('•').pop().trim().replace(/\s+in$/i,'').replace(/:00\s*(AM|PM)$/i,' $1');if(/today|tomorrow/i.test(raw))return `${/today/i.test(raw)?'Today':'Tomorrow'} • ${part}`;const d=new Date(raw);return Number.isNaN(d)?part||'Scheduled':d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}
 function render(){
+ renderMiniCal();
  $('#property').innerHTML=(S.properties.length?S.properties:['Add a property in Settings']).map((p,i)=>`<option value="${i}" ${i===S.selected?'selected':''}>${esc(p)}</option>`).join('');
  $('#tasks').innerHTML=taskHTML(false);$('#tasks2').innerHTML=taskHTML(true);
  let done=S.tasks.filter(t=>t[1]).length,pct=S.tasks.length?Math.round(done/S.tasks.length*100):0;
@@ -332,7 +333,7 @@ $('#import').onchange=async e=>{
  catch(err){toast('That backup file is not valid')}
  finally{e.target.value=''}
 };
-renderMiniCal();render();go('dashboard');
+render();go('dashboard');
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
