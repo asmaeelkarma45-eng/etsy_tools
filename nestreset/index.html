@@ -36,6 +36,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .timer{font-family:Georgia,serif;font-size:76px;text-align:center;color:var(--green);margin:10px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:30}
 .empty{text-align:center;padding:36px}.small{color:var(--mut);font-size:14px}
+@media(min-width:761px){.top .logo{display:none}.top{justify-content:flex-end}}
 @media(max-width:760px){.side{display:none}.main{padding:18px 16px 104px}.cards{grid-template-columns:repeat(3,1fr);gap:8px}.card{padding:13px}.card h3{font-size:17px}.card p{font-size:12px}.ico{width:40px;height:40px}
 .bottom{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:#fffdf8ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .bottom button{border:0;background:transparent;color:var(--mut);font-size:12px}.bottom button.on{color:var(--green);font-weight:700}.bottom .plus{background:var(--green);color:#fff;width:54px;height:54px;border-radius:50%;font-size:28px;margin:auto}
@@ -43,38 +44,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}.sr{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{body{background:#fff}.side,.bottom,.noPrint,.toast,.modal{display:none!important}.main{padding:0;max-width:none}body.printing .main>*{display:none!important}body.printing #printArea{display:block!important}.panel{border:0;break-inside:avoid} @page{size:Letter;margin:.6in}}
-</style><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="NestReset">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icons/icon.svg">
-</head><body>
-<div id="nrUnlockGate" style="position:fixed;inset:0;z-index:9999;background:#425c45;color:#fffdf8;display:none;place-items:center;padding:24px;font-family:system-ui,sans-serif">
- <form id="nrUnlockForm" style="max-width:380px;width:100%;background:#fffdf8;color:#2f3a30;border-radius:24px;padding:32px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)">
-  <div style="font-size:40px">🌿</div><h1 style="font-family:Georgia,serif;margin:8px 0;color:#425c45">NestReset</h1>
-  <p style="color:#7a7264;line-height:1.5">Enter the unlock code from your Access PDF. You only do this once on each device.</p>
-  <input id="nrUnlockInput" autocomplete="off" autocapitalize="characters" placeholder="NR-XXXX-XXXX" style="width:100%;padding:14px;border:1px solid #e7dcc9;border-radius:12px;text-align:center;font-size:18px;letter-spacing:.08em;text-transform:uppercase;box-sizing:border-box">
-  <button style="width:100%;margin-top:12px;padding:14px;border:0;border-radius:12px;background:#425c45;color:white;font-weight:700;font-size:16px">Unlock NestReset</button>
-  <p id="nrUnlockError" style="color:#b42318;min-height:20px"></p>
- </form>
-</div>
-<script>
-(function(){
- var HASH="1b5c8f8b352f0f41b8ae205e5810a04775f48d3ed56515ec33395990e7170c5b",KEY="nrUnlockedV1",gate=document.getElementById("nrUnlockGate");
- if(localStorage.getItem(KEY)===HASH){gate.remove();return;}
- gate.style.display="grid";
- document.getElementById("nrUnlockForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  var v=document.getElementById("nrUnlockInput").value.trim().toUpperCase();
-  var buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(v));
-  var hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
-  if(hex===HASH){localStorage.setItem(KEY,HASH);gate.remove();}
-  else document.getElementById("nrUnlockError").textContent="That code does not match. Check your Access PDF and try again.";
- });
-})();
-</script>
-
+</style><link rel="manifest" href="manifest.webmanifest"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="NestReset"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon.svg"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon.svg"></head><body>
 <div class="layout"><aside class="side"><div class="logo"><div class="logoMark">🌿</div><div><b>NestReset</b><small>ADHD HOME RESET</small></div></div>
 <nav class="nav" id="sideNav"></nav><p class="small">One small reset is enough.<br>No catching up.</p></aside>
 <main class="main" id="app"></main></div>
@@ -86,7 +56,7 @@ const demo=new URLSearchParams(location.search).get('demo')==='1', KEY=demo?'nes
 let view='home', energy='Steady', minutes=5, timer=null, remain=0, currentTask=null, timerEnd=0, timerPaused=false, skipIds=new Set(), lastFocus=null;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const starterTasks={Kitchen:['Kitchen counter reset','Empty the sink','Wipe the stove','Take out recycling','Put 5 things away'],Bathroom:['Clear the sink','Hang towels','Wipe mirror','Empty small bin','Restock toilet roll'],Entryway:['Shoes in one place','Keys in bowl','Hang coats','Clear mail pile','Shake the mat'],Bedroom:['Make the bed','Clothes to chair','Clear nightstand','Open curtains','Laundry to basket'],Living:['Clear sofa','Fold blanket','Clear coffee table','Put remotes together','Water one plant'],Desk:['Clear desk surface','Sort 5 papers','Charge devices','Empty mug','Write tomorrow top 1']};
-function defaultRoutines(){return[{id:uid(),name:'Morning reset',text:'bed · curtains · one surface',done:''},{id:uid(),name:'Evening wind-down',text:'dishes to sink · clothes to chair · tomorrow top 1',done:''},{id:uid(),name:'Weekly reset',text:'entryway · bathroom · fridge check',done:''}]}
+function defaultRoutines(){return[{id:uid(),name:'Morning reset',text:'bed · curtains · one surface',done:''},{id:uid(),name:'Evening wind-down',text:'dishes · clothes · top 1',done:''},{id:uid(),name:'Weekly reset',text:'entryway · bathroom · fridge',done:''}]}
 function sample(){const mk=(name,icon,color,done)=>({id:uid(),name,icon,color,last:'',tasks:starterTasks[name].map((t,i)=>({id:uid(),title:t,energy:(name==='Kitchen'&&i===0)?'Steady':i<2?'Low':i<4?'Steady':'Full',minutes:i<2?5:i<4?15:30,done:name==='Kitchen'?i>0&&i<4:i<done}))});
 return{name:'Sam',rooms:[mk('Kitchen','🍳','#dfe8d8',0),mk('Bathroom','💧','#dcebf0',2),mk('Entryway','🚪','#f6dfc9',4),mk('Bedroom','🛏️','#eadff0',0),mk('Living','🛋️','#f7df9d',0),mk('Desk','✏️','#dfe8d8',0)],
 dump:['Call dentist','Find passport','Buy light bulbs','Return library book'].map(t=>({id:uid(),text:t,kind:'Later'})),
@@ -145,7 +115,7 @@ function life(){return header()+`<h2 class="serif">Life Admin</h2><p class="smal
 <input type="date" id="lifeDue"><button class="btn" onclick="addLife()">Add reminder</button></div>
 ${state.life.length?'':'<div class="panel empty">No reminders. Enjoy the quiet. 🌿</div>'}${[...state.life].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(l=>`<div class="panel row"><span><b>${esc(l.title)}</b><br><span class="small">${esc(l.kind)}${l.due?' · '+(l.due===new Date().toISOString().slice(0,10)?'Today':esc(l.due)):''}</span></span><button class="btn alt" onclick="delLife('${l.id}')">Done ✓</button></div>`).join('')}`}
 function printables(){const tpl=[['Room Reset Cards','One card per room, micro-steps by energy.'],['Weekly Rhythm','A gentle week, no catching up.'],['Brain Dump Sheet','Empty your head onto paper.'],['Life Admin Tracker','Bills, calls, appointments, returns.']];
-return header()+`<h2 class="serif">Printables</h2><p class="small">US Letter, print-and-write. Also included as an 8-page PDF.</p>
+return header()+`<h2 class="serif">Printables</h2><p class="small">US Letter pages inside the app — print one when paper helps.</p>
 ${tpl.map(t=>`<div class="panel row"><span><b>${t[0]}</b><br><span class="small">${t[1]}</span></span><button class="btn" onclick="printTpl('${t[0]}')">Print</button></div>`).join('')}
 <div id="printArea"></div>`}
 function settings(){return header()+`<h2 class="serif">Settings & backup</h2><div class="panel"><label>Your name</label><input id="setName" value="${esc(state.name)}">
@@ -202,4 +172,16 @@ function clearAll(){confirmBox('Clear all NestReset data on this device?',()=>{s
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();
 if(e.key==='Tab'&&$('#modal').classList.contains('open')){const f=[...$('#sheet').querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 render();
-</script><script>if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body></html>
+</script><button id="nrInstall" style="display:none;position:fixed;right:16px;bottom:86px;z-index:999;background:#425c45;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #0003">Install NestReset</button>
+<script>
+(function(){var deferred=null,btn=document.getElementById('nrInstall');
+var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(!standalone&&ios)btn.style.display='block';
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone)btn.style.display='block';});
+btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display='none';});}
+else{alert('To install NestReset:\n\niPhone/iPad (Safari): tap Share, then Add to Home Screen.\nAndroid (Chrome): tap the menu (⋮), then Install app / Add to Home screen.\nComputer (Chrome/Edge): click the install icon in the address bar.');}});
+window.addEventListener('appinstalled',function(){btn.style.display='none';});
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+})();
+</script></body></html>
