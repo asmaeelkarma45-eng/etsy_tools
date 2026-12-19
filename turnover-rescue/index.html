@@ -129,7 +129,7 @@ h1{font-size:30px}.sub{font-size:14.5px;margin:7px 0 12px}.ready{display:none}
 .bottom button svg{width:23px;height:23px}
 .bottom button.active{color:#14532d;font-weight:800}
 }
-</style></head><body>
+.modal-back{position:fixed;inset:0;background:rgba(20,35,25,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:80}.modal-back.show{display:flex}.modal{background:#fffdf8;border-radius:18px;max-width:420px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.28)}.modal h2{margin:0 0 10px}.modal p{color:#526157}.modal input{width:100%;padding:12px;border:1px solid #cfd8cc;border-radius:10px;font:inherit;margin:8px 0 16px}.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-logo" viewBox="0 0 80 66"><path d="M8 34 L40 6 L72 34" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 28 V58 H63 V28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 44 L37 54 L56 32" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 L12 3.5 L21 11.5 V21 H14.5 V15 H9.5 V21 H3 Z" fill="currentColor"/></symbol>
@@ -169,10 +169,7 @@ h1{font-size:30px}.sub{font-size:14.5px;margin:7px 0 12px}.ready{display:none}
 <div class="card feature learn"><div class="fhead"><svg><use href="#i-bulb"/></svg><h2>Actual-Time Learning</h2></div><p>Learn from your experience. Get smart tips and improve.</p><button class="primary" data-go="learning">View Insights&nbsp;→</button>
 <svg class="chart" viewBox="0 0 130 90" aria-hidden="true"><g fill="#276738"><rect x="8" y="62" width="17" height="24" rx="2"/><rect x="34" y="48" width="17" height="38" rx="2"/><rect x="60" y="32" width="17" height="54" rx="2"/><rect x="86" y="16" width="17" height="70" rx="2"/></g><path d="M10 58 L48 40 L78 26 L116 6" fill="none" stroke="#276738" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 4h17v17" fill="none" stroke="#276738" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <div class="card planner"><div><div class="fhead"><svg><use href="#i-calendar"/></svg><h2>Turnover Planner</h2></div><p>Plan upcoming stays and cleanings.</p><button class="cream" data-go="planner">View Calendar&nbsp;→</button></div>
-<div class="cal" aria-label="December 2026 calendar"><div class="m">Dec 2026</div><table><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr>
-<tr><td class="dim">·</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
-<tr><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
-<tr><td>14</td><td>15</td><td>16</td><td>17</td><td class="today">18</td><td>19</td><td>20</td></tr></table></div></div>
+<div class="cal" id="miniCal" aria-label="Calendar"></div></div>
 </div></div></section>
 
 <section class="view" id="view-checklist"><h1>Cleaning Checklist</h1><p class="sub">Room-by-room tasks for the selected property.</p><div class="card"><div class="tasks" id="tasks2"></div><form class="inline-form" id="addTaskForm"><label class="sr-only" for="newTask">New task</label><input id="newTask" maxlength="90" placeholder="Add a task — e.g. Restock coffee"><button class="primary" type="submit">Add task</button></form><button class="primary full" id="complete2"><svg><use href="#i-check"/></svg>Mark as Complete</button></div></section>
@@ -193,6 +190,7 @@ h1{font-size:30px}.sub{font-size:14.5px;margin:7px 0 12px}.ready{display:none}
 <section class="view" id="view-settings"><h1>Settings &amp; Backup</h1><p class="sub">Your data stays in this browser. No account needed.</p><div class="card" style="margin-bottom:18px"><h2>Properties</h2><form class="inline-form" id="addPropertyForm"><label class="sr-only" for="newPropertyName">Property name</label><input id="newPropertyName" maxlength="70" placeholder="Add a property"><button class="primary" type="submit">Add property</button></form><div class="row-actions" style="margin-top:14px"><button class="mini" id="renameProperty">Rename selected</button><button class="mini danger" id="deleteProperty">Delete selected</button></div></div><div class="card"><button class="cream" id="sample">Load sample data</button> <button class="cream" id="export">Export backup</button> <label class="cream" style="display:inline-flex">Import backup<input type="file" id="import" accept="application/json" hidden></label> <button class="orange" id="reset">Reset app</button><p class="hint">Export a backup before resetting or moving to another browser.</p></div></section>
 </main></div>
 <nav class="bottom" id="bottom"></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><h2 id="modalTitle"></h2><p id="modalText"></p><input id="modalInput" hidden><div class="modal-actions"><button class="cream" id="modalCancel">Cancel</button><button class="primary" id="modalOk">OK</button></div></div></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const DEMO=new URLSearchParams(location.search).has('demo');
@@ -229,6 +227,15 @@ if(DEMO){S=structuredClone(sample);$('#demoBanner').classList.add('show')}
 else{try{S=sanitize(JSON.parse(localStorage.turnoverRescue))}catch(e){S=blank()}}
 function save(){if(!DEMO)localStorage.turnoverRescue=JSON.stringify(S);render()}
 function toast(m){let t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',2400)}
+let modalResolve=null;
+function closeModal(v){$('#modalBack').classList.remove('show');if(modalResolve)modalResolve(v);modalResolve=null}
+function askConfirm(title,text,ok='Confirm'){return new Promise(r=>{modalResolve=r;$('#modalTitle').textContent=title;$('#modalText').textContent=text;$('#modalInput').hidden=true;$('#modalOk').textContent=ok;$('#modalBack').classList.add('show');$('#modalOk').focus()})}
+function askText(title,value,ok='Save'){return new Promise(r=>{modalResolve=r;$('#modalTitle').textContent=title;$('#modalText').textContent='';const i=$('#modalInput');i.hidden=false;i.value=value;$('#modalOk').textContent=ok;$('#modalBack').classList.add('show');i.focus();i.select()})}
+$('#modalCancel').onclick=()=>closeModal(null);
+$('#modalOk').onclick=()=>closeModal($('#modalInput').hidden?true:$('#modalInput').value);
+$('#modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal(null)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modalBack').classList.contains('show'))closeModal(null);if(e.key==='Enter'&&$('#modalBack').classList.contains('show')&&!$('#modalInput').hidden)closeModal($('#modalInput').value)});
+function renderMiniCal(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),label=first.toLocaleDateString([],{month:'short',year:'numeric'});let cells='';for(let i=0;i<start;i++)cells+='<td class="dim">·</td>';for(let d=1;d<=days;d++){cells+=`<td class="${d===now.getDate()?'today':''}">${d}</td>`;if((start+d)%7===0&&d<days)cells+='</tr><tr>'}const el=$('#miniCal');if(el){el.setAttribute('aria-label',label+' calendar');el.innerHTML=`<div class="m">${label}</div><table><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr><tr>${cells}</tr></table>`}}
 function selectedProperty(){return S.properties[S.selected]||''}
 function historyForSelected(){const p=selectedProperty();return S.history.filter(h=>!p||h.property===p)}
 function learnedAverage(){const h=historyForSelected();return h.length?Math.round(h.reduce((a,x)=>a+x.minutes,0)/h.length):null}
@@ -250,8 +257,8 @@ function render(){
  else{$('#learned').textContent='—';$('#learnedNote').textContent='Log actual cleans to build a property estimate.'}
  $('#historyList').innerHTML=historyForSelected().slice().reverse().map(h=>{const idx=S.history.indexOf(h);return `<div class="row"><b>${h.minutes} min</b><span>${esc(h.reason)}</span><button class="mini danger" data-delete-history="${idx}">Delete</button></div>`}).join('');
  $$('[data-task]').forEach(c=>c.onchange=()=>{S.tasks[+c.dataset.task][1]=c.checked?1:0;delete S.cleanings;save()});
- $$('[data-edit-task]').forEach(b=>b.onclick=()=>{const i=+b.dataset.editTask,v=prompt('Edit task',S.tasks[i][0]);if(v&&v.trim()){S.tasks[i][0]=v.trim().slice(0,90);save();toast('Task updated')}});
- $$('[data-delete-task]').forEach(b=>b.onclick=()=>{const i=+b.dataset.deleteTask;if(confirm(`Delete “${S.tasks[i][0]}”?`)){S.tasks.splice(i,1);delete S.cleanings;save();toast('Task deleted')}});
+ $$('[data-edit-task]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.editTask,v=await askText('Edit task',S.tasks[i][0]);if(v&&v.trim()){S.tasks[i][0]=v.trim().slice(0,90);save();toast('Task updated')}});
+ $$('[data-delete-task]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.deleteTask;if(await askConfirm('Delete task',`Delete “${S.tasks[i][0]}”?`,'Delete')){S.tasks.splice(i,1);delete S.cleanings;save();toast('Task deleted')}});
  $$('[data-delete-plan]').forEach(b=>b.onclick=()=>{S.plans.splice(+b.dataset.deletePlan,1);save();toast('Turnover deleted')});
  $$('[data-delete-report]').forEach(b=>b.onclick=()=>{S.reports.splice(+b.dataset.deleteReport,1);save();toast('Report deleted')});
  $$('[data-delete-history]').forEach(b=>b.onclick=()=>{S.history.splice(+b.dataset.deleteHistory,1);delete S.avgTime;save();toast('Time record deleted')});
@@ -284,13 +291,14 @@ async function copyText(text,label){
 }
 $('#replan').onclick=()=>{
  const out=mins($('#out').value),inn=mins($('#inn').value),normal=+$('#normal').value,condition=+$('#condition').value,cleaners=+$('#cleaners').value,laundry=+$('#laundry').value;
- if(![out,inn,normal,condition,cleaners,laundry].every(Number.isFinite)||normal<15||normal>720)return toast('Check the Rescue times and normal clean minutes');
+ if(!Number.isFinite(out)||!Number.isFinite(inn)||!Number.isFinite(normal)||!Number.isFinite(condition)||!Number.isFinite(cleaners)||!Number.isFinite(laundry)||normal<15||normal>720||cleaners<1)return toast('Check the Rescue times and normal clean minutes');
+ const nextDay=inn<=out;
  let r=rescueCalc(out,inn,normal,condition,cleaners,laundry);
  let must=['Start dryer / laundry first','Strip beds & remake with fresh linens','Bathrooms: toilet, shower, mirrors','Kitchen surfaces & appliances','Vacuum & mop high-traffic floors','Trash out + restock essentials','Final walkthrough & photos'];
  let defer=['Deep-clean oven','Organize closets','Wash exterior windows'];
  const bottleneck=laundry?'Dryer + bathrooms':'Bathrooms';
  const backupChip=r.verdict==='SAFE'?'<span class="chip">No backup needed yet</span>':`<span class="chip">Call backup by ${fmt(r.backupBy)}</span>`;
- $('#rescueResult').innerHTML=`<div class="result"><small>RESCUE VERDICT</small><h2>${r.verdict}</h2><div class="chips"><span class="chip">Ready ${fmt(r.ready)}</span><span class="chip">Buffer ${r.buffer} min</span>${backupChip}<span class="chip">Bottleneck: ${bottleneck}</span></div><h3>Must do (${must.length})</h3><ol>${must.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Defer safely (${defer.length})</h3><ul>${defer.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row-actions"><button class="cream" id="copyCleaner">Copy cleaner handoff</button><button class="cream" id="copyGuest">Copy guest message</button><button class="cream" id="copyBackup">Copy backup request</button></div></div>`;
+ $('#rescueResult').innerHTML=`<div class="result"><small>RESCUE VERDICT</small><h2>${r.verdict}</h2><div class="chips"><span class="chip">Ready ${fmt(r.ready)}</span><span class="chip">Buffer ${r.buffer} min</span>${backupChip}<span class="chip">Bottleneck: ${bottleneck}</span>${nextDay?'<span class="chip">Next guest is next day</span>':''}</div><h3>Must do (${must.length})</h3><ol>${must.map(x=>`<li>${x}</li>`).join('')}</ol><h3>Defer safely (${defer.length})</h3><ul>${defer.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row-actions"><button class="cream" id="copyCleaner">Copy cleaner handoff</button><button class="cream" id="copyGuest">Copy guest message</button><button class="cream" id="copyBackup">Copy backup request</button></div></div>`;
  $('#copyCleaner').onclick=()=>copyText(`Turnover Rescue: ${r.verdict}. Ready estimate ${fmt(r.ready)}, buffer ${r.buffer} min. ${r.verdict==='SAFE'?'No backup needed yet.':'Call backup by '+fmt(r.backupBy)+'.'} Must do first: ${must.join('; ')}. Defer: ${defer.join('; ')}.`,'Cleaner handoff');
  $('#copyGuest').onclick=()=>copyText(r.verdict==="WON'T FIT"?`Hi! We are preparing your stay with extra care. The earliest realistic ready time is ${fmt(r.ready)}. We will message you as soon as the property is ready.`:`Hi! Your property is on track to be ready by ${fmt(r.ready)}. We will message you once the final walkthrough is complete.`,'Guest message');
  $('#copyBackup').onclick=()=>copyText(`Hi! I need backup help for a turnover today. Guest out ${fmt(out)}, next guest ${fmt(inn)}, current verdict ${r.verdict}, ready estimate ${fmt(r.ready)}. Please reply by ${fmt(r.backupBy)} if you can help.`,'Backup request');
@@ -313,17 +321,17 @@ $('#logTime').onclick=()=>{
 };
 $('#addReportForm').onsubmit=e=>{e.preventDefault();const v=$('#reportText').value.trim();if(!v)return;S.reports.unshift([$('#reportType').value,v.slice(0,180)]);$('#reportText').value='';save();toast('Report added')};
 $('#addPropertyForm').onsubmit=e=>{e.preventDefault();const v=$('#newPropertyName').value.trim();if(!v)return;if(!S.properties.includes(v))S.properties.push(v.slice(0,70));S.selected=S.properties.indexOf(v);$('#newPropertyName').value='';save();toast('Property added')};
-$('#renameProperty').onclick=()=>{const old=selectedProperty();if(!old)return toast('Add a property first');const v=prompt('Rename property',old);if(!v||!v.trim())return;const name=v.trim().slice(0,70);S.properties[S.selected]=name;S.plans.forEach(p=>{if(p[0]===old)p[0]=name});S.history.forEach(h=>{if(h.property===old)h.property=name});save();toast('Property renamed')};
-$('#deleteProperty').onclick=()=>{const old=selectedProperty();if(!old)return toast('Add a property first');if(!confirm(`Delete ${old}? Its plans and time records will also be removed.`))return;S.properties.splice(S.selected,1);S.plans=S.plans.filter(p=>p[0]!==old);S.history=S.history.filter(h=>h.property!==old);S.selected=0;save();toast('Property deleted')};
-$('#sample').onclick=()=>{if(DEMO)return toast('Sample data is already loaded in demo mode');if(confirm('Replace current data with sample data? Export a backup first if needed.')){S=structuredClone(sample);save();go('dashboard');toast('Sample data loaded')}};
-$('#reset').onclick=()=>{if(DEMO){S=structuredClone(sample);save();go('dashboard');return toast('Demo reset')}if(confirm('Reset all Turnover Rescue data?')){localStorage.removeItem('turnoverRescue');location.reload()}};
+$('#renameProperty').onclick=async()=>{const old=selectedProperty();if(!old)return toast('Add a property first');const v=await askText('Rename property',old);if(!v||!v.trim())return;const name=v.trim().slice(0,70);S.properties[S.selected]=name;S.plans.forEach(p=>{if(p[0]===old)p[0]=name});S.history.forEach(h=>{if(h.property===old)h.property=name});save();toast('Property renamed')};
+$('#deleteProperty').onclick=async()=>{const old=selectedProperty();if(!old)return toast('Add a property first');if(!await askConfirm('Delete property',`Delete ${old}? Its plans and time records will also be removed.`,'Delete'))return;S.properties.splice(S.selected,1);S.plans=S.plans.filter(p=>p[0]!==old);S.history=S.history.filter(h=>h.property!==old);S.selected=0;save();toast('Property deleted')};
+$('#sample').onclick=async()=>{if(DEMO)return toast('Sample data is already loaded in demo mode');if(await askConfirm('Load sample data','Replace current data with sample data? Export a backup first if needed.','Load sample')){S=structuredClone(sample);save();go('dashboard');toast('Sample data loaded')}};
+$('#reset').onclick=async()=>{if(DEMO){S=structuredClone(sample);save();go('dashboard');return toast('Demo reset')}if(await askConfirm('Reset app','Reset all Turnover Rescue data?','Reset')){localStorage.removeItem('turnoverRescue');location.reload()}};
 $('#export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=url;a.download='turnover-rescue-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('#import').onchange=async e=>{
  try{const file=e.target.files[0];if(!file)return;S=sanitize(JSON.parse(await file.text()));save();toast('Backup imported')}
  catch(err){toast('That backup file is not valid')}
  finally{e.target.value=''}
 };
-render();go('dashboard');
+renderMiniCal();render();go('dashboard');
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body></html>
