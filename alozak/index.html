@@ -182,7 +182,7 @@ footer .cols{grid-template-columns:1fr}
 </div></div>
 </div>
 <div style="margin-top:44px;max-width:860px">
-<details><summary>Comment envoyer mon CV ?</summary><p>Utilisez le formulaire de la section Offres ou présentez-vous dans l'une de nos agences à Rabat (Agdal ou Youssoufia) avec votre CV et vos documents.</p></details>
+<details><summary>Comment envoyer mon CV ?</summary><p>Utilisez le formulaire de la section Offres (CV en PDF, DOC ou DOCX, 5 Mo maximum) ou présentez-vous dans l'une de nos agences à Rabat (Agdal ou Youssoufia) avec votre CV et vos documents.</p></details>
 <details><summary>Recrutez-vous aussi pour l'étranger ?</summary><p>Oui, ALOZAK accompagne les candidats marocains vers des postes à l'international, selon les offres disponibles et les conditions de chaque destination.</p></details>
 <details><summary>Comment demander un service à domicile ?</summary><p>Contactez-nous via le formulaire ci-dessous en précisant le service souhaité ; un conseiller vous répond pour organiser l'intervention.</p></details>
 </div>
@@ -208,7 +208,9 @@ footer .cols{grid-template-columns:1fr}
 <label>Téléphone / WhatsApp<input required name="phone" placeholder="+212 …"></label>
 <label>Métier souhaité<select name="job"><option>Garde malade</option><option>Chauffeur privé</option><option>Agent de sécurité</option><option>Nettoyage</option><option>Traitement 4D</option><option>Piscine</option><option>Maintenance &amp; réparations</option><option>Autre</option></select></label>
 <label>Destination<select name="dest"><option>Maroc</option><option>Étranger</option><option>Les deux</option></select></label>
-<label>Votre CV (PDF)<input type="file" name="cv" accept=".pdf,.doc,.docx"></label>
+<label>Votre CV (PDF, DOC ou DOCX — 5 Mo maximum)<input type="file" name="cv" id="cvFile" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"></label>
+<p id="cvHint" style="color:var(--muted);font-size:13.5px;line-height:1.55;margin:-4px 0 0">Formats acceptés : PDF, DOC, DOCX · Taille maximale : 5 Mo.</p>
+<div id="cvStatus" role="status" aria-live="polite" style="display:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.55;background:#f7f9fc"></div>
 <button class="btn gold" type="submit">Envoyer votre CV</button>
 </form>
 </div>
@@ -226,6 +228,7 @@ footer .cols{grid-template-columns:1fr}
 <li><b>Interlocuteur unique</b> — un suivi clair, de la demande à la mise en place.</li>
 <li><b>Présence locale</b> — deux agences à Rabat : Agdal &amp; Youssoufia.</li>
 <li><b>Maroc &amp; international</b> — des opportunités ici et à l'étranger.</li>
+<li><b>Couverture</b> — services à domicile à Rabat et environs, accueil en agence sur rendez-vous.</li>
 </ul>
 </div></div>
 </div></section>
@@ -234,9 +237,9 @@ footer .cols{grid-template-columns:1fr}
 <div class="sec-head"><div class="eyebrow">Contact</div><h2>Parlons de <em>votre besoin</em></h2><p>Une demande de service, un recrutement ou une candidature : écrivez-nous, un conseiller vous répond.</p></div>
 <div class="grid2" style="align-items:start">
 <div style="display:grid;gap:18px">
-<div class="contact-card"><h3>Agence Agdal</h3><p>Quartier Agdal, Rabat<br>Accueil des candidats et des clients.</p></div>
-<div class="contact-card"><h3>Agence Youssoufia</h3><p>Quartier Youssoufia, Rabat<br>Accueil des candidats et des clients.</p></div>
-<div class="contact-card"><h3>WhatsApp</h3><p><a href="https://wa.me/212661186810?text=Bonjour%20ALOZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." style="color:#128c4a;font-weight:800">+212 661 18 68 10</a><br>Réponse rapide aux demandes de service et de recrutement.</p></div><div class="note">E-mail : coordonnées à compléter par l'entreprise avant la mise en ligne définitive.</div>
+<div class="contact-card"><h3>Agence Agdal</h3><p>Quartier Agdal, Rabat<br>Accueil des candidats et des clients, sur rendez-vous.<br>Contactez-nous sur WhatsApp avant votre visite.</p></div>
+<div class="contact-card"><h3>Agence Youssoufia</h3><p>Quartier Youssoufia, Rabat<br>Accueil des candidats et des clients, sur rendez-vous.<br>Contactez-nous sur WhatsApp avant votre visite.</p></div>
+<div class="contact-card"><h3>WhatsApp</h3><p><a href="https://wa.me/212661186810?text=Bonjour%20ALOZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." style="color:#128c4a;font-weight:800">+212 661 18 68 10</a><br>Réponse rapide aux demandes de service et de recrutement.</p></div><div class="note"><b>Zone de couverture :</b> services à domicile à Rabat et environs · recrutement au Maroc et à l'international. Accueil en agence sur rendez-vous.</div>
 </div>
 <form id="contactForm">
 <label>Nom complet<input required name="name" placeholder="Votre nom"></label>
@@ -272,7 +275,16 @@ b.classList.add('on');var f=b.dataset.f;
 document.querySelectorAll('#jobs .job').forEach(function(j){
 j.style.display=(f==='all'||j.dataset.d.split(' ').indexOf(f)>-1)?'flex':'none';});
 });});
-document.getElementById('cvForm').addEventListener('submit',function(e){e.preventDefault();showToast('Merci ! Votre candidature est prête — un conseiller ALOZAK vous recontactera.');e.target.reset()});
+var cvFile=document.getElementById('cvFile'),cvStatus=document.getElementById('cvStatus'),CV_MAX=5*1024*1024;
+function cvCheck(){var f=cvFile.files&&cvFile.files[0];if(!f){cvStatus.style.display='none';cvStatus.textContent='';return true}
+var okType=/\.(pdf|doc|docx)$/i.test(f.name);
+if(!okType){cvStatus.style.display='block';cvStatus.style.borderColor='#d9534f';cvStatus.style.background='#fdf2f2';cvStatus.textContent='⚠️ Format non accepté : choisissez un fichier PDF, DOC ou DOCX.';return false}
+if(f.size>CV_MAX){cvStatus.style.display='block';cvStatus.style.borderColor='#d9534f';cvStatus.style.background='#fdf2f2';cvStatus.textContent='⚠️ Fichier trop volumineux ('+(f.size/1048576).toFixed(1)+' Mo) : la taille maximale est de 5 Mo.';return false}
+cvStatus.style.display='block';cvStatus.style.borderColor='#2e9e5b';cvStatus.style.background='#eefaf2';cvStatus.textContent='✓ CV sélectionné : '+f.name+' ('+Math.max(1,Math.round(f.size/1024))+' Ko) — prêt à envoyer.';return true}
+cvFile.addEventListener('change',cvCheck);
+document.getElementById('cvForm').addEventListener('submit',function(e){e.preventDefault();if(!cvCheck()){showToast('Vérifiez votre CV : PDF, DOC ou DOCX, 5 Mo maximum.');return}
+cvStatus.style.display='block';cvStatus.style.borderColor='#2e9e5b';cvStatus.style.background='#eefaf2';cvStatus.textContent='✓ Merci ! Votre candidature est prête — un conseiller ALOZAK vous recontactera. Pour joindre votre CV immédiatement, envoyez-le aussi sur WhatsApp au +212 661 18 68 10.';
+showToast('Merci ! Votre candidature est prête — un conseiller ALOZAK vous recontactera.');e.target.reset()});
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();showToast('Merci ! Votre demande est prête — un conseiller ALOZAK vous répondra.');e.target.reset()});
 
 </script>
