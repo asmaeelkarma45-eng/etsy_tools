@@ -100,7 +100,7 @@ footer b.logo{color:#fff;letter-spacing:4px;font-family:Georgia,serif;font-size:
 footer h4{color:var(--gold2);margin:0 0 14px;font-size:14px;letter-spacing:2px;text-transform:uppercase}
 footer a{display:block;padding:4px 0}footer a:hover{color:var(--gold2)}
 footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:38px;padding-top:20px;font-size:13.5px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.3);transition:.35s;z-index:50;max-width:92vw;text-align:center}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:15px 24px;border-radius:999px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.3);transition:.35s;z-index:50;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:1020px){.grid4{grid-template-columns:1fr 1fr}.hero-strip{grid-template-columns:1fr 1fr}.hero-strip div{border-bottom:1px solid var(--line)}}
 @media(max-width:900px){
@@ -112,9 +112,9 @@ footer .cols{grid-template-columns:1fr}
 @media(max-width:560px){.grid4,.hero-strip{grid-template-columns:1fr}.brand b{font-size:22px}.hero .wrap{padding-top:58px}.topbar{display:none}.job{flex-direction:column;align-items:flex-start}}
 
 /* Bouton WhatsApp flottant : petit cercle vert, bas du côté droit, sans étiquette */
-.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#25d366;color:#fff;border-radius:50%;box-shadow:0 10px 26px rgba(18,140,74,.42),0 4px 12px rgba(10,31,60,.25);padding:0;transition:transform .25s,background .25s}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:9999;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer;text-decoration:none;width:56px;height:56px;display:flex;align-items:center;justify-content:center;background:#25d366;color:#fff;border-radius:50%;box-shadow:0 10px 26px rgba(18,140,74,.42),0 4px 12px rgba(10,31,60,.25);padding:0;transition:transform .25s,background .25s}
 .wa-float:hover{background:#1eb85a}
-.wa-float svg{width:30px;height:30px;flex:none;display:block}
+.wa-float svg{width:30px;height:30px;flex:none;display:block;pointer-events:none}
 @media(max-width:560px){.wa-float{right:16px;bottom:16px;width:54px;height:54px}.wa-float svg{width:29px;height:29px}}
 </style>
 </head>
@@ -236,7 +236,7 @@ footer .cols{grid-template-columns:1fr}
 <div style="display:grid;gap:18px">
 <div class="contact-card"><h3>Agence Agdal</h3><p>Quartier Agdal, Rabat<br>Accueil des candidats et des clients.</p></div>
 <div class="contact-card"><h3>Agence Youssoufia</h3><p>Quartier Youssoufia, Rabat<br>Accueil des candidats et des clients.</p></div>
-<div class="contact-card"><h3>WhatsApp</h3><p><a href="https://wa.me/212661186810?text=Bonjour%20ALOZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener" style="color:#128c4a;font-weight:800">+212 661 18 68 10</a><br>Réponse rapide aux demandes de service et de recrutement.</p></div><div class="note">E-mail : coordonnées à compléter par l'entreprise avant la mise en ligne définitive.</div>
+<div class="contact-card"><h3>WhatsApp</h3><p><a href="https://wa.me/212661186810?text=Bonjour%20ALOZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." style="color:#128c4a;font-weight:800">+212 661 18 68 10</a><br>Réponse rapide aux demandes de service et de recrutement.</p></div><div class="note">E-mail : coordonnées à compléter par l'entreprise avant la mise en ligne définitive.</div>
 </div>
 <form id="contactForm">
 <label>Nom complet<input required name="name" placeholder="Votre nom"></label>
@@ -256,8 +256,8 @@ footer .cols{grid-template-columns:1fr}
 </div>
 <div class="base"><span>© ALOZAK — Services @ Domicile &amp; Recrutement</span><span>Rabat · Maroc &amp; International</span></div>
 </div></footer>
-<!-- Bouton WhatsApp flottant : renseigner le numéro dans ALOZAK_WHATSAPP_NUMBER ci-dessous -->
-<a class="wa-float" id="waFloat" href="https://wa.me/212661186810?text=Bonjour%20ALOZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener" aria-label="Discuter avec ALOZAK sur WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 2.67C8.7 2.67 2.74 8.63 2.74 15.96c0 2.35.61 4.64 1.78 6.66L2.63 29.33l6.87-1.8a13.28 13.28 0 0 0 6.53 1.66h.01c7.34 0 13.3-5.96 13.3-13.3 0-3.55-1.38-6.89-3.9-9.4a13.24 13.24 0 0 0-9.4-3.82Zm0 24.24h-.01a11.03 11.03 0 0 1-5.62-1.54l-.4-.24-4.18 1.1 1.12-4.07-.26-.42a11 11 0 0 1-1.69-5.87c0-6.08 4.95-11.02 11.03-11.02 2.94 0 5.71 1.15 7.79 3.23a10.96 10.96 0 0 1 3.23 7.8c0 6.08-4.95 11.03-11.01 11.03Zm6.05-8.25c-.33-.17-1.96-.97-2.26-1.08-.3-.11-.52-.17-.74.16-.22.34-.86 1.08-1.05 1.3-.2.22-.39.25-.72.08-.33-.16-1.4-.51-2.66-1.64-.98-.88-1.64-1.96-1.84-2.29-.19-.33-.02-.51.15-.68.15-.15.33-.39.5-.58.16-.2.22-.34.33-.56.11-.22.06-.42-.03-.58-.08-.17-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57h-.64c-.22 0-.58.08-.88.42-.3.33-1.16 1.13-1.16 2.76 0 1.63 1.19 3.2 1.35 3.42.17.22 2.34 3.57 5.67 5 .79.34 1.41.55 1.89.7.8.25 1.52.22 2.1.13.64-.09 1.96-.8 2.24-1.57.28-.78.28-1.44.19-1.58-.08-.14-.3-.22-.63-.39Z"/></svg></a>
+<!-- Bouton WhatsApp flottant : lien direct wa.me, sans JavaScript -->
+<a class="wa-float" id="waFloat" href="https://wa.me/212661186810?text=Bonjour%20ALOZAK%2C%20je%20souhaite%20des%20informations%20sur%20vos%20services." aria-label="Discuter avec ALOZAK sur WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 2.67C8.7 2.67 2.74 8.63 2.74 15.96c0 2.35.61 4.64 1.78 6.66L2.63 29.33l6.87-1.8a13.28 13.28 0 0 0 6.53 1.66h.01c7.34 0 13.3-5.96 13.3-13.3 0-3.55-1.38-6.89-3.9-9.4a13.24 13.24 0 0 0-9.4-3.82Zm0 24.24h-.01a11.03 11.03 0 0 1-5.62-1.54l-.4-.24-4.18 1.1 1.12-4.07-.26-.42a11 11 0 0 1-1.69-5.87c0-6.08 4.95-11.02 11.03-11.02 2.94 0 5.71 1.15 7.79 3.23a10.96 10.96 0 0 1 3.23 7.8c0 6.08-4.95 11.03-11.01 11.03Zm6.05-8.25c-.33-.17-1.96-.97-2.26-1.08-.3-.11-.52-.17-.74.16-.22.34-.86 1.08-1.05 1.3-.2.22-.39.25-.72.08-.33-.16-1.4-.51-2.66-1.64-.98-.88-1.64-1.96-1.84-2.29-.19-.33-.02-.51.15-.68.15-.15.33-.39.5-.58.16-.2.22-.34.33-.56.11-.22.06-.42-.03-.58-.08-.17-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57h-.64c-.22 0-.58.08-.88.42-.3.33-1.16 1.13-1.16 2.76 0 1.63 1.19 3.2 1.35 3.42.17.22 2.34 3.57 5.67 5 .79.34 1.41.55 1.89.7.8.25 1.52.22 2.1.13.64-.09 1.96-.8 2.24-1.57.28-.78.28-1.44.19-1.58-.08-.14-.3-.22-.63-.39Z"/></svg></a>
 <div class="toast" id="toast"></div>
 <script>
 var burger=document.getElementById('burger'),menu=document.getElementById('menu');
@@ -275,14 +275,6 @@ j.style.display=(f==='all'||j.dataset.d.split(' ').indexOf(f)>-1)?'flex':'none';
 document.getElementById('cvForm').addEventListener('submit',function(e){e.preventDefault();showToast('Merci ! Votre candidature est prête — un conseiller ALOZAK vous recontactera.');e.target.reset()});
 document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();showToast('Merci ! Votre demande est prête — un conseiller ALOZAK vous répondra.');e.target.reset()});
 
-/* === WhatsApp ALOZAK : mettre le vrai numéro ici (format international, chiffres uniquement, ex. 2126XXXXXXXX) === */
-var ALOZAK_WHATSAPP_NUMBER="212661186810";
-var waBtn=document.getElementById('waFloat');
-if(waBtn){
-  var waMsg=encodeURIComponent("Bonjour ALOZAK, je souhaite des informations sur vos services.");
-  if(ALOZAK_WHATSAPP_NUMBER){waBtn.href="https://wa.me/"+ALOZAK_WHATSAPP_NUMBER+"?text="+waMsg;}
-  else{waBtn.removeAttribute('target');waBtn.addEventListener('click',function(e){e.preventDefault();var c=document.getElementById('contact');if(c)c.scrollIntoView({behavior:'smooth'});});}
-}
 </script>
 </body>
 </html>
