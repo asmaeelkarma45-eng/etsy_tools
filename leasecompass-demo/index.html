@@ -418,8 +418,6 @@ button:focus-visible{outline:3px solid rgba(194,146,58,.5);outline-offset:2px}
 <style>#lcInstall{position:fixed;left:14px;right:14px;bottom:86px;z-index:9999;background:#0c2b21;color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.28);display:none;gap:12px;align-items:center;font-family:system-ui}#lcInstall.show{display:flex}#lcInstall p{margin:0;font-size:14px;line-height:1.4;flex:1}#lcInstall button{border:0;border-radius:12px;padding:10px 14px;font-weight:800;background:#d9ab52;color:#14231c}#lcInstall .x{background:transparent;color:#fff;padding:8px}@media(min-width:701px){#lcInstall{left:auto;right:22px;bottom:22px;max-width:430px}}</style>
 </head>
 <body>
-
-
 <div class="app">
 <aside class="side">
   <div class="brand"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M15.6 8.4 13.4 13.4 8.4 15.6 10.6 10.6Z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="#0c2b21" stroke="none"/></svg></div><div><h1>LeaseCompass<span style="color:#d98a2b">.</span></h1><p>Small landlord command center</p></div><div class="head-actions"><button class="bellbtn" aria-label="Action Center" onclick="go('dashboard');setTimeout(openActionList,60)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 19a2 2 0 0 0 4 0"/></svg><i></i></button><button class="avatar" id="avatarBtn" aria-label="Settings" onclick="go('settings')">L</button></div></div>
@@ -823,7 +821,7 @@ body{padding-top:74px!important}
 @media print{body>*{display:none!important}body::after{content:"Read-only demo — purchase the full version to print.";display:block;font:700 18px system-ui;padding:40px}}
 </style>
 <div id="demoBanner">READ-ONLY DEMO · Sample data only<small>Try the basics free. Locked sections, adding, editing and saving unlock with the full version.</small></div>
-<div id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><div id="demoCard"><div class="lockIco" aria-hidden="true">🔒</div><h2 id="demoTitle">This section is locked</h2><p>This is part of the full version. The demo lets you try the basics so you can see how it feels.</p><a id="demoBuy" href="#" target="_blank" rel="noopener">Buy full version on Etsy</a><div id="demoNote">The Etsy listing link will be added here when the shop opens.</div><button id="demoKeep" type="button">Keep exploring</button></div></div>
+<div id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><div id="demoCard"><div class="lockIco" aria-hidden="true">🔒</div><h2 id="demoTitle">This section is locked</h2><p>This is part of the full version. The demo lets you try the basics so you can see how it feels.</p><a id="demoBuy" href="https://malasmastudio.gumroad.com/l/snzudl" target="_blank" rel="noopener">Buy full version on Gumroad</a><div id="demoNote">Opening Malasma Studio on Gumroad…</div><button id="demoKeep" type="button">Keep exploring</button></div></div>
 <div id="demoToast" role="status"></div>
 <script>
 (function(){

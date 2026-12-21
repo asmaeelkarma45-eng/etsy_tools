@@ -36,6 +36,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .timer{font-family:Georgia,serif;font-size:76px;text-align:center;color:var(--green);margin:10px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 18px;border-radius:99px;display:none;z-index:30}
 .empty{text-align:center;padding:36px}.small{color:var(--mut);font-size:14px}
+@media(min-width:761px){.top .logo{display:none}.top{justify-content:flex-end}}
 @media(max-width:760px){.side{display:none}.main{padding:18px 16px 104px}.cards{grid-template-columns:repeat(3,1fr);gap:8px}.card{padding:13px}.card h3{font-size:17px}.card p{font-size:12px}.ico{width:40px;height:40px}
 .bottom{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;position:fixed;left:0;right:0;bottom:0;background:#fffdf8ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:10}
 .bottom button{border:0;background:transparent;color:var(--mut);font-size:12px}.bottom button.on{color:var(--green);font-weight:700}.bottom .plus{background:var(--green);color:#fff;width:54px;height:54px;border-radius:50%;font-size:28px;margin:auto}
@@ -43,15 +44,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}.sr{position:absolute;left:-9999px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{body{background:#fff}.side,.bottom,.noPrint,.toast,.modal{display:none!important}.main{padding:0;max-width:none}body.printing .main>*{display:none!important}body.printing #printArea{display:block!important}.panel{border:0;break-inside:avoid} @page{size:Letter;margin:.6in}}
-</style><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="NestReset">
-
-<link rel="apple-touch-icon" href="icons/icon.svg">
-</head><body>
-
-
+</style><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="NestReset"><link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png"><link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png"></head><body>
 <div class="layout"><aside class="side"><div class="logo"><div class="logoMark">🌿</div><div><b>NestReset</b><small>ADHD HOME RESET</small></div></div>
 <nav class="nav" id="sideNav"></nav><p class="small">One small reset is enough.<br>No catching up.</p></aside>
 <main class="main" id="app"></main></div>
@@ -63,7 +56,7 @@ const demo=true, KEY=demo?'nestreset.demo.v1':'nestreset.v1';
 let view='home', energy='Steady', minutes=5, timer=null, remain=0, currentTask=null, timerEnd=0, timerPaused=false, skipIds=new Set(), lastFocus=null;
 const uid=()=>Math.random().toString(36).slice(2,9);
 const starterTasks={Kitchen:['Kitchen counter reset','Empty the sink','Wipe the stove','Take out recycling','Put 5 things away'],Bathroom:['Clear the sink','Hang towels','Wipe mirror','Empty small bin','Restock toilet roll'],Entryway:['Shoes in one place','Keys in bowl','Hang coats','Clear mail pile','Shake the mat'],Bedroom:['Make the bed','Clothes to chair','Clear nightstand','Open curtains','Laundry to basket'],Living:['Clear sofa','Fold blanket','Clear coffee table','Put remotes together','Water one plant'],Desk:['Clear desk surface','Sort 5 papers','Charge devices','Empty mug','Write tomorrow top 1']};
-function defaultRoutines(){return[{id:uid(),name:'Morning reset',text:'bed · curtains · one surface',done:''},{id:uid(),name:'Evening wind-down',text:'dishes to sink · clothes to chair · tomorrow top 1',done:''},{id:uid(),name:'Weekly reset',text:'entryway · bathroom · fridge check',done:''}]}
+function defaultRoutines(){return[{id:uid(),name:'Morning reset',text:'bed · curtains · one surface',done:''},{id:uid(),name:'Evening wind-down',text:'dishes · clothes · top 1',done:''},{id:uid(),name:'Weekly reset',text:'entryway · bathroom · fridge',done:''}]}
 function sample(){const mk=(name,icon,color,done)=>({id:uid(),name,icon,color,last:'',tasks:starterTasks[name].map((t,i)=>({id:uid(),title:t,energy:(name==='Kitchen'&&i===0)?'Steady':i<2?'Low':i<4?'Steady':'Full',minutes:i<2?5:i<4?15:30,done:name==='Kitchen'?i>0&&i<4:i<done}))});
 return{name:'Sam',rooms:[mk('Kitchen','🍳','#dfe8d8',0),mk('Bathroom','💧','#dcebf0',2),mk('Entryway','🚪','#f6dfc9',4),mk('Bedroom','🛏️','#eadff0',0),mk('Living','🛋️','#f7df9d',0),mk('Desk','✏️','#dfe8d8',0)],
 dump:['Call dentist','Find passport','Buy light bulbs','Return library book'].map(t=>({id:uid(),text:t,kind:'Later'})),
@@ -122,7 +115,7 @@ function life(){return header()+`<h2 class="serif">Life Admin</h2><p class="smal
 <input type="date" id="lifeDue"><button class="btn" onclick="addLife()">Add reminder</button></div>
 ${state.life.length?'':'<div class="panel empty">No reminders. Enjoy the quiet. 🌿</div>'}${[...state.life].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')).map(l=>`<div class="panel row"><span><b>${esc(l.title)}</b><br><span class="small">${esc(l.kind)}${l.due?' · '+(l.due===new Date().toISOString().slice(0,10)?'Today':esc(l.due)):''}</span></span><button class="btn alt" onclick="delLife('${l.id}')">Done ✓</button></div>`).join('')}`}
 function printables(){const tpl=[['Room Reset Cards','One card per room, micro-steps by energy.'],['Weekly Rhythm','A gentle week, no catching up.'],['Brain Dump Sheet','Empty your head onto paper.'],['Life Admin Tracker','Bills, calls, appointments, returns.']];
-return header()+`<h2 class="serif">Printables</h2><p class="small">US Letter, print-and-write. Also included as an 8-page PDF.</p>
+return header()+`<h2 class="serif">Printables</h2><p class="small">US Letter pages inside the app — print one when paper helps.</p>
 ${tpl.map(t=>`<div class="panel row"><span><b>${t[0]}</b><br><span class="small">${t[1]}</span></span><button class="btn" onclick="printTpl('${t[0]}')">Print</button></div>`).join('')}
 <div id="printArea"></div>`}
 function settings(){return header()+`<h2 class="serif">Settings & backup</h2><div class="panel"><label>Your name</label><input id="setName" value="${esc(state.name)}">
@@ -179,6 +172,18 @@ function clearAll(){confirmBox('Clear all NestReset data on this device?',()=>{s
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();
 if(e.key==='Tab'&&$('#modal').classList.contains('open')){const f=[...$('#sheet').querySelectorAll('button,input,select,textarea')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 render();
+</script><button id="nrInstall" style="display:none;position:fixed;right:16px;bottom:86px;z-index:999;background:#425c45;color:#fff;border:0;border-radius:999px;padding:12px 18px;font-weight:700;box-shadow:0 8px 24px #0003">Install NestReset</button>
+<script>
+(function(){var deferred=null,btn=document.getElementById('nrInstall');
+var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+if(!standalone&&ios)btn.style.display='block';
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(!standalone)btn.style.display='block';});
+btn.addEventListener('click',function(){if(deferred){deferred.prompt();deferred.userChoice.then(function(){deferred=null;btn.style.display='none';});}
+else{alert('To install NestReset:\n\niPhone/iPad (Safari): tap Share, then Add to Home Screen.\nAndroid (Chrome): tap the menu (⋮), then Install app / Add to Home screen.\nComputer (Chrome/Edge): click the install icon in the address bar.');}});
+window.addEventListener('appinstalled',function(){btn.style.display='none';});
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){window.addEventListener('load',function(){Promise.resolve().catch(function(){});});}
+})();
 </script>
 <style id="demoStyle">
 #demoBanner{position:fixed;top:0;left:0;right:0;z-index:100000;background:#425c45;color:#fffdf8;font:700 14px/1.35 system-ui,sans-serif;text-align:center;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.22)}
@@ -199,7 +204,7 @@ body{padding-top:74px!important}
 @media print{body>*{display:none!important}body::after{content:"Read-only demo — purchase the full version to print.";display:block;font:700 18px system-ui;padding:40px}}
 </style>
 <div id="demoBanner">READ-ONLY DEMO · Sample data only<small>Try the basics free. Locked sections, adding, editing and saving unlock with the full version.</small></div>
-<div id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><div id="demoCard"><div class="lockIco" aria-hidden="true">🔒</div><h2 id="demoTitle">This section is locked</h2><p>This is part of the full version. The demo lets you try the basics so you can see how it feels.</p><a id="demoBuy" href="#" target="_blank" rel="noopener">Buy full version on Etsy</a><div id="demoNote">The Etsy listing link will be added here when the shop opens.</div><button id="demoKeep" type="button">Keep exploring</button></div></div>
+<div id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle"><div id="demoCard"><div class="lockIco" aria-hidden="true">🔒</div><h2 id="demoTitle">This section is locked</h2><p>This is part of the full version. The demo lets you try the basics so you can see how it feels.</p><a id="demoBuy" href="https://malasmastudio.gumroad.com/" target="_blank" rel="noopener">Buy full version on Gumroad</a><div id="demoNote">Opening Malasma Studio on Gumroad…</div><button id="demoKeep" type="button">Keep exploring</button></div></div>
 <div id="demoToast" role="status"></div>
 <script>
 (function(){
