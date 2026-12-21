@@ -353,6 +353,8 @@ function sampleData(){return {
   {id:"w8",name:"Karim Bennis",role:"Technicien maintenance",city:"Rabat — Youssoufia",phone:"0600000008",status:"Disponible",rating:4,docs:"CV + diplôme",salary:4000,notes:"Plomberie et électricité."}
  ],
  offers:[
+  {id:"r-fr-hotel",title:"🇫🇷 France — 5 femmes, hôtel (nettoyage des chambres)",dest:"Étranger",city:"France",type:"Entreprise",salary:0,salaryLabel:"1 500 €/mois",details:"5 postes pour femmes dans un hôtel en France : nettoyage des chambres. Logement et nourriture fournis. Contrat de travail et résidence selon les procédures légales. Français exigé. Contact : 06 60 10 92 64.",status:"Ouverte",candidates:0,deadline:""},
+  {id:"r-es-drivers",title:"🇪🇸 Espagne — Chauffeurs C/E, caristes, entrepôts & emballage",dest:"Étranger",city:"Espagne",type:"Entreprise",salary:0,salaryLabel:"selon poste",details:"Chauffeurs poids lourds permis C et E, conducteurs de chariots élévateurs (caristes), ouvriers d'entrepôts et de stockage, ouvriers d'emballage et de conditionnement. Bureau : Im 94, Rue Oued Ziz, Agdal — Rabat. Contact : 06 60 10 92 64.",status:"Ouverte",candidates:0,deadline:""},
   {id:"r-es-murcia",title:"🇪🇸 Espagne — Emballage, production & agriculture",dest:"Étranger",city:"Murcia, Espagne",type:"Entreprise",salary:0,salaryLabel:"dès 1 500 €/mois",details:"Usines agroalimentaires et d'emballage : conditionnement, lignes de production, récolte fruits et légumes, tri et contrôle qualité, entrepôts. Hommes et femmes. Certains postes sans diplôme, expérience selon le poste. Dossier : passeport + CV et documents demandés.",status:"Ouverte",candidates:0,deadline:""},
   {id:"r-tr-multi",title:"🇹🇷 Turquie — Agriculture, hôtels, fours, nettoyage, serveuses",dest:"Étranger",city:"Turquie",type:"Entreprise",salary:7500,salaryLabel:"7 000 – 7 500 MAD/mois",details:"Agriculture et culture de champignons, savonneries, fours/boulangeries, hôtels, femmes de ménage et serveuses. Salaire dès 7 000 MAD (fermes : 7 500 MAD). Logement et nourriture fournis.",status:"Ouverte",candidates:0,deadline:""},
   {id:"r-cz-drivers",title:"🇨🇿 Tchéquie — 20 chauffeurs (permis B)",dest:"Étranger",city:"Tchéquie",type:"Entreprise",salary:22000,salaryLabel:"dès 22 000 MAD/mois",details:"20 postes de chauffeurs. Permis B depuis plus de 2 ans exigé. Logement et transport fournis.",status:"Ouverte",candidates:0,deadline:""},
@@ -424,6 +426,7 @@ const KEY="alozakAgenceV1";
 let S;
 try{S=sanitizeData(JSON.parse(localStorage.getItem(KEY)))}catch(e){S=null}
 if(!S){S=sampleData();save()}
+try{if(!localStorage.getItem("alozakRealOffersV2")){const add2=sampleData().offers.filter(o=>["r-fr-hotel","r-es-drivers"].includes(o.id)&&!S.offers.some(x=>x.id===o.id));if(add2.length){S.offers=[...add2,...S.offers];save()}localStorage.setItem("alozakRealOffersV2","1")}}catch(e){}
 try{if(!localStorage.getItem("alozakRealOffersV1")){const real=sampleData().offers;const keep=S.offers.filter(o=>!/^o[1-6]$/.test(o.id)&&!real.some(r=>r.id===o.id));S.offers=[...real,...keep];localStorage.setItem("alozakRealOffersV1","1");save()}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Stockage plein — exportez une sauvegarde")}}
 let view="dashboard", filters={workers:"Tous",offers:"Toutes",requests:"Toutes",money:"Tout"}, query="";
