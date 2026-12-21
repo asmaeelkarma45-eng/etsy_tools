@@ -1,0 +1,69 @@
+{
+  "name": "ALOZAK App — Services & Recrutement",
+  "short_name": "ALOZAK",
+  "lang": "fr",
+  "dir": "ltr",
+  "description": "Services à domicile, recrutement au Maroc et à l'international, envoi de CV et contact WhatsApp. Rabat — Agdal & Youssoufia.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbfaf6",
+  "theme_color": "#0a1f3c",
+  "categories": [
+    "business",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nos services",
+      "short_name": "Services",
+      "url": "./#services",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Offres d'emploi",
+      "short_name": "Offres",
+      "url": "./#offres",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "Envoyer votre CV",
+      "short_name": "CV",
+      "url": "./#cv",
+      "icons": [
+        {
+          "src": "icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
