@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ALOZAK Agence — Gestion interne</title>
+<meta name="description" content="Application interne de gestion ALOZAK : travailleurs, offres, demandes clients, suivi, finances et messages WhatsApp.">
+<meta name="theme-color" content="#0a1f3c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --navy:#0a1f3c;--navy2:#10294e;--navy3:#16335e;--gold:#c9a227;--gold-d:#7a5f10;--gold-soft:#f3e8c8;
+  --cream:#fbfaf6;--paper:#fff;--ink:#16233a;--muted:#5b6a82;--line:#e4e0d2;
+  --green:#177245;--green-bg:#e2f2e7;--red:#b3261e;--red-bg:#fbe7e5;--amber:#8a5a00;--amber-bg:#fdf0d3;
+  --blue:#1d4ed8;--blue-bg:#e3ebfd;--violet:#6d28d9;--violet-bg:#eee6fd;
+  --r:16px;--shadow:0 10px 30px rgba(10,31,60,.10);--shadow-sm:0 3px 12px rgba(10,31,60,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.app{display:flex;min-height:100dvh}
+/* ---------- Sidebar ---------- */
+.sidebar{width:248px;flex:0 0 248px;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,var(--navy3));color:#eef2f9;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;padding:20px 14px calc(16px + env(safe-area-inset-bottom))}
+.brand{display:flex;gap:11px;align-items:center;padding:2px 8px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand img{width:46px;height:46px;border-radius:50%;background:#fff;object-fit:cover;flex:0 0 46px}
+.brand b{font-size:19px;letter-spacing:.06em;display:block;line-height:1.1}
+.brand small{color:#c8d3e6;font-size:11.5px;display:block}
+.badge-demo{display:inline-block;background:var(--gold);color:#241a00;font-weight:700;font-size:10.5px;letter-spacing:.08em;padding:2px 8px;border-radius:99px;margin-top:4px}
+.nav{margin-top:16px;display:flex;flex-direction:column;gap:4px}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:none;border:0;color:#dbe4f2;padding:11px 12px;border-radius:11px;font-weight:600;font-size:14.5px;transition:background .15s,color .15s}
+.nav button svg{width:20px;height:20px;flex:0 0 20px}
+.nav button:hover{background:rgba(255,255,255,.09);color:#fff}
+.nav button.on{background:linear-gradient(90deg,rgba(201,162,39,.28),rgba(201,162,39,.12));color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.nav .count{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;font-size:11.5px;font-weight:700;min-width:23px;text-align:center;padding:1px 7px;border-radius:99px}
+.nav .count.hot{background:var(--gold);color:#241a00}
+.side-foot{margin-top:auto;padding:14px 8px 0;border-top:1px solid rgba(255,255,255,.14);font-size:12.5px;color:#c8d3e6}
+.side-foot b{color:#fff;display:block;font-size:13px}
+.side-foot button{margin-top:10px;width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:9px;font-weight:600}
+.side-foot button:hover{background:rgba(255,255,255,.18)}
+/* ---------- Main ---------- */
+.main{flex:1;min-width:0;padding:26px 30px 60px;max-width:1240px;margin:0 auto;width:100%}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.topbar h1{font-family:Georgia,"Times New Roman",serif;font-size:30px;font-weight:600;color:var(--navy);line-height:1.15}
+.topbar p{color:var(--muted);margin-top:3px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:10px 16px;font-weight:650;box-shadow:var(--shadow-sm);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.primary:hover{background:var(--navy3)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#241a00}
+.btn.wa{background:#128c4b;border-color:#128c4b;color:#fff}
+.btn.small{padding:7px 12px;font-size:13.5px;border-radius:9px}
+.btn.danger{color:var(--red)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--gold)}
+.kpi small{color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+.kpi .num{font-size:30px;font-weight:800;color:var(--navy);line-height:1.15;margin:2px 0}
+.kpi .sub{font-size:13px;color:var(--muted)}
+.kpi .sub b{color:var(--green)}
+.kpi.alert::before{background:var(--red)} .kpi.alert .num{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:19px 20px}
+.card h2{font-size:16.5px;color:var(--navy);margin-bottom:4px}
+.card .hint{color:var(--muted);font-size:13px;margin-bottom:14px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.funnel-row{display:grid;grid-template-columns:128px 1fr 34px;align-items:center;gap:10px;margin:9px 0;font-size:13.5px;font-weight:600}
+.bar{height:15px;background:#efece0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--navy3),var(--gold));transition:width .4s}
+.donut-wrap{display:flex;gap:18px;align-items:center}
+.legend{font-size:13.5px;display:grid;gap:7px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:8px}
+.list{display:grid;gap:0}
+.rowitem{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid #efece0}
+.rowitem:last-child{border-bottom:0}
+.avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy3);font-size:14px}
+.avatar.gold{background:var(--gold-d)} .avatar.green{background:var(--green)} .avatar.violet{background:var(--violet)}
+.rowitem .grow{flex:1;min-width:0}
+.rowitem b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rowitem small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-block;font-size:11.5px;font-weight:750;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pill.green{background:var(--green-bg);color:var(--green)} .pill.red{background:var(--red-bg);color:var(--red)}
+.pill.amber{background:var(--amber-bg);color:var(--amber)} .pill.blue{background:var(--blue-bg);color:var(--blue)}
+.pill.violet{background:var(--violet-bg);color:var(--violet)} .pill.grey{background:#eceae2;color:var(--muted)}
+.pill.gold{background:var(--gold-soft);color:var(--gold-d)}
+/* toolbar / tables */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.search{flex:1;min-width:190px;position:relative}
+.search input{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:8px 14px;font-weight:650;font-size:13.5px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tablewrap{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:13px 16px;border-bottom:1px solid var(--line);background:#fcfaf2}
+td{padding:13px 16px;border-bottom:1px solid #f0ede1;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr:hover td{background:#fdfcf7}
+td b{color:var(--navy)}
+td small{color:var(--muted);display:block}
+.actions{display:flex;gap:6px;justify-content:flex-end}
+.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;color:var(--muted)}
+.iconbtn:hover{color:var(--navy);border-color:var(--gold)}
+.iconbtn svg{width:16px;height:16px}
+.iconbtn.wa{color:#128c4b}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.empty b{color:var(--navy);display:block;font-size:16px;margin-bottom:4px}
+.money{font-weight:800;color:var(--navy);white-space:nowrap}
+.money.in{color:var(--green)} .money.out{color:var(--red)}
+/* follow-up */
+.task{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid #efece0}
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--green);flex:0 0 20px}
+.task.done b{text-decoration:line-through;color:var(--muted)}
+.task .grow{flex:1;min-width:0}.task small{color:var(--muted);display:block}
+/* templates */
+.tpl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tpl{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm)}
+.tpl h3{color:var(--navy);font-size:15.5px;margin-bottom:3px}
+.tpl p{color:var(--muted);font-size:13.5px;margin-bottom:12px}
+.tpl .msg{background:#e9f7ee;border:1px solid #cde9d6;border-radius:12px 12px 12px 3px;padding:12px 14px;font-size:13.5px;white-space:pre-wrap;margin-bottom:13px}
+.tpl .row{display:flex;gap:8px;flex-wrap:wrap}
+select.pick{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:var(--paper);max-width:100%}
+/* modal + toast */
+.overlay{position:fixed;inset:0;background:rgba(8,20,40,.55);display:none;place-items:end center;z-index:60;padding:0}
+.overlay.open{display:grid}
+.sheet{background:var(--paper);width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:20px 20px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:var(--shadow)}
+@media(min-width:700px){.overlay{place-items:center;padding:20px}.sheet{border-radius:20px}}
+.sheet h2{color:var(--navy);font-size:19px;margin-bottom:2px}
+.sheet .hint{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.field{margin-bottom:13px}
+.field label{display:block;font-weight:650;font-size:13.5px;margin-bottom:5px;color:var(--navy)}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:#fff}
+.field textarea{min-height:74px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet .foot{display:flex;gap:9px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 19px;border-radius:12px;font-weight:650;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.bottomnav{display:none}
+.note{background:var(--gold-soft);border:1px solid #e3d194;color:#5c4a08;border-radius:12px;padding:12px 15px;font-size:13.5px;margin-bottom:16px}
+.hidden{display:none!important}
+@media(max-width:1020px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.tpl-grid{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .sidebar{display:none}
+  .main{padding:18px 15px 108px}
+  .topbar h1{font-size:24px}
+  .kpis{grid-template-columns:repeat(2,1fr);gap:10px}
+  .kpi{padding:14px}.kpi .num{font-size:24px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--navy);padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(10,31,60,.25)}
+  .bottomnav button{flex:1;background:none;border:0;color:#c8d3e6;font-size:10.5px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 1px;border-radius:10px;position:relative}
+  .bottomnav button svg{width:21px;height:21px}
+  .bottomnav button.on{color:#fff;background:rgba(201,162,39,.22)}
+  .bottomnav .dot{position:absolute;top:3px;right:calc(50% - 19px);background:var(--gold);color:#241a00;font-size:10px;font-weight:800;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+  .frow{grid-template-columns:1fr}
+  .card{padding:16px 15px}
+  .funnel-row{grid-template-columns:92px 1fr 26px;font-size:12.5px;gap:8px}
+  .donut-wrap{gap:12px}
+  .mobile-brand{display:flex!important}
+}
+.mobile-brand{display:none;gap:10px;align-items:center;margin-bottom:14px}
+.mobile-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff}
+.mobile-brand b{letter-spacing:.06em;color:var(--navy)}
+.mobile-brand small{display:block;color:var(--muted);font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Navigation agence">
+    <div class="brand">
+      <img id="logoSide" alt="Logo ALOZAK">
+      <div><b>ALOZAK</b><small>Gestion interne — Agence</small><span class="badge-demo">DÉMO</span></div>
+    </div>
+    <nav class="nav" id="sideNav"></nav>
+    <div class="side-foot">
+      <b>Bureau Rabat</b>
+      Agdal &amp; Youssoufia — sur rendez-vous
+      <button type="button" id="installBtn" class="hidden">Installer l'application</button>
+    </div>
+  </aside>
+  <main class="main" id="main"></main>
+</div>
+<nav class="bottomnav" id="bottomNav" aria-label="Navigation agence mobile"></nav>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const MAD=n=>new Intl.NumberFormat("fr-MA",{maximumFractionDigits:0}).format(+n||0)+" MAD";
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const todayStr=()=>new Date().toISOString().slice(0,10);
+const fmtDate=d=>{if(!d)return"—";const x=new Date(d+"T12:00:00");return isNaN(x)?d:x.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})};
+const initials=n=>String(n||"?").trim().split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+const waLink=(phone,msg)=>"https://wa.me/"+String(phone||"").replace(/\D/g,"").replace(/^0/,"212")+"?text="+encodeURIComponent(msg);
+const dOff=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+function sampleData(){return {
+ workers:[
+  {id:"w1",name:"Fatima Zahra B.",role:"Garde malade",city:"Rabat — Agdal",phone:"0600000001",status:"Disponible",rating:5,docs:"CV + CIN + certificat",salary:3500,notes:"Expérience 6 ans, disponible de nuit."},
+  {id:"w2",name:"Youssef El Amrani",role:"Chauffeur privé",city:"Rabat — Souissi",phone:"0600000002",status:"En mission",rating:5,docs:"CV + permis B",salary:4500,notes:"En mission jusqu'à la fin du mois."},
+  {id:"w3",name:"Khadija Rami",role:"Femme de ménage",city:"Salé",phone:"0600000003",status:"Disponible",rating:4,docs:"CV + CIN",salary:2800,notes:"Cherche temps plein, références vérifiées."},
+  {id:"w4",name:"Omar Benali",role:"Agent de sécurité",city:"Rabat — Youssoufia",phone:"0600000004",status:"En attente",rating:4,docs:"CV en cours",salary:3200,notes:"En attente du casier judiciaire."},
+  {id:"w5",name:"Sara Mansouri",role:"Nounou / garde d'enfants",city:"Rabat — Hay Riad",phone:"0600000005",status:"Disponible",rating:5,docs:"CV + CIN + références",salary:3800,notes:"Français courant, disponible immédiatement."},
+  {id:"w6",name:"Hassan Idrissi",role:"Jardinier / piscine",city:"Témara",phone:"0600000006",status:"Indisponible",rating:4,docs:"CV + CIN",salary:3000,notes:"Reprend le mois prochain."},
+  {id:"w7",name:"Meryem Alaoui",role:"Cuisinière à domicile",city:"Rabat — Agdal",phone:"0600000007",status:"En mission",rating:5,docs:"CV + CIN",salary:4200,notes:"Cuisine marocaine et internationale."},
+  {id:"w8",name:"Karim Bennis",role:"Technicien maintenance",city:"Rabat — Youssoufia",phone:"0600000008",status:"Disponible",rating:4,docs:"CV + diplôme",salary:4000,notes:"Plomberie et électricité."}
+ ],
+ offers:[
+  {id:"o1",title:"Garde malade de nuit — famille à Agdal",dest:"Maroc",city:"Rabat — Agdal",type:"Particulier",salary:3800,status:"Ouverte",candidates:4,deadline:dOff(6)},
+  {id:"o2",title:"Chauffeur privé — direction d'entreprise",dest:"Maroc",city:"Rabat — Souissi",type:"Entreprise",salary:5000,status:"En cours",candidates:7,deadline:dOff(3)},
+  {id:"o3",title:"Femme de ménage — villa Hay Riad",dest:"Maroc",city:"Rabat — Hay Riad",type:"Particulier",salary:3200,status:"Ouverte",candidates:3,deadline:dOff(9)},
+  {id:"o4",title:"Aide-soignante — maison de retraite (France)",dest:"Étranger",city:"Lyon, France",type:"Entreprise",salary:0,status:"En cours",candidates:11,deadline:dOff(14)},
+  {id:"o5",title:"Agents de sécurité — résidence",dest:"Maroc",city:"Rabat — Youssoufia",type:"Entreprise",salary:3400,status:"Ouverte",candidates:5,deadline:dOff(5)},
+  {id:"o6",title:"Cuisinière — famille à Agdal",dest:"Maroc",city:"Rabat — Agdal",type:"Particulier",salary:4200,status:"Pourvue",candidates:6,deadline:dOff(-4)}
+ ],
+ requests:[
+  {id:"r1",client:"Mme Bennani",service:"Garde malade",city:"Rabat — Agdal",phone:"0600000101",status:"Nouvelle",budget:3800,date:dOff(0),worker:""},
+  {id:"r2",client:"Société Atlas Négoce",service:"Nettoyage bureaux",city:"Rabat — Agdal",phone:"0600000102",status:"En traitement",budget:6500,date:dOff(-1),worker:""},
+  {id:"r3",client:"M. El Fassi",service:"Chauffeur privé",city:"Rabat — Souissi",phone:"0600000103",status:"Assignée",budget:5000,date:dOff(-3),worker:"Youssef El Amrani"},
+  {id:"r4",client:"Mme Chraïbi",service:"Ménage hebdomadaire",city:"Salé",phone:"0600000104",status:"Nouvelle",budget:1600,date:dOff(0),worker:""},
+  {id:"r5",client:"Résidence Les Orangers",service:"Sécurité + piscine",city:"Rabat — Youssoufia",phone:"0600000105",status:"En traitement",budget:9800,date:dOff(-2),worker:""},
+  {id:"r6",client:"Famille Alaoui",service:"Cuisinière à domicile",city:"Rabat — Agdal",phone:"0600000106",status:"Terminée",budget:4200,date:dOff(-9),worker:"Meryem Alaoui"}
+ ],
+ tasks:[
+  {id:"t1",title:"Appeler Mme Bennani — confirmer les horaires de nuit",related:"Demande garde malade",due:dOff(0),done:false,priority:"Haute"},
+  {id:"t2",title:"Vérifier le casier judiciaire d'Omar Benali",related:"Agent de sécurité",due:dOff(0),done:false,priority:"Haute"},
+  {id:"t3",title:"Envoyer 3 CV chauffeurs à la direction",related:"Offre chauffeur privé",due:dOff(1),done:false,priority:"Moyenne"},
+  {id:"t4",title:"Relancer Résidence Les Orangers pour le devis",related:"Sécurité + piscine",due:dOff(-1),done:false,priority:"Haute"},
+  {id:"t5",title:"Préparer les dossiers aide-soignantes (France)",related:"Recrutement étranger",due:dOff(3),done:false,priority:"Moyenne"},
+  {id:"t6",title:"Payer la commission de placement — cuisinière",related:"Finances",due:dOff(-2),done:true,priority:"Basse"}
+ ],
+ money:[
+  {id:"m1",label:"Commission placement — cuisinière Agdal",type:"Entrée",amount:4200,date:dOff(-6),status:"Payé"},
+  {id:"m2",label:"Contrat nettoyage bureaux — Atlas Négoce",type:"Entrée",amount:6500,date:dOff(-2),status:"En attente"},
+  {id:"m3",label:"Commission chauffeur privé — Souissi",type:"Entrée",amount:5000,date:dOff(-3),status:"Payé"},
+  {id:"m4",label:"Frais de déplacement entretiens",type:"Sortie",amount:450,date:dOff(-4),status:"Payé"},
+  {id:"m5",label:"Impression dossiers candidats",type:"Sortie",amount:280,date:dOff(-1),status:"Payé"},
+  {id:"m6",label:"Acompte garde malade — Mme Bennani",type:"Entrée",amount:1500,date:dOff(0),status:"En attente"}
+ ]
+}}
+const KEY="alozakAgenceV1";
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||null}catch(e){S=null}
+if(!S||!Array.isArray(S.workers)){S=sampleData();save()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Stockage plein — exportez une sauvegarde")}}
+let view="dashboard", filters={workers:"Tous",offers:"Toutes",requests:"Toutes",money:"Tout"}, query="";
+const ICONS={
+ dashboard:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>',
+ workers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16 15.2c2.8.2 4.8 1.7 5.5 4.8"/></svg>',
+ offers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
+ requests:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+ suivi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 4.9M3.5 12l1.2 1.2L7 10.9M3.5 18l1.2 1.2L7 16.9"/></svg>',
+ money:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 9.5h.01M18 14.5h.01"/></svg>',
+ messages:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>',
+ edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>'
+};
+const NAV=[
+ ["dashboard","Tableau de bord","Accueil"],["workers","Travailleurs","Travailleurs"],["offers","Offres d'emploi","Offres"],
+ ["requests","Demandes clients","Demandes"],["suivi","Suivi & relances","Suivi"],["money","Finances","Finances"],["messages","Messages WhatsApp","WhatsApp"]
+];
+const pillClass=s=>({"Disponible":"green","En mission":"blue","En attente":"amber","Indisponible":"grey","Ouverte":"green","En cours":"amber","Pourvue":"violet","Nouvelle":"red","En traitement":"amber","Assignée":"blue","Terminée":"green","Payé":"green","Haute":"red","Moyenne":"amber","Basse":"grey","Maroc":"gold","Étranger":"violet","Entrée":"green","Sortie":"red"}[s]||"grey");
+const pill=s=>`<span class="pill ${pillClass(s)}">${esc(s)}</span>`;
+const stars=n=>"★".repeat(+n||0)+"☆".repeat(5-(+n||0));
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function counts(){return{
+ workers:S.workers.filter(w=>w.status==="Disponible").length,
+ offers:S.offers.filter(o=>o.status!=="Pourvue").length,
+ requests:S.requests.filter(r=>r.status==="Nouvelle").length,
+ suivi:S.tasks.filter(t=>!t.done&&t.due<=todayStr()).length,
+ money:S.money.filter(m=>m.status==="En attente").length
+}}
+function renderNav(){
+ const c=counts();
+ $("#sideNav").innerHTML=NAV.map(([k,label])=>`<button type="button" data-nav="${k}" class="${view===k?"on":""}">${ICONS[k]}${label}${c[k]?`<span class="count ${k==="requests"||k==="suivi"?"hot":""}">${c[k]}</span>`:""}</button>`).join("");
+ $("#bottomNav").innerHTML=NAV.map(([k,,short])=>`<button type="button" data-nav="${k}" class="${view===k?"on":""}">${ICONS[k]}${short}${c[k]&&["requests","suivi"].includes(k)?`<span class="dot">${c[k]}</span>`:""}</button>`).join("");
+ $$("[data-nav]").forEach(b=>b.onclick=()=>{view=b.dataset.nav;query="";render();window.scrollTo({top:0})});
+}
+function head(title,sub,actions=""){return `
+ <div class="mobile-brand"><img src="icon.svg" alt="Logo ALOZAK"><div><b>ALOZAK</b><small>Gestion interne — Agence</small></div><span class="badge-demo">DÉMO</span></div>
+ <div class="topbar"><div><h1>${title}</h1><p>${sub}</p></div><div class="top-actions">${actions}</div></div>`}
+function toolbar(ph,chips,cur,key){return `<div class="toolbar">
+ <label class="search">${ICONS.search}<input id="q" type="search" placeholder="${ph}" value="${esc(query)}" aria-label="${ph}"></label>
+ <div class="chips">${chips.map(c=>`<button type="button" class="chip ${cur===c?"on":""}" data-chip="${key}:${c}">${c}</button>`).join("")}</div></div>`}
+function bindToolbar(){const q=$("#q");if(q)q.oninput=()=>{query=q.value;render(true)};
+ $$("[data-chip]").forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.chip.split(":");filters[k]=v;render()})}
+const match=(...f)=>f.join(" ").toLowerCase().includes(query.trim().toLowerCase());
+const waBtn=(phone,msg,label="WhatsApp")=>`<a class="iconbtn wa" title="${label}" aria-label="${label}" target="_blank" rel="noopener noreferrer" href="${waLink(phone,msg)}">${ICONS.messages}</a>`;
+const actBtns=(kind,id)=>`<div class="actions"><button type="button" class="iconbtn" data-edit="${kind}:${id}" title="Modifier" aria-label="Modifier">${ICONS.edit}</button><button type="button" class="iconbtn" data-del="${kind}:${id}" title="Supprimer" aria-label="Supprimer">${ICONS.trash}</button></div>`;
+
+function vDashboard(){
+ const avail=S.workers.filter(w=>w.status==="Disponible").length;
+ const open=S.offers.filter(o=>o.status!=="Pourvue").length;
+ const fresh=S.requests.filter(r=>r.status==="Nouvelle");
+ const due=S.tasks.filter(t=>!t.done&&t.due<=todayStr());
+ const paidIn=S.money.filter(m=>m.type==="Entrée"&&m.status==="Payé").reduce((a,m)=>a+ +m.amount,0);
+ const pend=S.money.filter(m=>m.status==="En attente").reduce((a,m)=>a+ +m.amount,0);
+ const stages=[["Demandes nouvelles",fresh.length],["En traitement",S.requests.filter(r=>r.status==="En traitement").length],["Assignées",S.requests.filter(r=>r.status==="Assignée").length],["Terminées",S.requests.filter(r=>r.status==="Terminée").length]];
+ const max=Math.max(1,...stages.map(s=>s[1]));
+ const byStatus=["Disponible","En mission","En attente","Indisponible"].map(s=>[s,S.workers.filter(w=>w.status===s).length]);
+ const tot=Math.max(1,S.workers.length);let acc=0;
+ const cols=["#177245","#1d4ed8","#c9a227","#9aa7ba"];
+ const donut=byStatus.map(([s,n],i)=>{const a=acc/tot*360;acc+=n;const b=acc/tot*360;return `${cols[i]} ${a}deg ${b}deg`}).join(",");
+ return head("Tableau de bord","Vue d'ensemble de l'agence — Rabat, Agdal &amp; Youssoufia",
+  `<button class="btn" data-act="backup">Sauvegarde</button><button class="btn gold" data-act="reset">Réinitialiser la démo</button>`)
+ +`<div class="note"><b>Application interne de l'agence</b> — pas pour les clients. Données d'exemple (démo) enregistrées dans ce navigateur uniquement ; la version réelle aura une base de données sécurisée.</div>
+ <section class="kpis">
+  <div class="kpi"><small>Travailleurs disponibles</small><div class="num">${avail}</div><div class="sub">sur ${S.workers.length} profils suivis</div></div>
+  <div class="kpi"><small>Offres ouvertes</small><div class="num">${open}</div><div class="sub">${S.offers.filter(o=>o.dest==="Étranger"&&o.status!=="Pourvue").length} à l'étranger</div></div>
+  <div class="kpi ${fresh.length?"alert":""}"><small>Nouvelles demandes</small><div class="num">${fresh.length}</div><div class="sub">à traiter en priorité</div></div>
+  <div class="kpi"><small>Encaissé (période)</small><div class="num" style="font-size:24px;padding-top:5px">${MAD(paidIn)}</div><div class="sub"><b>${MAD(pend)}</b> en attente</div></div>
+ </section>
+ <section class="grid2">
+  <div class="card"><div class="card-head"><div><h2>Pipeline des demandes clients</h2><p class="hint">De la nouvelle demande au placement terminé.</p></div><button class="btn small" data-nav-go="requests">Voir les demandes</button></div>
+   ${stages.map(([s,n])=>`<div class="funnel-row"><span>${s}</span><div class="bar"><i style="width:${Math.round(n/max*100)}%"></i></div><span>${n}</span></div>`).join("")}
+   <div class="list" style="margin-top:10px">${S.requests.slice(0,3).map(r=>`<div class="rowitem"><div class="avatar gold">${initials(r.client)}</div><div class="grow"><b>${esc(r.client)}</b><small>${esc(r.service)} — ${esc(r.city)} · ${fmtDate(r.date)}</small></div>${pill(r.status)}</div>`).join("")||'<p class="hint">Aucune demande.</p>'}</div>
+  </div>
+  <div class="card"><h2>Travailleurs par statut</h2><p class="hint">Qui est prêt à placer maintenant.</p>
+   <div class="donut-wrap"><div style="width:132px;height:132px;border-radius:50%;flex:0 0 132px;background:conic-gradient(${donut});display:grid;place-items:center"><div style="width:82px;height:82px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center"><div><b style="font-size:22px;color:var(--navy)">${S.workers.length}</b><br><small style="color:var(--muted)">profils</small></div></div></div>
+   <div class="legend">${byStatus.map(([s,n],i)=>`<span><i style="background:${cols[i]}"></i>${s} — <b>${n}</b></span>`).join("")}</div></div>
+  </div>
+ </section>
+ <section class="grid2">
+  <div class="card"><div class="card-head"><div><h2>À faire aujourd'hui</h2><p class="hint">${due.length} relance(s) due(s) ou en retard.</p></div><button class="btn small" data-nav-go="suivi">Tout le suivi</button></div>
+   <div class="list">${due.slice(0,4).map(t=>`<div class="rowitem"><div class="grow"><b>${esc(t.title)}</b><small>${esc(t.related)} · échéance ${fmtDate(t.due)}</small></div>${pill(t.priority)}</div>`).join("")||'<p class="hint">Rien en retard. Bravo.</p>'}</div>
+  </div>
+  <div class="card"><div class="card-head"><div><h2>Prêts à placer</h2><p class="hint">Travailleurs disponibles maintenant.</p></div><button class="btn small" data-nav-go="workers">Tous les profils</button></div>
+   <div class="list">${S.workers.filter(w=>w.status==="Disponible").slice(0,4).map(w=>`<div class="rowitem"><div class="avatar">${initials(w.name)}</div><div class="grow"><b>${esc(w.name)}</b><small>${esc(w.role)} — ${esc(w.city)} · <span style="color:var(--gold-d)">${stars(w.rating)}</span></small></div>${waBtn(w.phone,`Bonjour ${w.name}, ici l'agence ALOZAK. Nous avons une opportunité pour vous, êtes-vous disponible pour en discuter ?`)}</div>`).join("")||'<p class="hint">Aucun profil disponible.</p>'}</div>
+  </div>
+ </section>`;
+}
+function vWorkers(){
+ const rows=S.workers.filter(w=>(filters.workers==="Tous"||w.status===filters.workers)&&match(w.name,w.role,w.city,w.status));
+ return head("Travailleurs","Profils suivis par l'agence — disponibilité, documents et contact direct.",
+  `<button class="btn primary" data-add="workers">+ Ajouter un travailleur</button>`)
+ +toolbar("Rechercher un nom, un métier, une ville…",["Tous","Disponible","En mission","En attente","Indisponible"],filters.workers,"workers")
+ +`<div class="tablewrap">${rows.length?`<table><thead><tr><th>Profil</th><th>Statut</th><th>Documents</th><th>Salaire visé</th><th>Note</th><th></th></tr></thead><tbody>
+  ${rows.map(w=>`<tr><td><div style="display:flex;gap:11px;align-items:center"><div class="avatar">${initials(w.name)}</div><div><b>${esc(w.name)}</b><small>${esc(w.role)} — ${esc(w.city)}</small></div></div></td>
+   <td>${pill(w.status)}</td><td>${esc(w.docs)}<small>${esc(w.notes)}</small></td><td class="money">${MAD(w.salary)}</td>
+   <td style="color:var(--gold-d);white-space:nowrap">${stars(w.rating)}</td>
+   <td><div class="actions">${waBtn(w.phone,`Bonjour ${w.name}, ici l'agence ALOZAK. Nous avons une opportunité ${w.role} à vous proposer. Êtes-vous disponible ?`)}<button type="button" class="iconbtn" data-edit="workers:${w.id}" title="Modifier" aria-label="Modifier">${ICONS.edit}</button><button type="button" class="iconbtn" data-del="workers:${w.id}" title="Supprimer" aria-label="Supprimer">${ICONS.trash}</button></div></td></tr>`).join("")}
+  </tbody></table>`:`<div class="empty"><b>Aucun travailleur trouvé</b>Essayez un autre filtre ou ajoutez un profil.</div>`}</div>`;
+}
+function vOffers(){
+ const rows=S.offers.filter(o=>(filters.offers==="Toutes"||o.status===filters.offers||o.dest===filters.offers)&&match(o.title,o.city,o.type,o.dest));
+ return head("Offres d'emploi","Postes à pourvoir au Maroc et à l'étranger, avec candidatures reçues.",
+  `<button class="btn primary" data-add="offers">+ Nouvelle offre</button>`)
+ +toolbar("Rechercher une offre, une ville…",["Toutes","Ouverte","En cours","Pourvue","Maroc","Étranger"],filters.offers,"offers")
+ +`<div class="tablewrap">${rows.length?`<table><thead><tr><th>Offre</th><th>Destination</th><th>Salaire</th><th>Candidats</th><th>Échéance</th><th>Statut</th><th></th></tr></thead><tbody>
+  ${rows.map(o=>`<tr><td><b>${esc(o.title)}</b><small>${esc(o.type)} — ${esc(o.city)}</small></td><td>${pill(o.dest)}</td>
+   <td class="money">${o.salary?MAD(o.salary):"À négocier"}</td><td><b>${o.candidates}</b></td><td>${fmtDate(o.deadline)}</td><td>${pill(o.status)}</td>
+   <td>${actBtns("offers",o.id)}</td></tr>`).join("")}
+  </tbody></table>`:`<div class="empty"><b>Aucune offre trouvée</b>Essayez un autre filtre ou créez une offre.</div>`}</div>`;
+}
+function vRequests(){
+ const rows=S.requests.filter(r=>(filters.requests==="Toutes"||r.status===filters.requests)&&match(r.client,r.service,r.city,r.worker));
+ return head("Demandes clients","Demandes reçues (site, WhatsApp, bureau) et leur avancement.",
+  `<button class="btn primary" data-add="requests">+ Nouvelle demande</button>`)
+ +toolbar("Rechercher un client, un service…",["Toutes","Nouvelle","En traitement","Assignée","Terminée"],filters.requests,"requests")
+ +`<div class="tablewrap">${rows.length?`<table><thead><tr><th>Client</th><th>Service demandé</th><th>Budget</th><th>Reçue le</th><th>Assigné à</th><th>Statut</th><th></th></tr></thead><tbody>
+  ${rows.map(r=>`<tr><td><div style="display:flex;gap:11px;align-items:center"><div class="avatar gold">${initials(r.client)}</div><div><b>${esc(r.client)}</b><small>${esc(r.city)}</small></div></div></td>
+   <td>${esc(r.service)}</td><td class="money">${MAD(r.budget)}</td><td>${fmtDate(r.date)}</td><td>${r.worker?esc(r.worker):"—"}</td><td>${pill(r.status)}</td>
+   <td><div class="actions">${waBtn(r.phone,`Bonjour ${r.client}, ici l'agence ALOZAK au sujet de votre demande : ${r.service}. Nous vous revenons avec des profils adaptés.`)}<button type="button" class="iconbtn" data-edit="requests:${r.id}" title="Modifier" aria-label="Modifier">${ICONS.edit}</button><button type="button" class="iconbtn" data-del="requests:${r.id}" title="Supprimer" aria-label="Supprimer">${ICONS.trash}</button></div></td></tr>`).join("")}
+  </tbody></table>`:`<div class="empty"><b>Aucune demande trouvée</b>Essayez un autre filtre ou ajoutez une demande.</div>`}</div>`;
+}
+function vSuivi(){
+ const open=S.tasks.filter(t=>!t.done).sort((a,b)=>a.due.localeCompare(b.due));
+ const done=S.tasks.filter(t=>t.done);
+ const row=t=>`<div class="task ${t.done?"done":""}"><input type="checkbox" data-task="${t.id}" ${t.done?"checked":""} aria-label="Marquer comme fait">
+  <div class="grow"><b>${esc(t.title)}</b><small>${esc(t.related)} · échéance ${fmtDate(t.due)}${!t.done&&t.due<todayStr()?' · <b style="color:var(--red)">en retard</b>':!t.done&&t.due===todayStr()?' · <b style="color:var(--amber)">aujourd\'hui</b>':""}</small></div>
+  ${pill(t.priority)}<button type="button" class="iconbtn" data-del="tasks:${t.id}" title="Supprimer" aria-label="Supprimer">${ICONS.trash}</button></div>`;
+ return head("Suivi & relances","Ce que l'agence doit relancer : clients, candidats, dossiers, paiements.",
+  `<button class="btn primary" data-add="tasks">+ Nouvelle relance</button>`)
+ +`<section class="grid2" style="grid-template-columns:1.55fr 1fr">
+   <div class="card"><h2>À faire (${open.length})</h2><p class="hint">Cochez quand c'est terminé — rien ne se perd dans WhatsApp.</p>
+    ${open.map(row).join("")||'<p class="hint">Tout est fait.</p>'}</div>
+   <div class="card"><h2>Terminé (${done.length})</h2><p class="hint">Historique récent de l'agence.</p>
+    ${done.map(row).join("")||'<p class="hint">Rien pour le moment.</p>'}</div>
+  </section>`;
+}
+function vMoney(){
+ const rows=S.money.filter(m=>(filters.money==="Tout"||m.type===filters.money||m.status===filters.money)&&match(m.label,m.type,m.status));
+ const sum=(t,s)=>S.money.filter(m=>m.type===t&&(!s||m.status===s)).reduce((a,m)=>a+ +m.amount,0);
+ const net=sum("Entrée","Payé")-sum("Sortie","Payé");
+ return head("Finances","Commissions, contrats, dépenses et paiements en attente de l'agence.",
+  `<button class="btn primary" data-add="money">+ Nouvelle opération</button>`)
+ +`<section class="kpis" style="grid-template-columns:repeat(3,1fr)">
+   <div class="kpi"><small>Entrées encaissées</small><div class="num" style="font-size:25px;padding-top:4px;color:var(--green)">${MAD(sum("Entrée","Payé"))}</div></div>
+   <div class="kpi"><small>En attente de paiement</small><div class="num" style="font-size:25px;padding-top:4px;color:var(--amber)">${MAD(sum("Entrée","En attente"))}</div></div>
+   <div class="kpi"><small>Résultat net encaissé</small><div class="num" style="font-size:25px;padding-top:4px">${MAD(net)}</div><div class="sub">après ${MAD(sum("Sortie","Payé"))} de dépenses</div></div>
+  </section>`
+ +toolbar("Rechercher une opération…",["Tout","Entrée","Sortie","Payé","En attente"],filters.money,"money")
+ +`<div class="tablewrap">${rows.length?`<table><thead><tr><th>Opération</th><th>Type</th><th>Date</th><th>Statut</th><th style="text-align:right">Montant</th><th></th></tr></thead><tbody>
+  ${rows.map(m=>`<tr><td><b>${esc(m.label)}</b></td><td>${pill(m.type)}</td><td>${fmtDate(m.date)}</td><td>${pill(m.status)}</td>
+   <td class="money ${m.type==="Entrée"?"in":"out"}" style="text-align:right">${m.type==="Entrée"?"+":"−"} ${MAD(m.amount)}</td>
+   <td>${actBtns("money",m.id)}</td></tr>`).join("")}
+  </tbody></table>`:`<div class="empty"><b>Aucune opération trouvée</b>Essayez un autre filtre.</div>`}</div>`;
+}
+const TEMPLATES=[
+ {id:"cand",title:"Proposer une mission à un travailleur",who:"workers",msg:(p)=>`Bonjour ${p.name}, ici l'agence ALOZAK (Rabat). Nous avons une opportunité ${p.role} qui correspond à votre profil. Êtes-vous disponible pour un entretien au bureau d'Agdal ? Merci de confirmer par retour de message.`},
+ {id:"client",title:"Répondre à une nouvelle demande client",who:"requests",msg:(p)=>`Bonjour ${p.client}, merci pour votre demande (${p.service}) auprès de l'agence ALOZAK. Nous sélectionnons des profils vérifiés et nous vous revenons très vite avec des propositions. Pouvez-vous confirmer vos horaires et le quartier exact ?`},
+ {id:"relance",title:"Relancer un client sans réponse",who:"requests",msg:(p)=>`Bonjour ${p.client}, ici l'agence ALOZAK. Je me permets de vous relancer au sujet de votre demande : ${p.service}. Souhaitez-vous que nous continuions la recherche de profils ?`},
+ {id:"docs",title:"Demander les documents manquants",who:"workers",msg:(p)=>`Bonjour ${p.name}, ici l'agence ALOZAK. Pour compléter votre dossier, il nous manque encore quelques documents (CV à jour, copie CIN et références). Pouvez-vous nous les envoyer ici en photo ou en PDF ? Merci.`},
+ {id:"rdv",title:"Confirmer un rendez-vous au bureau",who:"workers",msg:(p)=>`Bonjour ${p.name}, votre rendez-vous à l'agence ALOZAK (bureau Agdal, Rabat) est confirmé. Merci d'apporter votre CIN et vos documents. En cas d'empêchement, prévenez-nous ici.`},
+ {id:"pay",title:"Rappel de paiement en attente",who:"requests",msg:(p)=>`Bonjour ${p.client}, ici l'agence ALOZAK. Petit rappel concernant le règlement en attente pour : ${p.service}. Merci de nous confirmer la date de paiement. Cordialement.`}
+];
+function vMessages(){
+ const opts=who=>S[who].map(p=>`<option value="${p.id}">${esc(p.name||p.client)} — ${esc(p.role||p.service)}</option>`).join("");
+ return head("Messages WhatsApp","Modèles prêts à envoyer depuis l'agence — choisissez la personne, le message se remplit tout seul.","")
+ +`<div class="note">Les numéros de la démo sont fictifs (06 00 00 00 xx). En version réelle, chaque bouton ouvre WhatsApp avec le vrai numéro du travailleur ou du client.</div>
+ <section class="tpl-grid">${TEMPLATES.map(t=>{
+   const p=S[t.who][0];
+   return `<article class="tpl"><h3>${t.title}</h3><p>${t.who==="workers"?"Destinataire : travailleur":"Destinataire : client"}</p>
+    <div class="msg" id="msg-${t.id}">${p?esc(t.msg(p)):"Ajoutez d'abord un profil."}</div>
+    <div class="row"><select class="pick" data-tpl="${t.id}" aria-label="Choisir le destinataire">${opts(t.who)}</select>
+    <button type="button" class="btn small" data-copy="${t.id}">Copier</button>
+    <a class="btn small wa" id="wa-${t.id}" target="_blank" rel="noopener noreferrer" href="${p?waLink(p.phone,t.msg(p)):"#"}">${ICONS.messages} Envoyer</a></div></article>`}).join("")}
+ </section>`;
+}
+const VIEWS={dashboard:vDashboard,workers:vWorkers,offers:vOffers,requests:vRequests,suivi:vSuivi,money:vMoney,messages:vMessages};
+function render(keepFocus){
+ renderNav();
+ $("#main").innerHTML=VIEWS[view]();
+ bindToolbar();bindActions();
+ if(keepFocus){const q=$("#q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+}
+const FORMS={
+ workers:{title:"Travailleur",fields:[
+  ["name","Nom complet","text",1],["role","Métier","select",1,["Garde malade","Femme de ménage","Chauffeur privé","Agent de sécurité","Nounou / garde d'enfants","Cuisinière à domicile","Jardinier / piscine","Technicien maintenance","Nettoyage / pest control","Autre"]],
+  ["city","Ville / quartier","text",1],["phone","Téléphone WhatsApp","tel",1],
+  ["status","Statut","select",1,["Disponible","En mission","En attente","Indisponible"]],
+  ["salary","Salaire visé (MAD/mois)","number"],["rating","Note (1 à 5)","number"],
+  ["docs","Documents reçus","text"],["notes","Notes internes","textarea"]]},
+ offers:{title:"Offre d'emploi",fields:[
+  ["title","Intitulé du poste","text",1],["dest","Destination","select",1,["Maroc","Étranger"]],
+  ["city","Ville","text",1],["type","Employeur","select",1,["Particulier","Entreprise"]],
+  ["salary","Salaire proposé (MAD, 0 = à négocier)","number"],["candidates","Candidats reçus","number"],
+  ["deadline","Échéance","date"],["status","Statut","select",1,["Ouverte","En cours","Pourvue"]]]},
+ requests:{title:"Demande client",fields:[
+  ["client","Nom du client","text",1],["service","Service demandé","text",1],
+  ["city","Ville / quartier","text"],["phone","Téléphone WhatsApp","tel",1],
+  ["budget","Budget (MAD)","number"],["date","Date de réception","date"],
+  ["worker","Travailleur assigné","text"],["status","Statut","select",1,["Nouvelle","En traitement","Assignée","Terminée"]]]},
+ tasks:{title:"Relance",fields:[
+  ["title","À faire","text",1],["related","Concerne","text"],["due","Échéance","date",1],
+  ["priority","Priorité","select",1,["Haute","Moyenne","Basse"]]]},
+ money:{title:"Opération",fields:[
+  ["label","Libellé","text",1],["type","Type","select",1,["Entrée","Sortie"]],
+  ["amount","Montant (MAD)","number",1],["date","Date","date"],
+  ["status","Statut","select",1,["Payé","En attente"]]]}
+};
+function openForm(kind,id){
+ const f=FORMS[kind],item=id?S[kind].find(x=>x.id===id):null;
+ const val=k=>item?esc(item[k]??""):(k==="date"||k==="due"||k==="deadline"?todayStr():"");
+ $("#sheet").innerHTML=`<h2>${item?"Modifier":"Ajouter"} — ${f.title}</h2><p class="hint">Enregistré immédiatement dans l'application de l'agence.</p>
+ <form id="crudForm">${f.fields.map(([k,label,type,req,opts],i)=>{
+   const input=type==="select"?`<select name="${k}">${opts.map(o=>`<option ${item&&item[k]===o?"selected":""}>${o}</option>`).join("")}</select>`
+    :type==="textarea"?`<textarea name="${k}">${val(k)}</textarea>`
+    :`<input name="${k}" type="${type}" value="${val(k)}" ${req?"required":""} ${type==="number"?'min="0" step="any"':""}>`;
+   return `<div class="field"><label>${label}${req?" *":""}</label>${input}</div>`}).join("")}
+  <div class="foot"><button type="button" class="btn" data-close>Annuler</button>
+  <button type="submit" class="btn primary">${item?"Enregistrer":"Ajouter"}</button></div></form>`;
+ $("#overlay").classList.add("open");
+ const first=$("#crudForm input,#crudForm select,#crudForm textarea");if(first)first.focus();
+ $("[data-close]").onclick=closeSheet;
+ $("#crudForm").onsubmit=e=>{e.preventDefault();
+  const data=Object.fromEntries(new FormData(e.target).entries());
+  ["salary","rating","candidates","budget","amount"].forEach(k=>{if(k in data)data[k]=+data[k]||0});
+  if(data.rating)data.rating=Math.min(5,Math.max(1,data.rating));
+  if(item)Object.assign(item,data);else S[kind].unshift({id:uid(),done:false,...data});
+  save();closeSheet();render();toast(item?"Modifications enregistrées":"Ajouté à l'agence")};
+}
+function closeSheet(){$("#overlay").classList.remove("open")}
+$("#overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function bindActions(){
+ $$("[data-nav-go]").forEach(b=>b.onclick=()=>{view=b.dataset.navGo;query="";render();window.scrollTo({top:0})});
+ $$("[data-add]").forEach(b=>b.onclick=()=>openForm(b.dataset.add));
+ $$("[data-edit]").forEach(b=>b.onclick=()=>{const[k,id]=b.dataset.edit.split(":");openForm(k,id)});
+ $$("[data-del]").forEach(b=>b.onclick=()=>{const[k,id]=b.dataset.del.split(":");
+   if(confirm("Supprimer définitivement cet élément ?")){S[k]=S[k].filter(x=>x.id!==id);save();render();toast("Supprimé")}});
+ $$("[data-task]").forEach(c=>c.onchange=()=>{const t=S.tasks.find(x=>x.id===c.dataset.task);if(t){t.done=c.checked;save();render();toast(t.done?"Relance terminée":"Relance rouverte")}});
+ $$("[data-tpl]").forEach(sel=>sel.onchange=()=>{const t=TEMPLATES.find(x=>x.id===sel.dataset.tpl);
+   const p=S[t.who].find(x=>x.id===sel.value);if(!p)return;
+   $("#msg-"+t.id).textContent=t.msg(p);$("#wa-"+t.id).href=waLink(p.phone,t.msg(p))});
+ $$("[data-copy]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($("#msg-"+b.dataset.copy).textContent);toast("Message copié")}catch(e){toast("Copie impossible dans ce navigateur")}});
+ const bk=$('[data-act="backup"]');if(bk)bk.onclick=()=>{
+   const blob=new Blob([JSON.stringify(S,null,2)],{type:"application/json"});
+   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="alozak-agence-sauvegarde.json";a.click();
+   setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Sauvegarde téléchargée")};
+ const rs=$('[data-act="reset"]');if(rs)rs.onclick=()=>{
+   if(confirm("Réinitialiser la démo avec les données d'exemple ? Vos modifications seront perdues.")){S=sampleData();save();render();toast("Démo réinitialisée")}};
+}
+$("#logoSide").src="icon.svg";
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("#installBtn").classList.remove("hidden")});
+$("#installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installBtn").classList.add("hidden")};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+render();
+</script>
+</body>
+</html>
