@@ -65,25 +65,29 @@ a{color:inherit}
 .btn.small{padding:7px 12px;font-size:13.5px;border-radius:9px}
 .btn.danger{color:var(--red)}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
-.kpi{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
+.kpi{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:17px 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
 .kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--gold)}
 .kpi small{color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em;font-size:11px}
 .kpi .num{font-size:30px;font-weight:800;color:var(--navy);line-height:1.15;margin:2px 0}
 .kpi .sub{font-size:13px;color:var(--muted)}
 .kpi .sub b{color:var(--green)}
 .kpi.alert::before{background:var(--red)} .kpi.alert .num{color:var(--red)}
+.grid2>*{min-width:0}
 .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:16px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:19px 20px}
+.suivi-grid{grid-template-columns:1.55fr 1fr}
+.kpis3{grid-template-columns:repeat(3,1fr)}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:19px 20px}
 .card h2{font-size:16.5px;color:var(--navy);margin-bottom:4px}
 .card .hint{color:var(--muted);font-size:13px;margin-bottom:14px}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.funnel-row{display:grid;grid-template-columns:128px 1fr 34px;align-items:center;gap:10px;margin:9px 0;font-size:13.5px;font-weight:600}
+.funnel-row{display:grid;grid-template-columns:128px minmax(0,1fr) 34px;align-items:center;gap:10px;margin:9px 0;font-size:13.5px;font-weight:600}
 .bar{height:15px;background:#efece0;border-radius:99px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--navy3),var(--gold));transition:width .4s}
-.donut-wrap{display:flex;gap:18px;align-items:center}
-.legend{font-size:13.5px;display:grid;gap:7px}
+.donut-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;min-width:0}
+.legend{font-size:13.5px;display:grid;gap:7px;min-width:0;flex:1}
 .legend i{width:11px;height:11px;border-radius:3px;display:inline-block;margin-right:8px}
-.list{display:grid;gap:0}
+.list{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.list>*{min-width:0}
 .rowitem{display:flex;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid #efece0}
 .rowitem:last-child{border-bottom:0}
 .avatar{width:42px;height:42px;border-radius:50%;flex:0 0 42px;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--navy3);font-size:14px}
@@ -172,11 +176,32 @@ select.pick{padding:9px 11px;border:1px solid var(--line);border-radius:10px;bac
   .donut-wrap{flex-wrap:wrap}
   .top-actions .btn{flex:1;justify-content:center}
   .card{padding:16px 15px}
-  .funnel-row{grid-template-columns:92px 1fr 26px;font-size:12.5px;gap:8px}
+  .funnel-row{grid-template-columns:92px minmax(0,1fr) 26px;font-size:12.5px;gap:8px}
   .donut-wrap{gap:12px}
   .mobile-brand{display:flex!important}
   .mobile-brand{flex-wrap:wrap}
   #installBtnM{margin-left:0!important;width:100%;justify-content:center;padding:12px;font-size:15px}
+}
+
+/* phone: tables become cards, no horizontal clipping */
+@media(max-width:760px){
+  .suivi-grid{grid-template-columns:1fr}
+  .kpis3{grid-template-columns:1fr}
+  .tablewrap{background:none;border:0;box-shadow:none;overflow:visible;border-radius:0}
+  .tablewrap table{display:block;min-width:0;width:100%}
+  .tablewrap thead{display:none}
+  .tablewrap tbody{display:grid;gap:12px}
+  .tablewrap tr{display:block;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:4px 15px 10px}
+  .tablewrap td{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #f0ede1;text-align:right;overflow-wrap:anywhere}
+  .tablewrap td::before{content:attr(data-label);flex:0 0 auto;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .tablewrap td:first-child{display:block;text-align:left;padding:13px 0 10px}
+  .tablewrap td:first-child::before{display:none}
+  .tablewrap td:last-child{border-bottom:0;padding-bottom:2px}
+  .tablewrap td:last-child::before{display:none}
+  .tablewrap .actions{justify-content:flex-end;width:100%}
+  .task{flex-wrap:wrap}
+  .rowitem b,.rowitem small{white-space:normal;overflow-wrap:anywhere}
+  .task .grow{flex:1 1 calc(100% - 40px)}
 }
 .mobile-brand{display:none;gap:10px;align-items:center;margin-bottom:14px}
 .mobile-brand img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff}
@@ -392,7 +417,7 @@ function vSuivi(){
   ${pill(t.priority)}<button type="button" class="iconbtn" data-del="tasks:${t.id}" title="Supprimer" aria-label="Supprimer">${ICONS.trash}</button></div>`;
  return head("Suivi & relances","Ce que l'agence doit relancer : clients, candidats, dossiers, paiements.",
   `<button class="btn primary" data-add="tasks">+ Nouvelle relance</button>`)
- +`<section class="grid2" style="grid-template-columns:1.55fr 1fr">
+ +`<section class="grid2 suivi-grid">
    <div class="card"><h2>À faire (${open.length})</h2><p class="hint">Cochez quand c'est terminé — rien ne se perd dans WhatsApp.</p>
     ${open.map(row).join("")||'<p class="hint">Tout est fait.</p>'}</div>
    <div class="card"><h2>Terminé (${done.length})</h2><p class="hint">Historique récent de l'agence.</p>
@@ -405,7 +430,7 @@ function vMoney(){
  const net=sum("Entrée","Payé")-sum("Sortie","Payé");
  return head("Finances","Commissions, contrats, dépenses et paiements en attente de l'agence.",
   `<button class="btn primary" data-add="money">+ Nouvelle opération</button>`)
- +`<section class="kpis" style="grid-template-columns:repeat(3,1fr)">
+ +`<section class="kpis kpis3">
    <div class="kpi"><small>Entrées encaissées</small><div class="num" style="font-size:25px;padding-top:4px;color:var(--green)">${MAD(sum("Entrée","Payé"))}</div></div>
    <div class="kpi"><small>En attente de paiement</small><div class="num" style="font-size:25px;padding-top:4px;color:var(--amber)">${MAD(sum("Entrée","En attente"))}</div></div>
    <div class="kpi"><small>Résultat net encaissé</small><div class="num" style="font-size:25px;padding-top:4px">${MAD(net)}</div><div class="sub">après ${MAD(sum("Sortie","Payé"))} de dépenses</div></div>
@@ -442,6 +467,7 @@ const VIEWS={dashboard:vDashboard,workers:vWorkers,offers:vOffers,requests:vRequ
 function render(keepFocus){
  renderNav();
  $("#main").innerHTML=VIEWS[view]();
+ document.querySelectorAll(".tablewrap table").forEach(t=>{const hs=[...t.querySelectorAll("thead th")].map(h=>h.textContent.trim());t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>c.dataset.label=hs[i]||""))});
  bindToolbar();bindActions();
  if(keepFocus){const q=$("#q");if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 }
