@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ALOZAK — Services @ Domicile &amp; Recrutement | Rabat</title>
 <meta name="description" content="ALOZAK à Rabat : recrutement au Maroc et à l'international, services à domicile et services aux entreprises. Agdal &amp; Youssoufia.">
+<meta name="theme-color" content="#0a1f3c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ALOZAK">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
 <style>
 :root{--navy:#0a1f3c;--navy2:#07162e;--gold:#c9a227;--gold2:#e3c565;--gold-ink:#7a5f10;--ink:#16283f;--muted:#5a6b80;--line:#e6e2d4;--bg:#fbfaf6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -38,6 +46,10 @@ h1 em{color:var(--gold2);font-style:italic}
 .btn.gold:hover{filter:brightness(1.07)}
 .btn.ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
 .btn.ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn.install{background:#fff;color:var(--navy);border:2px solid var(--gold);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:9px}
+.btn.install:hover{background:var(--gold2)}
+.btn.install svg{width:19px;height:19px;flex:0 0 19px}
+.btn.install[hidden]{display:none}
 .hero-strip{margin-top:64px;background:rgba(255,255,255,.97);color:var(--ink);border-radius:20px 20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);box-shadow:0 -12px 40px rgba(0,0,0,.18)}
 .hero-strip div{padding:24px 26px;border-right:1px solid var(--line)}
 .hero-strip div:last-child{border-right:0}
@@ -142,7 +154,7 @@ footer .cols{grid-template-columns:1fr}
 <div class="eyebrow">Rabat · Maroc &amp; International</div>
 <h1>Le bon profil, le bon service, <em>en toute confiance.</em></h1>
 <p class="lead">ALOZAK recrute pour les particuliers et les entreprises, au Maroc et à l'étranger, et organise vos services à domicile avec un suivi clair, de la demande à la mise en place.</p>
-<div class="btns"><a class="btn gold" href="#services">Découvrir nos services</a><a class="btn ghost" href="#offres">Envoyer votre CV</a></div>
+<div class="btns"><a class="btn gold" href="#services">Découvrir nos services</a><a class="btn ghost" href="#offres">Envoyer votre CV</a><button class="btn install" id="installBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10 5.5 5.5L17.5 10"/><path d="M4 20h16"/></svg>Installer l'application</button></div>
 <div class="hero-strip">
 <div><b>Recrutement</b><span>Au Maroc et à l'international</span></div>
 <div><b>Services à domicile</b><span>Garde malade, chauffeur, sécurité, nettoyage…</span></div>
@@ -327,6 +339,22 @@ var lines=['Bonjour ALOZAK, je souhaite vous contacter.','',
 'Message : '+(d.get('msg')||'')];
 openWhatsApp(lines,document.getElementById('contactStatus'),'✓ Votre demande est prête dans WhatsApp — un conseiller vous répond dès que possible.');});
 
+</script>
+<script>
+(function(){
+var btn=document.getElementById('installBtn'),deferred=null;
+var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(standalone&&btn){btn.hidden=true}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;document.documentElement.dataset.install='ready';if(btn&&!standalone)btn.hidden=false});
+window.addEventListener('appinstalled',function(){deferred=null;if(btn)btn.hidden=true;if(typeof showToast==='function')showToast('Application ALOZAK installée. Merci !')});
+if(btn)btn.addEventListener('click',function(){
+if(deferred){deferred.prompt();deferred.userChoice.then(function(c){if(c.outcome==='accepted'){btn.hidden=true}deferred=null});return}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var msg=ios?"Pour installer : touchez Partager, puis « Sur l'écran d'accueil ».":"Pour installer : ouvrez le menu du navigateur (⋮), puis « Installer l'application ».";
+if(typeof showToast==='function')showToast(msg);else alert(msg);
+});
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(){document.documentElement.dataset.sw='registered'}).catch(function(){document.documentElement.dataset.sw='failed'})})}
+})();
 </script>
 </body>
 </html>
